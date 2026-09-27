@@ -14,9 +14,9 @@ const PILLAR_IMGS = [
   `${b}images/pillar-vedic-values.png`,
   "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80",
   `${b}images/pillar-vedic-living.png`,
-  `${b}images/pillar-residential.png`,
+  `${b}images/pillar-residential-boys.jpg`,
   `${b}images/pillar-holistic.png`,
-  `${b}images/pillar-service.png`,
+  `${b}images/pillar-service-boys-color.jpg`,
 ];
 
 const POSTER_SRCS = [`${b}images/gurukul-poster-en.jpg`, `${b}images/gurukul-poster.jpg`];
@@ -255,7 +255,7 @@ export default function Gurukul() {
           <div className="rounded-3xl overflow-hidden grid md:grid-cols-2 shadow-xl border border-[#b8892a]/15">
             <div className="bg-[#b8892a] flex flex-col justify-between">
               <div className="h-52 overflow-hidden flex-shrink-0">
-                <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=700&q=80" alt={t("gurukul.sponsor.childImgAlt")} className="w-full h-full object-cover object-top" />
+                <img src={`${b}images/gurukul-sponsor-boy.jpg`} alt={t("gurukul.sponsor.childImgAlt")} className="w-full h-full object-cover" style={{ objectPosition: "center 34%" }} />
               </div>
               <div className="px-10 py-8 flex flex-col flex-1 justify-between">
                 <div>
