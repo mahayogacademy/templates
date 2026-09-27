@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import CentersAndAshrams from "@/components/CentersAndAshrams";
 
 const b = import.meta.env.BASE_URL;
 
@@ -213,6 +214,8 @@ export default function AboutAcademy() {
           </div>
         </div>
       </section>
+
+      <CentersAndAshrams />
 
       <Footer />
 
