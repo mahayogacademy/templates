@@ -49,10 +49,10 @@ const GALLERY_BOT_META: { src: string; objectPosition?: string }[] = [
 const SCHEDULE_TIMES = ["4:00 AM","4:30 AM","6:30 AM","7:30 AM","8:00 AM","10:30 AM","11:30 AM","1:00 PM","3:00 PM","3:30 PM","5:30 PM","6:30 PM","7:30 PM","8:00 PM","9:30 PM"];
 
 const PILLAR_KEYS = ["sumiran", "seva", "satsang"] as const;
-const ASHRAM_LIFE_IMAGES = [
+const ASHRAM_LIFE_IMAGES: { img: string; alt: string; objectPosition?: string }[] = [
   { img: "ashram-life-accommodation.png", alt: "Simple ashram accommodation" },
   { img: "ashram-life-satsang.png",       alt: "Satsang gathering with the Guru" },
-  { img: "ashram-life-seva-volunteers.jpg", alt: "Volunteers organizing books as seva" },
+  { img: "ashram-life-seva-volunteers.jpg", alt: "Volunteers organizing books as seva", objectPosition: "85% center" },
   { img: "ashram-life-meals.png",         alt: "Sattvic prasad thali" },
 ];
 
@@ -277,7 +277,7 @@ export default function Ashram() {
             {lifeItems.map((item, i) => (
               <div key={i} className="flex gap-0 bg-white rounded-2xl border border-[#e8dece] hover:shadow-lg hover:shadow-[#b8892a]/8 hover:border-[#d4a843]/40 transition-all duration-300 overflow-hidden">
                 <div className="shrink-0 w-36 relative">
-                  <img src={`${b}images/${ASHRAM_LIFE_IMAGES[i]?.img}`} alt={ASHRAM_LIFE_IMAGES[i]?.alt} className="absolute inset-0 w-full h-full object-cover" />
+                  <img src={`${b}images/${ASHRAM_LIFE_IMAGES[i]?.img}`} alt={ASHRAM_LIFE_IMAGES[i]?.alt} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: ASHRAM_LIFE_IMAGES[i]?.objectPosition ?? "center" }} />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/10" />
                 </div>
                 <div className="flex-1 p-6">
