@@ -56,7 +56,7 @@ const ASHRAM_LIFE_IMAGES: { img: string; alt: string; objectPosition?: string }[
   { img: "ashram-life-meals.png",         alt: "Sattvic prasad thali" },
 ];
 
-const SEVA_OPTION_IMAGES = ["seva-gau-seva-cow-calf.jpg", "seva-hanuman-puja-offering.jpg", "seva-akhanda-kirtan.png", "seva-brahmand-bhojan.png"];
+const SEVA_OPTION_IMAGES = ["seva-gau-seva-cow-calf.jpg", "seva-hanuman-puja-offering-warm.jpg", "seva-akhanda-kirtan.png", "seva-brahmand-bhojan.png"];
 
 export default function Ashram() {
   const { t } = useTranslation();
