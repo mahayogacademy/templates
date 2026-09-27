@@ -56,7 +56,7 @@ const ASHRAM_LIFE_IMAGES: { img: string; alt: string; objectPosition?: string }[
   { img: "ashram-life-meals.png",         alt: "Sattvic prasad thali" },
 ];
 
-const SEVA_OPTION_IMAGES = ["seva-gau-seva-cow-calf.jpg", "seva-hanuman-puja-temple.jpg", "seva-akhanda-kirtan.png", "seva-brahmand-bhojan.png"];
+const SEVA_OPTION_IMAGES = ["seva-gau-seva-cow-calf.jpg", "seva-hanuman-puja-offering.jpg", "seva-akhanda-kirtan.png", "seva-brahmand-bhojan.png"];
 
 export default function Ashram() {
   const { t } = useTranslation();
@@ -392,7 +392,7 @@ export default function Ashram() {
             {sevaOptions.map((s, i) => (
               <div key={s.name} className="flex flex-col rounded-2xl bg-white border border-[#e2d0b8] shadow-sm hover:shadow-md hover:border-[#d4a843]/50 transition-all duration-300 overflow-hidden">
                 <div className="w-full overflow-hidden" style={{ height: "160px" }}>
-                  <img src={`${b}images/${SEVA_OPTION_IMAGES[i]}`} alt={s.name} className={`w-full h-full object-cover ${i === 1 ? "object-top" : ""} hover:scale-105 transition-transform duration-500`} />
+                  <img src={`${b}images/${SEVA_OPTION_IMAGES[i]}`} alt={s.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" style={i === 1 ? { objectPosition: "center 35%" } : undefined} />
                 </div>
                 <div className="p-4 text-center">
                   <span className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2e2820] leading-snug block mb-0.5">{s.name}</span>
