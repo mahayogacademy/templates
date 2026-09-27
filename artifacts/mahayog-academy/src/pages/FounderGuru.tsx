@@ -132,10 +132,6 @@ export default function FounderGuru() {
                 <img src={`${b}images/gurudev-photo.png`} alt={t("founder.hero.title")} className="w-full object-cover object-center" style={{ minHeight: "440px" }} />
               </div>
               <p className="mt-4 text-center text-xs text-[#7a6e62] leading-relaxed px-1">{t("founder.intro.portraitCaption1")}<br />{t("founder.intro.portraitCaption2")}</p>
-              <a href={`${b}images/gurudev-photo.png`} download="Jagadguru-Mahayogi-Siddhababa.png" className="mt-3 flex items-center justify-center gap-2 text-xs text-[#b8892a] hover:text-[#9d7422] tracking-[0.15em] uppercase font-medium transition-colors duration-200">
-                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                {t("founder.intro.downloadPhoto")}
-              </a>
             </div>
           </div>
 
@@ -161,10 +157,6 @@ export default function FounderGuru() {
               <img src={`${b}images/gurudev-photo.png`} alt={t("founder.hero.title")} className="w-full object-cover object-center" />
             </div>
             <p className="mt-4 text-center text-xs text-[#7a6e62] leading-relaxed px-1">{t("founder.intro.portraitCaption1")}<br />{t("founder.intro.portraitCaption2")}</p>
-            <a href={`${b}images/gurudev-photo.png`} download="Jagadguru-Mahayogi-Siddhababa.png" className="mt-3 flex items-center justify-center gap-2 text-xs text-[#b8892a] hover:text-[#9d7422] tracking-[0.15em] uppercase font-medium transition-colors duration-200">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              {t("founder.intro.downloadPhoto")}
-            </a>
           </div>
 
           {/* CREDENTIALS */}
