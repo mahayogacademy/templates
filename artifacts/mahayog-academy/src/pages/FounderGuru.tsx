@@ -217,7 +217,7 @@ export default function FounderGuru() {
                   <h3 className="font-['Cormorant_Garamond'] text-2xl font-semibold text-[#3d3830] mb-4 leading-snug">{t("founder.life.bhuSamadhi.title")}</h3>
                   <p className="text-base text-[#5a5248] leading-relaxed mb-4" dangerouslySetInnerHTML={{ __html: t("founder.life.bhuSamadhi.p1") }} />
                   <p className="text-base text-[#5a5248] leading-relaxed mb-6">{t("founder.life.bhuSamadhi.p2")}</p>
-                  <button onClick={() => navigate("/events/historic/bhu-samadhi")} className="inline-flex items-center gap-2 text-sm text-[#b8892a] hover:text-[#9d7422] tracking-[0.15em] uppercase font-medium transition-colors duration-200 group border border-[#b8892a]/30 rounded-full px-5 py-2.5">
+                  <button onClick={() => navigate("/events/historic/bhu-samadhi")} className="inline-flex items-center gap-2 text-sm text-white bg-[#3d3020] hover:bg-[#2e2820] tracking-[0.15em] uppercase font-medium transition-colors duration-200 group border border-[#3d3020] rounded-full px-5 py-2.5">
                     <span>{t("founder.life.bhuSamadhi.cta")}</span>
                     <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" /></svg>
                   </button>
