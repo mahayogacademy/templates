@@ -44,7 +44,7 @@ export default function Gurukul() {
 
       <section className="relative h-[60vh] min-h-[420px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src={`${b}images/gurukul-hero.png`} alt={t("gurukul.hero.imgAlt")} className="w-full h-full object-cover object-center" />
+          <img src={`${b}images/gurukul-hero-boys-wide.jpg`} alt={t("gurukul.hero.imgAlt")} className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a0803]/80 via-[#2c1205]/50 to-[#faf9f6]" />
         </div>
         <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">

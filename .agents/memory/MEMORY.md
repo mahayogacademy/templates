@@ -1,0 +1,1 @@
+- [Generated hero image framing](generated-hero-framing.md) — image tools may return square output despite wide prompts; verify crops at real viewport sizes.
