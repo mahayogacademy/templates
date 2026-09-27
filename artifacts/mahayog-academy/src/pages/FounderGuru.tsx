@@ -346,7 +346,6 @@ export default function FounderGuru() {
                     <p className="text-sm uppercase tracking-[0.3em] text-[#b8892a] font-semibold mb-3">{t("founder.teachings.featuredLabel")}</p>
                     <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold text-[#3d3830] mb-2">{t("founder.teachings.featured2.title")}</h3>
                     <p className="text-base text-[#7a7068] leading-relaxed">{t("founder.teachings.featured2.desc")}</p>
-                    <p className="text-xs text-[#a89880] italic mt-2">{t("founder.teachings.devNote")}</p>
                   </div>
                   <div className="flex items-center gap-4 shrink-0">
                     <span className="px-4 py-2 rounded-full bg-[#fdf6ec] border border-[#e8c56a]/40 text-xs uppercase tracking-[0.2em] text-[#b8892a] font-semibold whitespace-nowrap">{t("founder.teachings.featured2.hours")}</span>
