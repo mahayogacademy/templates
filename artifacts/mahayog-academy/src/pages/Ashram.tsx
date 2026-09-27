@@ -52,7 +52,7 @@ const PILLAR_KEYS = ["sumiran", "seva", "satsang"] as const;
 const ASHRAM_LIFE_IMAGES = [
   { img: "ashram-life-accommodation.png", alt: "Simple ashram accommodation" },
   { img: "ashram-life-satsang.png",       alt: "Satsang gathering with the Guru" },
-  { img: "ashram-life-seva.png",          alt: "Devotees performing seva" },
+  { img: "ashram-life-seva-volunteers.jpg", alt: "Volunteers organizing books as seva" },
   { img: "ashram-life-meals.png",         alt: "Sattvic prasad thali" },
 ];
 
