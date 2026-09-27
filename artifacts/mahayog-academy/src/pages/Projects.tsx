@@ -127,7 +127,7 @@ export default function Projects() {
                 <p className="text-base text-[#9a8f84] leading-relaxed max-w-lg">{t("projects.hanuman.banner.intro")}</p>
               </div>
               <div className="shrink-0">
-                <Link href="/contact">
+                <Link href="/donate">
                   <span className="inline-flex items-center gap-2 bg-[#b8892a] hover:bg-[#9d7422] text-white text-sm font-medium px-8 py-3.5 rounded-full tracking-widest transition-colors duration-200 cursor-pointer">
                     {t("projects.supportCta")}
                     <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -266,7 +266,7 @@ export default function Projects() {
                 <p className="text-base text-[#9a8f84] leading-relaxed max-w-lg">{t("projects.ramMandir.banner.intro")}</p>
               </div>
               <div className="shrink-0">
-                <Link href="/contact">
+                <Link href="/donate">
                   <span className="inline-flex items-center gap-2 bg-[#b8892a] hover:bg-[#9d7422] text-white text-sm font-medium px-8 py-3.5 rounded-full tracking-widest transition-colors duration-200 cursor-pointer">
                     {t("projects.supportCta")}
                     <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
