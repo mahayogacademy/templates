@@ -354,7 +354,7 @@ export default function Ashram() {
       <section className="py-20 px-6 bg-gradient-to-b from-[#fdf6ec] to-[#faf9f6]">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
           <div className="bg-white rounded-2xl border border-[#e8dece] overflow-hidden hover:shadow-lg hover:shadow-[#b8892a]/8 transition-all duration-300">
-            <img src={`${b}images/ashram-seva.png`} alt={t("ashram.sevaSection.imgAlt")} className="w-full object-cover" style={{ height: "240px" }} />
+            <img src={`${b}images/ashram-seva-garden.jpg`} alt={t("ashram.sevaSection.imgAlt")} className="w-full object-cover" style={{ height: "240px", objectPosition: "center 24%" }} />
             <div className="p-8">
               <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold text-[#b8892a] mb-1">{t("ashram.sevaSection.title")}</h3>
               <p className="text-sm uppercase tracking-[0.2em] text-[#9a8f84] font-medium mb-4">{t("ashram.sevaSection.sub")}</p>
