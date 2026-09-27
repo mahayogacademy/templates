@@ -51,7 +51,7 @@ const SCHEDULE_TIMES = ["4:00 AM","4:30 AM","6:30 AM","7:30 AM","8:00 AM","10:30
 const PILLAR_KEYS = ["sumiran", "seva", "satsang"] as const;
 const ASHRAM_LIFE_IMAGES: { img: string; alt: string; objectPosition?: string }[] = [
   { img: "ashram-life-accommodation.png", alt: "Simple ashram accommodation" },
-  { img: "ashram-life-daily-satsang.jpg", alt: "Devotees gathered for satsang at the ashram" },
+  { img: "ashram-life-daily-satsang-warm.jpg", alt: "Devotees gathered for satsang at the ashram" },
   { img: "ashram-life-seva-volunteers.jpg", alt: "Volunteers organizing books as seva", objectPosition: "85% center" },
   { img: "ashram-life-meals.png",         alt: "Sattvic prasad thali" },
 ];
