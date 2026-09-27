@@ -322,14 +322,10 @@ export default function Gurukul() {
 
       <section className="py-20 px-6 bg-[#f4ede0]">
         <div className="max-w-2xl mx-auto text-center">
-          <span className="inline-block bg-[#b8892a]/15 text-[#b8892a] text-xs font-medium px-4 py-1.5 rounded-full tracking-widest uppercase mb-5">
-            {t("gurukul.admissions.badge")}
-          </span>
           <h2 className="font-['Cormorant_Garamond'] text-4xl md:text-5xl text-[#2c1a08] font-light leading-tight mb-3">
             {t("gurukul.admissions.title1")}<br /><span className="text-[#b8892a]">{t("gurukul.admissions.title2")}</span>
           </h2>
-          <p className="text-[#6a5c48] text-base mb-2">{t("gurukul.admissions.session")}</p>
-          <p className="text-[#5a4030] text-base mb-10">{t("gurukul.admissions.seats")}</p>
+          <p className="text-[#6a5c48] text-base mb-10">{t("gurukul.admissions.session")}</p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             {PHONES.map(({ display, tel, wa }) => (
