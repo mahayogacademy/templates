@@ -112,14 +112,14 @@ const SEQUENCE_2008 = [
   {
     src: "bs2008-18-after-care.jpg",
     step: "18",
-    label: "Tended To",
-    caption: "Water is offered and the body is gently cleansed after nine days within the earth.",
+    label: "Tears of Joy",
+    caption: "Devotees are overcome with joy and emotion upon Gurudev’s return.",
   },
   {
     src: "bs2008-19-crowd.jpg",
     step: "19",
-    label: "Tears of Joy",
-    caption: "Devotees are overcome with joy and emotion upon Gurudev’s return.",
+    label: "Thousands Gathered",
+    caption: "Thousands of devotees and onlookers have gathered at Chataradham to receive darshan after the emergence.",
   },
   {
     src: "bs2008-20-blessings.jpg",
