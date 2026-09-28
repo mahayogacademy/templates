@@ -204,6 +204,20 @@ export default function GuruDarshan() {
         </div>
       </section>
 
+      {/* ── DARSHAN BEYOND DISTANCE ── */}
+      <section className="py-20 px-6 bg-[#f4ede0]">
+        <div className="max-w-3xl mx-auto text-center">
+          <div className="w-12 h-px bg-[#b8892a]/50 mx-auto mb-8" />
+          <p className="text-xs uppercase tracking-[0.25em] text-[#b8892a] font-medium mb-4">His Presence Is Near</p>
+          <h2 className="font-['Cormorant_Garamond'] text-4xl font-light text-[#3d3830] mb-6">
+            Darshan Beyond Distance
+          </h2>
+          <p className="text-[#5a5248] leading-relaxed text-lg">
+            Wherever you are, when you sincerely invite His Holiness&apos;s energy into your heart, he will come and give you darshan. His presence is not limited by physical distance. In stillness and devotion, you can open yourself to the grace of the Guru.
+          </p>
+        </div>
+      </section>
+
       {/* ── ETIQUETTE ── */}
       <section className="py-24 px-6">
         <div className="max-w-4xl mx-auto">
