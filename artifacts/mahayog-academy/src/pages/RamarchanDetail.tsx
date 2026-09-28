@@ -65,9 +65,9 @@ export default function RamarchanDetail() {
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
             { value: "108", label: "Complete Ramarchans" },
-            { value: "Days", label: "of unbroken ceremony" },
+            { value: "Full Day", label: "for each Ramarchan" },
             { value: "2023", label: "Year of the Mahayagya" },
-            { value: "All Nepal", label: "& global participants" },
+            { value: "Chaturmas", label: "season of the Mahayagya" },
           ].map(({ value, label }) => (
             <div key={label}>
               <p className="font-['Cormorant_Garamond'] text-3xl md:text-4xl text-[#e8c56a] font-light">{value}</p>
@@ -87,10 +87,10 @@ export default function RamarchanDetail() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                In 2023, Jagadguru Mahayogi Siddhababa convened one of the most ambitious devotional gatherings in the Academy's history: the 108 Ramarchan Mahayagya, a collective offering of 108 complete Ramarchans to Bhagwan Shri Ram.
+                During Chaturmas in 2023, Jagadguru Mahayogi Siddhababa convened the 108 Ramarchan Mahayagya, a collective offering of 108 complete, full-day Ramarchan ceremonies to Bhagwan Shri Ram and Sita Mata.
               </p>
               <p>
-                <em>Ramarchan</em> is the complete worship of Lord Ram: the recitation of his sacred names, the narration of his story through the Ramcharitmanas, the offering of flowers and sacred materials, and continuous devotional song. To complete 108 such full Ramarchans is a feat of extraordinary collective devotion, a continuous act of surrender carried across multiple days and nights.
+                <em>Ramarchan</em> is a complete Vedic worship that honours the wider divine family before culminating in the invocation of Shri Sita Ram. Each ceremony unfolds over a full day through mantra, offerings, prayer, and the sharing of prasad. Completing 108 such ceremonies during Chaturmas was an act of collective devotion for the welfare of all beings.
               </p>
               <p>
                 The ceremony drew Vedic scholars, devoted seekers, and community members from across Nepal, India, and the Academy's international centres, united in a single current of bhakti, offering all to the Maryada Purushottam, the Supreme Ideal of Dharma.
@@ -117,30 +117,30 @@ export default function RamarchanDetail() {
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                <em>Archan</em> (from the Sanskrit <em>arc</em>, meaning "to praise" or "to honour") is the devotional act of worshipping a deity through the sequential offering of their names, accompanied by sanctified materials. <em>Ramarchan</em> is this sacred practice performed in worship of Bhagwan Shri Ram.
+                <em>Archan</em> (from the Sanskrit <em>arc</em>, meaning "to praise" or "to honour") is worship through offerings and the recitation of divine names. In Ramarchan, worship begins by honouring the guardians of the directions, sages, Vastu deities, planets, celestial beings, and the 33 koti devatas, before culminating in the invocation of Shri Sita Ram.
               </p>
               <p>
-                A single complete Ramarchan involves the recitation of one thousand and eight names of Shri Ram, each name offered with a flower petal or sacred material as the devotee rests their entire attention at his feet. Combined with fire offerings, scripture reading, and kirtan, it becomes an immersive act of total devotion.
+                A complete Ramarchan takes a full day. Mantra, flower offerings, sanctified materials, and the participation of devotees bring the worship together. Offerings made first to Shri Sita Ram and then to Hanuman Ji become Mahaprasad, shared generously with all.
               </p>
               <p>
-                The number 108 holds supreme significance in Vedic tradition: it is the number of the universe, the ratio of the Sun's distance to its diameter, the number of beads on a sacred mala. To perform 108 complete Ramarchans is to offer a complete universe of devotion at Lord Ram's feet.
+                The tradition tells of Parvati asking Shiva for a path that serves the welfare of the world; Shiva reveals Ramarchan as a practice of devotion and compassion. Another account tells of Brahma receiving guidance to perform Ramarchan before beginning creation.
               </p>
               <p>
-                Performing the Mahayagya for the welfare of all living beings, not for personal gain, transforms the ceremony into a universal offering, said to generate merit that benefits the entire world.
+                Performed for <em>lok kalyan</em>, the welfare of all beings, Ramarchan is a prayer for peace, the removal of obstacles, and inner transformation. The spiritual merit of one Ramarchan is traditionally regarded as equivalent to that of more than 1,000 Ashwamedha Yagyas.
               </p>
             </div>
             <div className="space-y-4">
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
-                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Name</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">In the Vedic tradition, the name of Ram is considered equal in power to the thousand names of Vishnu. Tulsidas wrote: <em>"Ram naam manas kī chutakī" (the name Ram is the key that unlocks the mind).</em></p>
+                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Worship</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">The divine family of creation is honoured first, with the ceremony culminating in worship of Shri Sita Ram.</p>
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Number</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">108 is the sacred number of completion in Vedic cosmology: the number of beads on the mala, the number of Upanishads, the ratio between Earth, Sun, and Moon.</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">108 is a sacred number in Vedic practice, familiar from the beads of a mala. This Mahayagya brought together 108 full-day Ramarchans during Chaturmas.</p>
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
-                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Purpose</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">Performed for the welfare of all humanity (peace, liberation, the healing of collective sorrow) and as an act of pure gratitude for the life and sacrifice of Maryada Purushottam Shri Ram.</p>
+                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Prasad</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">Offerings to Shri Sita Ram are then offered to Hanuman Ji. The Mahaprasad is shared with everyone as a blessing of peace and grace.</p>
               </div>
             </div>
           </div>
