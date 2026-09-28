@@ -480,16 +480,16 @@ export default function BhuSamadhiDetail() {
 
           <div className="space-y-6 font-['Inter'] text-[#4a3f32] text-base leading-[1.9]">
             <p>
-              Bhu-Samadhi, literally "Earth Samadhi," is a state of profound meditative absorption in which a realised yogi voluntarily enters a sealed underground chamber and remains there, without food, water, or ordinary breath, for an extended duration. The physical body enters a state of suspended animation while consciousness abides in the deepest states of samadhi, untouched by the conditions of the material world.
+              Bhu-Samadhi, literally “Earth Samadhi,” is the most advanced yogic practice in which a realized yogi enters profound meditative absorption while remaining within a sealed underground chamber for an extended period. During Samadhi, the body enters extraordinary stillness as awareness withdraws from the external world and becomes fully absorbed in the deepest state of meditation.
             </p>
             <p>
-              For Jagadguru Mahayogi Siddhababa, Bhu-Samadhi is not a performance. It is part of his ordinary inner life, a state he has entered since the early years of his sadhana. The practice belongs to the living Himalayan Siddha tradition, in which the fully realised yogi moves freely between states of consciousness that most beings can only encounter in death.
+              For Jagadguru Mahayogi Siddhababa, Bhu-Samadhi is not a performance. It is part of his ordinary inner life, a state he has entered since the early years of his sadhana; in which mastery of the breath, senses, mind, and inward states of consciousness forms part of the highest disciplines of yoga.
             </p>
             <p>
-              At the sincere and repeated request of his students, who wished to bear witness to this dimension of their Guru's reality, Gurudev consented to perform Bhu-Samadhi publicly on three occasions: in 2008 at Chataradham, Nepal; in 2015; and again in 2016. Each was conducted with complete transparency: media were present, officials observed, and the entire sequence from preparation to emergence was documented and witnessed by thousands.
+              At the sincere and repeated request of his disciples, Gurudev consented to enter Bhu-Samadhi publicly, allowing others to witness a practice that would ordinarily remain deeply personal and inward. The public observances were witnessed by devotees and members of the wider community, and media, with the process from preparation through emergence documented openly.
             </p>
             <p>
-              What those thousands witnessed was not a feat of endurance or a display of will. It was the quiet, undeniable demonstration of a consciousness that has transcended the body: a yogi who can lay down the breath as simply as one lays down a burden, and take it up again when the time comes.
+              For those who gathered, Bhu-Samadhi offered a rare glimpse into the depth of yogic practice and the possibilities described within the ancient spiritual traditions of the Himalayas. What had long been read in theory was now demonstrated in practice.
             </p>
           </div>
         </div>
