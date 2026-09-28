@@ -103,13 +103,13 @@ export default function TarakBrahmaDetail() {
           </h2>
           <div className="space-y-5 text-[#4a3f32] text-base leading-[1.9]">
             <p>
-              The <em>Tarak Brahma</em> — the liberating aspect of the Absolute — has been identified in the Vaishnava tradition, and specifically in the Shri Sampraday of Jagadguru Ramanandacharya, with the name of Bhagwan Shri Ram. The <em>Ram Tarak Brahma Mahayagya</em> is therefore not merely a fire ceremony; it is the supreme invocation of the liberating power of the Divine Name, offered through an unbroken stream of Vedic havan, collective mantra recitation, and sacred oblation.
+              Tarak Brahma, the liberating aspect of the Absolute, has been identified in the Vaishnava tradition, and specifically in the Shree Sampradaya, with the name of Bhagwan Shree Ram. The Shree Ram Tarak Brahma Mahayagya is therefore not merely a fire ceremony; it is the supreme invocation of the liberating power of the Divine Name, offered through an unbroken stream of collective mantra recitation, Vedic havan and sacred oblation.
             </p>
             <p>
-              According to historical records and the scholarly tradition preserved in the text <em>Shree Ram Tarak Brahma Mahayagya</em>, this ceremony had not been performed in Nepal for 705 years before 2019. It was Jagadguru Mahayogi Siddhababa — a Siddha Yogi of the living Himalayan tradition and an initiated successor of Jagadguru Ramanandacharya — who revived this ancient rite for the benefit of all of Nepal and the world.
+              According to available historical and scholarly records, this ceremony had not been performed in Nepal for 705 years before 2019. It was Jagadguru Mahayogi Siddhababa, a Siddha Yogi of the Himalayan Mahayog tradition and an initiated successor of Jagadguru Ramanandacharya, who revived this ancient rite for the benefit of all of Nepal and the world.
             </p>
             <p>
-              The event was held at Barahkshetra, Sunsari — one of Nepal's most sacred dharmic sites, on the banks of the Koshi river. A grand pyramid-shaped Yagya Mandap was erected for the occasion, visible from miles away, a structure that itself became a landmark of the historic gathering.
+              The event was held at Barahkshetra, Sunsari, one of Nepal's most sacred dharmic sites, on the banks of the Koshi river. A grand Shree Yantra shaped Yagya Mandap was constructed for the occasion, visible from miles away, a structure that itself became a landmark of the historic gathering.
             </p>
           </div>
         </div>
