@@ -255,7 +255,7 @@ export default function HanumadDetail() {
             <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">A Historic Meeting</p>
             <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">Two Great Saints</h2>
             <p className="text-[#6a5c48] text-base mt-4 max-w-2xl mx-auto leading-relaxed">
-              A special highlight of the Mahayagya was the gracious presence of <strong>Shree Bageshwardham Sarkar</strong> (Shree Shree Dhirendra Krishna Shastriji), the beloved saint of Hanuman Ji, widely revered across India. His joining with Jagadguru Mahayogi Siddhababa in this sacred ceremony was described as an extraordinarily rare blessing: two great saints together for the welfare of all.
+              A special highlight of the Mahayagya was the gracious presence of <strong>Shree Bageshwardham Sarkar</strong> (Shree Shree Dhirendra Krishna Shastriji), the beloved saint of Hanuman Ji, widely revered across India. His joining with <strong>Jagadguru Mahayogi Siddhababa</strong> in this sacred ceremony was described as an extraordinarily rare blessing: two great saints together for the welfare of all.
             </p>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
           </div>
