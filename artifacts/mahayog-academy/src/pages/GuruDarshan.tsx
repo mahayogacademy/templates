@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "Can I request a personal audience with His Holiness?",
-    a: "Yes. Personal audiences are granted at His Holiness's discretion. To request a personal audience, please reach out through the Contact page with a brief note about your spiritual background and what you seek. The Academy team will respond and coordinate with you.",
+    a: "To request a personal audience, please reach out through the Contact page with a brief note about your spiritual background and what you seek. The Academy team will connect with you.\n\nOpportunities for personal audiences are granted at His Holiness's discretion.",
   },
   {
     q: "Is there a fee for darshan?",
