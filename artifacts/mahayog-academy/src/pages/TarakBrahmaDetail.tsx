@@ -238,7 +238,7 @@ export default function TarakBrahmaDetail() {
                   The Mahayagya did not begin on the day the fires were lit. Its true commencement was a full year earlier, at Mahashivaratri 2018, when over one thousand men and women initiated a sustained spiritual anusthan under the guidance of Jagadguru Mahayogi Siddhababa.
                 </p>
                 <p>
-                  Each practitioner committed to chanting the <em>Shree Ram Sharanagati Mantra</em> a minimum of 4,000 times daily (forty rounds of a full mala) without interruption, for the entire duration leading up to Janaki Navami 2019. This was not a ceremonial gesture but a living practice: a daily immersion in the resonance of the Divine Name, sustained collectively across more than a thousand souls.
+                  Each practitioner committed to chanting the <em>Shree Ram Sharanagati Mantra</em> or <em>Tarak Mantra</em> a minimum of 4,000 times daily (forty rounds of a full mala) without interruption, for the entire duration leading up to Janaki Navami 2019. This was not a ceremonial gesture but a living practice: a daily immersion in the resonance of the Divine Name, sustained collectively across more than a thousand souls.
                 </p>
                 <p>
                   In the Vedic understanding, the outer fire ceremony and the inner discipline are inseparable. The havan that culminated the Mahayagya was the outer crystallisation of a year of invisible fire: the fire of sustained mantra and surrender that the practitioners had been building within themselves and in the subtle environment of Nepal.
