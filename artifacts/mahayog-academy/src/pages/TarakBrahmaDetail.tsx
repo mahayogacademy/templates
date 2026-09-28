@@ -126,10 +126,10 @@ export default function TarakBrahmaDetail() {
               </h2>
               <div className="space-y-4 text-[#4a3f32] text-base leading-[1.9]">
                 <p>
-                  In the Vedic and Vaishnava traditions, <em>Tarak</em> means that which carries one across — across the ocean of birth and death, across the cycle of karma, across the veil of illusion. <em>Tarak Brahma</em> is therefore the liberating absolute — the aspect of the Divine that, when invoked with sincerity and precision, dissolves the root of bondage.
+                  In the Vedic and Vaishnava traditions, <em>Tarak</em> means that which carries one across: across the ocean of birth and death, across the cycle of karma, across the veil of illusion. <em>Tarak Brahma</em> is therefore the liberating absolute, the aspect of the Divine that, when invoked with sincerity and precision, dissolves the root of bondage.
                 </p>
                 <p>
-                  The Shri Sampraday, founded by Jagadguru Ramanandacharya — the lineal tradition to which Jagadguru Mahayogi Siddhababa belongs — holds the six-syllable <em>Tarak Brahma</em> mantra of Shri Ram as the supreme vehicle of liberation. When offered collectively in a Mahayagya of this scale, its power is said to radiate beyond the individual practitioners to purify the environment, bless the land, and uplift all beings.
+                  The Shri Sampraday (the lineal tradition to which Jagadguru Mahayogi Siddhababa belongs), founded by Jagadguru Ramanandacharya, holds the six-syllable <em>Tarak Brahma</em> mantra of Shri Ram as the supreme vehicle of liberation. When offered collectively in a Mahayagya of this scale, its power is said to radiate beyond the individual practitioners to purify the environment, bless the land, and uplift all beings.
                 </p>
                 <p>
                   The Mahayagya involves continuous Vedic recitation by hundreds of trained pandits, unbroken sacred fire (havan), collective chanting, and an elaborate ceremonial structure governed by precise Vedic ordinance.
