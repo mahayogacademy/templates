@@ -233,7 +233,7 @@ const SEQUENCE_2017 = [
     src: "bs2017-06-gurudev-greeting.jpg",
     step: "4",
     label: "Gurudev Arrives",
-    caption: "Gurudev greets assembled disciples and dignitaries before descending into the pit — serene, unhurried, fully present.",
+    caption: "Gurudev greets assembled disciples and dignitaries before descending into the Samadhi chamber.",
   },
   {
     src: "bs2017-07-conch-in-pit.jpg",
@@ -245,13 +245,13 @@ const SEQUENCE_2017 = [
     src: "bs2017-08-lying-in-chamber.jpg",
     step: "6",
     label: "Into the Earth",
-    caption: "Gurudev lies in the white-lined wooden chamber, fully composed. The body settles into stillness as consciousness begins its inward turn.",
+    caption: "Gurudev lies in the white-lined wooden chamber.",
   },
   {
     src: "bs2017-09-media-witness.jpg",
     step: "7",
     label: "Witnessed by Media",
-    caption: "TV cameras, journalists, and a senior elder document the moment of sealing — every step of the 2016 samadhi was recorded in full transparency.",
+    caption: "TV cameras, journalists, and news media document each step of the Samadhi journey.",
   },
   {
     src: "bs2017-10-sealing.jpg",
@@ -287,7 +287,7 @@ const SEQUENCE_2017 = [
     src: "bs2017-15-recitation.jpg",
     step: "·",
     label: "Scripture Recitation",
-    caption: "Community leaders and disciples gather for continuous Ramayana recitation — a traditional vigil practice sustained across the full nine-day period.",
+    caption: "Community leaders and disciples gather for Ramayana recitation.",
   },
   {
     src: "bs2017-16-barley-media.jpg",
@@ -311,7 +311,7 @@ const SEQUENCE_2017 = [
     src: "bs2017-19-emergence-seated.jpg",
     step: "13",
     label: "Returning",
-    caption: "Disciples gently raise Gurudev to sitting — his hands folded, eyes still inward, consciousness easing back across the threshold.",
+    caption: "Gurudev rises to a sitting position — his hands folded, eyes still inward, easing back from Samadhi.",
   },
   {
     src: "bs2017-20-conch-emergence.jpg",
@@ -323,25 +323,25 @@ const SEQUENCE_2017 = [
     src: "bs2017-21-ecg-check.jpg",
     step: "15",
     label: "Medical Verification",
-    caption: "Doctors in white coats attach an ECG monitor directly after emergence — recording the heart data to be verified and presented to those assembled.",
+    caption: "Doctors monitor Gurudev directly after his emergence from Samadhi — recording the health data to be verified and presented to those assembled.",
   },
   {
     src: "bs2017-22-ecg-result.jpg",
     step: "16",
     label: "ECG Presented",
-    caption: "A physician holds up the ECG printout for all to see — the heart trace from a man who spent nine days sealed underground, offered as objective evidence.",
+    caption: "A physician holds up the ECG printout for all to see — sharing that His Holiness' health is unchanged from before he was sealed underground.",
   },
   {
     src: "bs2017-01-emergence.jpg",
     step: "·",
     label: "Walking Out",
-    caption: "Gurudev steps forward after emergence — tilak freshly applied, hands in namaste — welcomed by a senior swami and a pressing crowd of witnesses.",
+    caption: "Gurudev steps forward after emergence — tilak freshly applied, hands in namaste — welcomed by a senior swami and a pressing crowd.",
   },
   {
     src: "bs2017-02-darshan-crowd.jpg",
     step: "·",
     label: "Darshan for Thousands",
-    caption: "From a decorated stage above the assembled multitude, Gurudev gives darshan to tens of thousands in Pokhara — the largest public samadhi gathering.",
+    caption: "From a decorated stage above the assembled multitude, Gurudev gives darshan to tens of thousands in Pokhara.",
   },
 ];
 
