@@ -297,7 +297,7 @@ export default function Gurukul() {
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-medium mb-2">{t("gurukul.sponsor.priceLabel")}</p>
                 <div className="flex items-baseline gap-3">
                   <p className="font-['Cormorant_Garamond'] text-[#2c1a08] text-5xl font-light">{t("gurukul.sponsor.price")}</p>
-                  <p className="text-[#b8892a] text-base font-medium">{t("gurukul.sponsor.priceMonth")}</p>
+                  <p className="text-[#b8892a] text-base font-medium">{t("gurukul.sponsor.priceDaily")}</p>
                 </div>
                 <p className="text-[#5a4030] text-sm mt-2 leading-relaxed">{t("gurukul.sponsor.priceNote")}</p>
               </div>
