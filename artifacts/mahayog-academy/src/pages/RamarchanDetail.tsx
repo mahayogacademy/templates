@@ -148,7 +148,7 @@ export default function RamarchanDetail() {
       </section>
 
       {/* ── VIDEO PLAYLISTS ── */}
-      <section className="py-20 px-6 bg-[#f4ede0]">
+      <section className="py-20 px-6 bg-[#faf9f6] border-t-4 border-[#d6b77a]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
             <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Watch</p>
