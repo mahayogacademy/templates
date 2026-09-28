@@ -7,23 +7,23 @@ const b = import.meta.env.BASE_URL;
 const CEREMONY_ELEMENTS = [
   {
     title: "Ram Naam Sankirtan",
-    desc: "Continuous collective chanting of the divine names of Bhagwan Shri Ram — the primary practice of the Ramarchan, generating an unbroken field of sacred sound and devotion.",
+    desc: "Continuous collective chanting of the divine names of Bhagwan Shri Ram, the primary practice of the Ramarchan, generating an unbroken field of sacred sound and devotion.",
   },
   {
     title: "Shri Ramcharitmanas Path",
-    desc: "Recitation of the complete Ramcharitmanas, Goswami Tulsidas's immortal devotional rendering of Lord Ram's life — read by rotating teams of scholars and seekers throughout the ceremony.",
+    desc: "Recitation of the complete Ramcharitmanas, Goswami Tulsidas's immortal devotional rendering of Lord Ram's life, read by rotating teams of scholars and seekers throughout the ceremony.",
   },
   {
     title: "Pushp Archan",
-    desc: "The ceremonial offering of flowers at the lotus feet of Bhagwan Shri Ram — a form of pure devotion in which each petal is offered with a name, a prayer, and a surrendered heart.",
+    desc: "The ceremonial offering of flowers at the lotus feet of Bhagwan Shri Ram, a form of pure devotion in which each petal is offered with a name, a prayer, and a surrendered heart.",
   },
   {
     title: "Havan & Vedic Offerings",
-    desc: "Sacred fire offerings made with ghee, herbs, grains, and sanctified materials, accompanied by Vedic mantras — consecrating the entire ceremony ground as a divine altar.",
+    desc: "Sacred fire offerings made with ghee, herbs, grains, and sanctified materials, accompanied by Vedic mantras, consecrating the entire ceremony ground as a divine altar.",
   },
   {
     title: "Bhajans & Kirtan",
-    desc: "Unbroken streams of devotional song in praise of Shri Ram — in the tradition of Mirabai, Tulsidas, Kabir, and the great saints — filling the ashram with the current of Bhakti.",
+    desc: "Unbroken streams of devotional song in praise of Shri Ram, in the tradition of Mirabai, Tulsidas, Kabir, and the great saints, filling the ashram with the current of Bhakti.",
   },
   {
     title: "Satsang & Discourse",
@@ -31,23 +31,23 @@ const CEREMONY_ELEMENTS = [
   },
   {
     title: "Prasadam Distribution",
-    desc: "Daily distribution of blessed food and panchamrit — the five sacred substances — to all participants, as an expression of Shri Ram's boundless grace and the Guru's generosity.",
+    desc: "Daily distribution of blessed food and panchamrit (the five sacred substances) to all participants, as an expression of Shri Ram's boundless grace and the Guru's generosity.",
   },
   {
     title: "Closing Maha-Archan",
-    desc: "The culminating 108th Ramarchan, performed in a state of collective stillness and devotion — an offering of the entire ceremony, and of all hearts present, at Shri Ram's feet.",
+    desc: "The culminating 108th Ramarchan, performed in a state of collective stillness and devotion, an offering of the entire ceremony, and of all hearts present, at Shri Ram's feet.",
   },
 ];
 
 const PLAYLISTS = [
   {
     id: "PLVoaXKRxO25o_ttbnjnFnxUmuXJ6QB350",
-    title: "108 Ramarchan Mahayagya — Ceremony Recordings",
-    desc: "Full recordings from the ceremony days — Ram Naam Sankirtan, Ramcharitmanas Path, and the sacred fire offerings.",
+    title: "108 Ramarchan Mahayagya: Ceremony Recordings",
+    desc: "Full recordings from the ceremony days: Ram Naam Sankirtan, Ramcharitmanas Path, and the sacred fire offerings.",
   },
   {
     id: "PLVoaXKRxO25p2flnb8Hql_iGwfEv7eFBk",
-    title: "Satsang & Teachings — Shri Ram Series",
+    title: "Satsang & Teachings: Shri Ram Series",
     desc: "Teachings and discourses by Jagadguru Mahayogi Siddhababa on the life and dharma of Bhagwan Shri Ram, offered during the Mahayagya.",
   },
 ];
@@ -62,7 +62,7 @@ export default function RamarchanDetail() {
         <div className="absolute inset-0">
           <img
             src={`${b}images/ramarchan-mahayagya.jpg`}
-            alt="108 Ramarchan Mahayagya — collective offering to Bhagwan Shri Ram"
+            alt="108 Ramarchan Mahayagya, collective offering to Bhagwan Shri Ram"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a0803]/75 via-[#2c1205]/45 to-[#faf9f6]" />
@@ -122,20 +122,20 @@ export default function RamarchanDetail() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                In 2023, Jagadguru Mahayogi Siddhababa convened one of the most ambitious devotional gatherings in the Academy's history — the 108 Ramarchan Mahayagya, a collective offering of 108 complete Ramarchans to Bhagwan Shri Ram.
+                In 2023, Jagadguru Mahayogi Siddhababa convened one of the most ambitious devotional gatherings in the Academy's history: the 108 Ramarchan Mahayagya, a collective offering of 108 complete Ramarchans to Bhagwan Shri Ram.
               </p>
               <p>
-                <em>Ramarchan</em> is the complete worship of Lord Ram: the recitation of his sacred names, the narration of his story through the Ramcharitmanas, the offering of flowers and sacred materials, and continuous devotional song. To complete 108 such full Ramarchans is a feat of extraordinary collective devotion — a continuous act of surrender carried across multiple days and nights.
+                <em>Ramarchan</em> is the complete worship of Lord Ram: the recitation of his sacred names, the narration of his story through the Ramcharitmanas, the offering of flowers and sacred materials, and continuous devotional song. To complete 108 such full Ramarchans is a feat of extraordinary collective devotion, a continuous act of surrender carried across multiple days and nights.
               </p>
               <p>
-                The ceremony drew Vedic scholars, devoted seekers, and community members from across Nepal, India, and the Academy's international centres — united in a single current of bhakti, offering all to the Maryada Purushottam, the Supreme Ideal of Dharma.
+                The ceremony drew Vedic scholars, devoted seekers, and community members from across Nepal, India, and the Academy's international centres, united in a single current of bhakti, offering all to the Maryada Purushottam, the Supreme Ideal of Dharma.
               </p>
             </div>
             <div className="bg-[#f4ede0] rounded-2xl p-8 border border-[#e8dece]">
               <p className="font-['Cormorant_Garamond'] text-2xl text-[#5c3d1e] italic leading-snug mb-4">
-                "Bhagwan Shri Ram is not merely a historical figure — he is the living ideal of the fully human and the fully divine, the one whose name alone is liberation."
+                "Bhagwan Shri Ram is not merely a historical figure; he is the living ideal of the fully human and the fully divine, the one whose name alone is liberation."
               </p>
-              <p className="text-[#9a8f84] text-sm">— Jagadguru Mahayogi Siddhababa</p>
+              <p className="text-[#9a8f84] text-sm">Jagadguru Mahayogi Siddhababa</p>
             </div>
           </div>
         </div>
@@ -152,30 +152,30 @@ export default function RamarchanDetail() {
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                <em>Archan</em> — from the Sanskrit <em>arc</em>, meaning "to praise" or "to honour" — is the devotional act of worshipping a deity through the sequential offering of their names, accompanied by sanctified materials. <em>Ramarchan</em> is this sacred practice performed in worship of Bhagwan Shri Ram.
+                <em>Archan</em> (from the Sanskrit <em>arc</em>, meaning "to praise" or "to honour") is the devotional act of worshipping a deity through the sequential offering of their names, accompanied by sanctified materials. <em>Ramarchan</em> is this sacred practice performed in worship of Bhagwan Shri Ram.
               </p>
               <p>
                 A single complete Ramarchan involves the recitation of one thousand and eight names of Shri Ram, each name offered with a flower petal or sacred material as the devotee rests their entire attention at his feet. Combined with fire offerings, scripture reading, and kirtan, it becomes an immersive act of total devotion.
               </p>
               <p>
-                The number 108 holds supreme significance in Vedic tradition — it is the number of the universe, the ratio of the Sun's distance to its diameter, the number of beads on a sacred mala. To perform 108 complete Ramarchans is to offer a complete universe of devotion at Lord Ram's feet.
+                The number 108 holds supreme significance in Vedic tradition: it is the number of the universe, the ratio of the Sun's distance to its diameter, the number of beads on a sacred mala. To perform 108 complete Ramarchans is to offer a complete universe of devotion at Lord Ram's feet.
               </p>
               <p>
-                Performing the Mahayagya for the welfare of all living beings — not personal gain — transforms the ceremony into a universal offering, said to generate merit that benefits the entire world.
+                Performing the Mahayagya for the welfare of all living beings, not for personal gain, transforms the ceremony into a universal offering, said to generate merit that benefits the entire world.
               </p>
             </div>
             <div className="space-y-4">
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Name</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">In the Vedic tradition, the name of Ram is considered equal in power to the thousand names of Vishnu. Tulsidas wrote: <em>"Ram naam manas kī chutakī" — the name Ram is the key that unlocks the mind."</em></p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">In the Vedic tradition, the name of Ram is considered equal in power to the thousand names of Vishnu. Tulsidas wrote: <em>"Ram naam manas kī chutakī" (the name Ram is the key that unlocks the mind).</em></p>
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Number</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">108 is the sacred number of completion in Vedic cosmology — the number of beads on the mala, the number of Upanishads, the ratio between Earth, Sun, and Moon.</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">108 is the sacred number of completion in Vedic cosmology: the number of beads on the mala, the number of Upanishads, the ratio between Earth, Sun, and Moon.</p>
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Purpose</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">Performed for the welfare of all humanity — peace, liberation, the healing of collective sorrow — and as an act of pure gratitude for the life and sacrifice of Maryada Purushottam Shri Ram.</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">Performed for the welfare of all humanity (peace, liberation, the healing of collective sorrow) and as an act of pure gratitude for the life and sacrifice of Maryada Purushottam Shri Ram.</p>
               </div>
             </div>
           </div>
@@ -254,9 +254,9 @@ export default function RamarchanDetail() {
             <path d="M12 2C12 2 15 9 22 12C22 12 15 15 12 22C12 22 9 15 2 12C2 12 9 9 12 2Z" stroke="#e8c56a" strokeWidth="1.2" fill="none"/>
           </svg>
           <blockquote className="font-['Cormorant_Garamond'] text-3xl md:text-4xl text-white font-light italic leading-snug mb-6">
-            "Those who participated in the 108 Ramarchan Mahayagya carried home not merely memories, but a tangible shift in their inner state — the fruit of days spent in the current of sacred intention, mantra, and the Guru's grace."
+            "Those who participated in the 108 Ramarchan Mahayagya carried home not merely memories, but a tangible shift in their inner state, the fruit of days spent in the current of sacred intention, mantra, and the Guru's grace."
           </blockquote>
-          <p className="text-[#e8c56a] text-sm tracking-widest uppercase">— Mahayogi Siddhababa Spiritual Academy</p>
+          <p className="text-[#e8c56a] text-sm tracking-widest uppercase">Mahayogi Siddhababa Spiritual Academy</p>
         </div>
       </section>
 
