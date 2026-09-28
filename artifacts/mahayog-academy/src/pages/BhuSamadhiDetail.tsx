@@ -512,7 +512,7 @@ export default function BhuSamadhiDetail() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {[
             { src: "bs2015-01-in-chamber.jpg", label: "In the Chamber", caption: "Gurudev lies in the fabric-lined wooden chamber, draped in saffron, eyes closed — the body at complete rest, consciousness withdrawn." },
-            { src: "bs2015-02-inspection.jpg", label: "Official Inspection", caption: "An official observer examines the sealed chamber mid-samadhi — part of the transparent, verifiable nature of the public demonstration." },
+            { src: "bs2015-02-inspection.jpg", label: "Final Moments", caption: "Devotees prepare to close the chamber, as Gurudev begins his Samadhi journey." },
             { src: "bs2015-03-barley-harvest.jpg", label: "Harvesting the Barley", caption: "Pandits remove the lush barley growth from the mound before the final opening — the grown grain a sign of the life-force held within." },
           ].map((item) => (
             <div key={item.src} className="group">
