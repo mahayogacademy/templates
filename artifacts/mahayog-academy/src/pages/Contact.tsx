@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import CentersAndAshrams from "@/components/CentersAndAshrams";
 import { ArrowRight, MapPin, Mail, Phone, Clock, CheckCircle } from "lucide-react";
 
 const b = import.meta.env.BASE_URL;
@@ -262,6 +263,8 @@ export default function Contact() {
           </div>
         </div>
       </section>
+
+      <CentersAndAshrams />
 
       <Footer />
     </div>
