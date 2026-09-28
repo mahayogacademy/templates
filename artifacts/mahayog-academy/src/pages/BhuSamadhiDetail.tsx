@@ -435,8 +435,8 @@ export default function BhuSamadhiDetail() {
       <GallerySection
         year="2008"
         place="Chataradham, Nepal"
-        heading="The First Public Samadhi"
-        body="The first time Gurudev agreed to perform Bhu-Samadhi publicly in Nepal, students and disciples gathered at Chataradham to witness what their Guru had told them of only in teachings. He remained within the sealed earth for nine days."
+        heading="Bhu-Samadhi at Chataradham"
+        body="Students and disciples gathered at Chataradham to witness the Bhu-Samadhi their Guru had told them of in his teachings. He remained within the sealed earth for nine days."
         previewSrcs={["bs2008-03-entering-pit.jpg", "bs2008-10-barley-grown.jpg", "bs2008-17-emerging.jpg"]}
         bgColor="bg-[#f4ede0]"
       >
@@ -465,7 +465,7 @@ export default function BhuSamadhiDetail() {
       <GallerySection
         year="2015"
         place="Chatara, Nepal"
-        heading="The Second Public Samadhi"
+        heading="Bhu-Samadhi at Chatara"
         body="The 2015 Bhu-Samadhi took place during a year of great turbulence for Nepal — the same year as the devastating earthquake. Many disciples received it as an act of grace offered to the land itself. Thousands gathered to keep vigil, pray, and hold the occasion as a collective ceremony of protection and healing."
         previewSrcs={["bs2015-03-barley-harvest.jpg", "bs2015-02-inspection.jpg", "bs2015-01-in-chamber.jpg"]}
         bgColor="bg-[#f4ede0]"
@@ -492,8 +492,8 @@ export default function BhuSamadhiDetail() {
       <GallerySection
         year="2016"
         place="Pokhara, Nepal"
-        heading="The Third Public Samadhi"
-        body="The third and most recent public Bhu-Samadhi was the largest in scale. His Holiness Jagadguru Mahayogi Siddhababa demonstrated the living power of Vedic Philosophy."
+        heading="Bhu-Samadhi at Pokhara"
+        body="The public Bhu-Samadhi in Pokhara drew a large gathering. His Holiness Jagadguru Mahayogi Siddhababa demonstrated the living power of Vedic Philosophy."
         previewSrcs={["bs2017-08-lying-in-chamber.jpg", "bs2017-17-barley-closeup.jpg", "bs2017-02-darshan-crowd.jpg"]}
         bgColor="bg-[#f4ede0]"
       >
