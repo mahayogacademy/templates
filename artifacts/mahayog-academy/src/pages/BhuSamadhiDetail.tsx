@@ -160,40 +160,42 @@ const RECOGNITION_BY_ELDERS_2008 = {
   caption: "An elder dignitary presents a formal document — acknowledgement from the wider community of what they had witnessed.",
 };
 
-type PhotoRecord2008 = (typeof SEQUENCE_2008)[number];
+type PhotoRecord = { src: string; step: string; label: string; caption: string };
+type AdditionalPhoto = { src: string; alt?: string; step?: string; label?: string; caption?: string };
 
-function PhotoCard2008({ item, secondPhoto }: { item: PhotoRecord2008; secondPhoto?: PhotoRecord2008 }) {
+function PhotoCard({ item, additionalPhotos = [] }: { item: PhotoRecord; additionalPhotos?: AdditionalPhoto[] }) {
   const [slide, setSlide] = useState(0);
-  const current = secondPhoto && slide === 1 ? secondPhoto : item;
+  const photoCount = additionalPhotos.length + 1;
+  const current = { ...item, ...(slide === 0 ? {} : additionalPhotos[slide - 1]) };
 
   return (
     <div className="group">
       <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
         <img
           src={`${b}images/${current.src}`}
-          alt={current.label}
+          alt={current.alt ?? current.label}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute top-3 left-3 bg-[#b8892a]/90 text-white text-xs font-['Inter'] font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
           {current.step}
         </div>
-        {secondPhoto && (
+        {photoCount > 1 && (
           <div className="absolute inset-x-3 bottom-3 flex items-center justify-between">
             <button
               type="button"
-              onClick={() => setSlide((s) => 1 - s)}
-              aria-label="Previous recognition photo"
+              onClick={() => setSlide((s) => (s - 1 + photoCount) % photoCount)}
+              aria-label={`Previous ${item.label} photo`}
               className="rounded-full bg-white/90 p-2 text-[#2e1f0e] shadow-md hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8892a]"
             >
               <ChevronLeft size={18} />
             </button>
             <span className="rounded-full bg-[#2e1f0e]/80 px-3 py-1 text-xs text-white" aria-live="polite">
-              {slide + 1} / 2
+              {slide + 1} / {photoCount}
             </span>
             <button
               type="button"
-              onClick={() => setSlide((s) => 1 - s)}
-              aria-label="Next recognition photo"
+              onClick={() => setSlide((s) => (s + 1) % photoCount)}
+              aria-label={`Next ${item.label} photo`}
               className="rounded-full bg-white/90 p-2 text-[#2e1f0e] shadow-md hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8892a]"
             >
               <ChevronRight size={18} />
@@ -345,6 +347,17 @@ const SEQUENCE_2017 = [
   },
 ];
 
+const DARSHAN_2016_EXTRA_PHOTOS: AdditionalPhoto[] = [
+  {
+    src: "bs2016-darshan-gathering.jpg",
+    alt: "Thousands of devotees gathered for darshan in Pokhara",
+  },
+  {
+    src: "bs2016-darshan-tree-view.jpg",
+    alt: "Devotees watching the Pokhara gathering from the trees",
+  },
+];
+
 interface GalleryProps {
   year: string;
   place: string;
@@ -492,10 +505,10 @@ export default function BhuSamadhiDetail() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {SEQUENCE_2008.map((item) => (
-            <PhotoCard2008
+            <PhotoCard
               key={item.src}
               item={item}
-              secondPhoto={item.label === "Community Recognition" ? RECOGNITION_BY_ELDERS_2008 : undefined}
+              additionalPhotos={item.label === "Community Recognition" ? [RECOGNITION_BY_ELDERS_2008] : undefined}
             />
           ))}
         </div>
@@ -538,16 +551,11 @@ export default function BhuSamadhiDetail() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {SEQUENCE_2017.map((item) => (
-            <div key={item.src} className="group">
-              <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
-                <img src={`${b}images/${item.src}`} alt={item.label} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute top-3 left-3 bg-[#b8892a]/90 text-white text-xs font-['Inter'] font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">{item.step}</div>
-              </div>
-              <div className="pt-3 px-1">
-                <p className="font-['Cormorant_Garamond'] text-lg text-[#2e1f0e] font-semibold leading-snug mb-1">{item.label}</p>
-                <p className="font-['Inter'] text-sm text-[#6a5c48] leading-relaxed">{item.caption}</p>
-              </div>
-            </div>
+            <PhotoCard
+              key={item.src}
+              item={item}
+              additionalPhotos={item.label === "Darshan for Thousands" ? DARSHAN_2016_EXTRA_PHOTOS : undefined}
+            />
           ))}
         </div>
       </GallerySection>
