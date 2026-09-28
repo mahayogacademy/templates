@@ -2,7 +2,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, Copy, Heart } from "lucide-react";
+import { Check, ChevronDown, Copy } from "lucide-react";
 
 const b = import.meta.env.BASE_URL;
 const bankDetails = {
@@ -249,7 +249,7 @@ export default function Donate() {
               <p className="mt-5 max-w-md text-base leading-relaxed text-[#6c6157]">
                 Transfer directly to the account below. Use the account holder name exactly as shown when setting up your transfer.
               </p>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#6c6157]">
+              <p className="mt-4 max-w-md text-base leading-relaxed text-[#6c6157]">
                 Giving from outside Nepal or need extra transfer information?{" "}
                 <Link href="/contact" data-testid="link-contact-transfer" className="font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">Contact the academy</Link>{" "}
                 before sending.
@@ -287,23 +287,6 @@ export default function Donate() {
           </div>
         </section>
 
-        <section aria-labelledby="closing-title" className="px-6 py-16 md:px-10 md:py-24 lg:px-16">
-          <div className="mx-auto grid max-w-7xl gap-8 rounded-[24px] bg-[#342b22] px-7 py-10 text-[#f9f1df] md:grid-cols-[1fr_auto] md:items-center md:px-12 md:py-12">
-            <div>
-              <Heart aria-hidden="true" strokeWidth={1.5} className="mb-4 h-5 w-5 text-[#d9b874]" />
-              <h2 id="closing-title" className="font-['Cormorant_Garamond'] text-3xl font-light leading-tight md:text-4xl">Ready to make an offering?</h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#d6c9b8]">
-                The bank details are right here on this page. If you want to direct your gift to a particular seva or need help with a transfer, get in touch.
-              </p>
-              <Link href="/contact" data-testid="link-contact-bottom" className="mt-4 inline-flex items-center gap-1 text-sm text-[#e5c98e] underline underline-offset-4 hover:text-[#fff4d3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e5c98e]">
-                Contact the academy <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
-            </div>
-            <a href="#bank-transfer" data-testid="link-bank-details-bottom" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#a8722d] px-6 py-3 text-sm font-medium text-[#fffaf0] transition-colors hover:bg-[#86551f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e5c98e]">
-              View transfer details <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </a>
-          </div>
-        </section>
       </main>
       <Footer />
     </div>
