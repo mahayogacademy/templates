@@ -309,7 +309,7 @@ export default function TarakBrahmaDetail() {
               The Ceremony
             </h2>
             <p className="text-[#6a5c48] text-base mt-4 max-w-2xl mx-auto leading-relaxed">
-              Over nine continuous days, Vedic pandits chanted the Tarak Brahma mantra without interruption. Saints from across the Vaishnava and Shaiva lineages gathered in unity. More than a hundred thousand seekers participated across the full duration of the event.
+              Over nine continuous days, Vedic chants continuously filled the Ashram. Saints from across all lineages gathered in unity. More than a hundred thousand seekers participated across the full duration of the event.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
