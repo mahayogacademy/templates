@@ -206,7 +206,12 @@ export default function Donate() {
                         <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">Care for the whole ashram</h3>
                         <ul className="mt-3">
                           <SevaRow name="Full Ashram Seva" detail="All ashram activities for one day" amount="51,000" />
-                          <SevaRow name="Garden Seva" detail="Garden maintenance, tools, seeds, and plants" amount="5,000 or more" />
+                        </ul>
+                      </article>
+                      <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
+                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">Garden Seva</h3>
+                        <ul className="mt-3">
+                          <SevaRow name="Garden maintenance, tools, seeds, and plants" amount="5,000 or more" />
                         </ul>
                       </article>
                     </div>
