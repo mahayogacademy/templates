@@ -2,7 +2,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import { useState } from "react";
-import { ArrowRight, Check, Copy, Heart } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Copy, Heart } from "lucide-react";
 
 const b = import.meta.env.BASE_URL;
 const bankDetails = {
@@ -11,37 +11,6 @@ const bankDetails = {
   branch: "Chatara",
   accountNumber: "2687089398900028",
 };
-
-const dailySeva = [
-  {
-    name: "Gau Seva",
-    sub: "Care of Sacred Cows",
-    img: "seva-gau-seva.png",
-    description:
-      "The ashram's goshala shelters and tends to sacred cows. Gifts help provide fodder, medicine, and daily care.",
-  },
-  {
-    name: "Hanuman Pūjā",
-    sub: "Temple Worship",
-    img: "seva-hanuman-puja.png",
-    description:
-      "Daily pūjā, oil lamps, flowers, and offerings sustain the Hanuman Temple and its atmosphere of devotion.",
-  },
-  {
-    name: "Akhanda Kīrtan",
-    sub: "Continuous Chanting",
-    img: "seva-akhanda-kirtan.png",
-    description:
-      "Since 2010, the Ram mantra has been chanted without interruption, 24 hours a day. Support helps sustain this ongoing seva.",
-  },
-  {
-    name: "Brahmand Bhojan",
-    sub: "Food Offerings",
-    img: "seva-brahmand-bhojan.png",
-    description:
-      "Pilgrims, seekers, and the local community share prasad at the ashram. Offerings help provide food for this service.",
-  },
-];
 
 const projects = [
   {
@@ -65,16 +34,9 @@ const projects = [
     description:
       "Gifts help provide teachers, learning materials, and food for children studying Sanskrit, dharma, and inner discipline.",
   },
-  {
-    name: "Global Spiritual Teaching",
-    sub: "Vedanta · Mahayog · Yoga",
-    img: "project-global-teaching.png",
-    description:
-      "Support retreats, online programmes, and teachings in Vedanta, Himalayan Siddha Mahayog, yoga, and meditation.",
-  },
 ];
 
-type Cause = (typeof dailySeva)[number];
+type Cause = (typeof projects)[number];
 
 function CauseCard({ cause }: { cause: Cause }) {
   return (
@@ -93,6 +55,18 @@ function CauseCard({ cause }: { cause: Cause }) {
         <p className="mt-3 text-sm leading-relaxed text-[#6c6157]">{cause.description}</p>
       </div>
     </article>
+  );
+}
+
+function SevaRow({ name, detail, amount }: { name: string; detail?: string; amount?: string }) {
+  return (
+    <li className="flex flex-col gap-1 border-b border-[#e9ddca] py-3.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-5">
+      <div>
+        <span className="text-sm font-medium leading-relaxed text-[#403328]">{name}</span>
+        {detail && <p className="mt-0.5 text-xs leading-relaxed text-[#73675a]">{detail}</p>}
+      </div>
+      {amount && <span className="shrink-0 text-sm font-medium tabular-nums text-[#835b2c]">NPR {amount}</span>}
+    </li>
   );
 }
 
@@ -130,40 +104,135 @@ export default function Donate() {
           </div>
         </div>
 
-        <section aria-labelledby="how-title" className="px-6 py-14 md:px-10 md:py-20 lg:px-16">
+        <section id="causes" aria-labelledby="causes-title" className="scroll-mt-20 px-6 py-16 md:px-10 md:py-24 lg:px-16">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-8 flex flex-col justify-between gap-3 md:flex-row md:items-end">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#a2712c]">A clear next step</p>
-                <h2 id="how-title" className="mt-2 font-['Cormorant_Garamond'] text-4xl font-light leading-tight text-[#30271e] md:text-5xl">
-                  How to offer your support
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-[#74685d]">You can choose a particular seva or support the Academy’s wider work.</p>
+            <div className="mb-10 max-w-3xl md:mb-12">
+              <h2 id="causes-title" className="font-['Cormorant_Garamond'] text-[clamp(2.7rem,5vw,4.5rem)] font-light leading-[1.05] tracking-[-0.025em] text-[#30271e]">How to offer your support</h2>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#6c6157]">Daan is an offering made in the spirit of selfless giving. Explore the teaching, daily care, and long-held hopes your support can nurture.</p>
             </div>
-            <ol className="grid gap-0 overflow-hidden rounded-[24px] border border-[#e7d9c5] bg-[#fffdf8] md:grid-cols-3">
-              <li className="border-b border-[#e7d9c5] p-6 md:border-b-0 md:border-r md:p-8">
-                <span className="font-['Cormorant_Garamond'] text-3xl text-[#b48a4e]">01</span>
-                <h3 className="mt-3 font-['Cormorant_Garamond'] text-2xl font-semibold text-[#332a22]">Choose what speaks to you</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#6c6157]">Explore the daily seva and ongoing projects below, or make a general offering.</p>
-              </li>
-              <li className="border-b border-[#e7d9c5] p-6 md:border-b-0 md:border-r md:p-8">
-                <span className="font-['Cormorant_Garamond'] text-3xl text-[#b48a4e]">02</span>
-                <h3 className="mt-3 font-['Cormorant_Garamond'] text-2xl font-semibold text-[#332a22]">Use the details on this page</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#6c6157]">
-                  Send your offering using the{" "}
-                  <a href="#bank-transfer" data-testid="link-bank-details-steps" className="font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">bank transfer details below</a>.
-                </p>
-              </li>
-              <li className="p-6 md:p-8">
-                <span className="font-['Cormorant_Garamond'] text-3xl text-[#b48a4e]">03</span>
-                <h3 className="mt-3 font-['Cormorant_Garamond'] text-2xl font-semibold text-[#332a22]">Need a hand?</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#6c6157]">
-                  If you have a question about your offering or need help with the details,{" "}
-                  <Link href="/contact" data-testid="link-contact-steps" className="font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">contact us</Link>.
-                </p>
-              </li>
-            </ol>
+
+            <div className="space-y-3">
+              <details className="group overflow-hidden rounded-[22px] border border-[#e4d5c0] bg-[#fffdf8] shadow-[0_8px_30px_rgba(61,46,25,0.035)]">
+                <summary data-testid="toggle-academy-work" className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-6 marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#a8722d] sm:px-8 sm:py-7 [&::-webkit-details-marker]:hidden">
+                  <span className="min-w-0">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">Teaching &amp; connection</span>
+                    <span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">Academy work</span>
+                    <span className="mt-2 block text-sm leading-relaxed text-[#75695d]">Making the teachings accessible, near and far.</span>
+                  </span>
+                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#dbc8aa] text-[#865b2b] transition-colors group-hover:bg-[#f5eee3]">
+                    <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" />
+                  </span>
+                </summary>
+                <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
+                  <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center lg:gap-12">
+                    <div className="overflow-hidden rounded-[16px] bg-[#e8ddca]">
+                      <img src={`${b}images/project-global-teaching.png`} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover lg:aspect-[4/3]" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#986c32]">Vedanta · Mahayog · Yoga</p>
+                      <h3 className="mt-2 font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">A living tradition of learning</h3>
+                      <p className="mt-3 text-sm leading-7 text-[#6c6157]">Support the Academy’s work in person and online, making the teachings accessible to more people.</p>
+                      <ul className="mt-5 divide-y divide-[#e8ddcc] border-y border-[#e8ddcc]">
+                        <li className="py-3">
+                          <h4 className="text-sm font-medium text-[#403328]">Meditation &amp; spiritual teachings</h4>
+                          <p className="mt-1 text-xs leading-relaxed text-[#73675a]">Vedanta, Himalayan Siddha Mahayog, yoga, and meditation instruction.</p>
+                        </li>
+                        <li className="py-3">
+                          <h4 className="text-sm font-medium text-[#403328]">Events &amp; retreats</h4>
+                          <p className="mt-1 text-xs leading-relaxed text-[#73675a]">Gatherings and programmes that bring the community together to learn and practise.</p>
+                        </li>
+                        <li className="py-3">
+                          <h4 className="text-sm font-medium text-[#403328]">Online programmes &amp; technology</h4>
+                          <p className="mt-1 text-xs leading-relaxed text-[#73675a]">The digital tools and infrastructure that help share teachings beyond the ashram.</p>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details className="group overflow-hidden rounded-[22px] border border-[#e4d5c0] bg-[#fffdf8] shadow-[0_8px_30px_rgba(61,46,25,0.035)]">
+                <summary data-testid="toggle-ashram-seva" className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-6 marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#a8722d] sm:px-8 sm:py-7 [&::-webkit-details-marker]:hidden">
+                  <span className="min-w-0">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">Care in practice</span>
+                    <span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">Ashram Seva</span>
+                    <span className="mt-2 block text-sm leading-relaxed text-[#75695d]">Daily worship, nourishment, and tending to this sacred place.</span>
+                  </span>
+                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#dbc8aa] text-[#865b2b] transition-colors group-hover:bg-[#f5eee3]">
+                    <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" />
+                  </span>
+                </summary>
+                <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
+                  <p className="mb-7 max-w-3xl text-sm leading-7 text-[#6c6157]">From the uninterrupted Ram mantra to meals shared at the ashram, these offerings support the rhythms of devotional life. Amounts below are in Nepali rupees (NPR).</p>
+                  <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+                    <div className="space-y-4">
+                      <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
+                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">Kirtan Seva</h3>
+                        <p className="mt-2 text-xs leading-relaxed text-[#73675a]">Since 2010, the Ram mantra has been chanted without interruption, 24 hours a day.</p>
+                        <ul className="mt-3"><SevaRow name="24-hour Shree Ram Jay Ram Jay Jay Ram for Hanumanji" amount="51,000" /></ul>
+                      </article>
+                      <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
+                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">Bhandara Seva</h3>
+                        <p className="mt-2 text-xs leading-relaxed text-[#73675a]">Pilgrims, seekers, and the local community share prasad at the ashram.</p>
+                        <ul className="mt-3">
+                          <SevaRow name="Bal Bhog" amount="2,100" />
+                          <SevaRow name="Food and dakshina for one day to sadhu santa staying at the ashram" />
+                          <SevaRow name="Simple Bhandara" amount="11,000" />
+                          <SevaRow name="Special Bhandara" amount="21,000" />
+                        </ul>
+                      </article>
+                      <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
+                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">Gau Seva</h3>
+                        <p className="mt-2 text-xs leading-relaxed text-[#73675a]">The ashram’s goshala shelters and tends to sacred cows.</p>
+                        <ul className="mt-3"><SevaRow name="Hay, grains, and medicines" amount="5,000–11,000 or more" /></ul>
+                      </article>
+                    </div>
+                    <div className="space-y-4">
+                      <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
+                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">Hanuman Ji Seva</h3>
+                        <p className="mt-2 text-xs leading-relaxed text-[#73675a]">Daily pūjā, oil lamps, flowers, and offerings sustain the Hanuman Temple and its atmosphere of devotion.</p>
+                        <ul className="mt-3">
+                          <SevaRow name="Laddu" amount="2,100" />
+                          <SevaRow name="108 Hanuman Chalisa Paath" amount="5,100" />
+                          <SevaRow name="Sundakanda Paath" amount="5,100" />
+                          <SevaRow name="Tuesday Special Seva (Chola Chaddauney)" amount="2,100" />
+                          <SevaRow name="Mala" amount="1,100" />
+                          <SevaRow name="Normal Aarati" amount="1,100" />
+                          <SevaRow name="Maha Aarati (Tuesday)" amount="2,100" />
+                          <SevaRow name="Full Day Seva to Hanuman Ji from early morning to Sayan Bhog" amount="11,000" />
+                        </ul>
+                      </article>
+                      <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
+                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">Care for the whole ashram</h3>
+                        <ul className="mt-3">
+                          <SevaRow name="Full Ashram Seva" detail="All ashram activities for one day" amount="51,000" />
+                          <SevaRow name="Garden Seva" detail="Garden maintenance, tools, seeds, and plants" amount="5,000 or more" />
+                        </ul>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details className="group overflow-hidden rounded-[22px] border border-[#e4d5c0] bg-[#fffdf8] shadow-[0_8px_30px_rgba(61,46,25,0.035)]">
+                <summary data-testid="toggle-ongoing-projects" className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-6 marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#a8722d] sm:px-8 sm:py-7 [&::-webkit-details-marker]:hidden">
+                  <span className="min-w-0">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">Places of devotion &amp; learning</span>
+                    <span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">Ongoing projects</span>
+                    <span className="mt-2 block text-sm leading-relaxed text-[#75695d]">The temple and education work taking shape over time.</span>
+                  </span>
+                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#dbc8aa] text-[#865b2b] transition-colors group-hover:bg-[#f5eee3]">
+                    <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" />
+                  </span>
+                </summary>
+                <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
+                  <div className="grid gap-4 lg:grid-cols-2">{projects.map((cause) => <CauseCard key={cause.name} cause={cause} />)}</div>
+                </div>
+              </details>
+            </div>
+            <p className="mt-7 max-w-3xl border-l-2 border-[#b48a4e] pl-5 text-sm leading-relaxed text-[#6c6157]">
+              If you are unsure where to direct your gift, general support is welcome. Bank details are below on this page.
+            </p>
           </div>
         </section>
 
@@ -210,33 +279,6 @@ export default function Donate() {
                 </div>
               </dl>
             </div>
-          </div>
-        </section>
-
-        <section id="causes" aria-labelledby="causes-title" className="scroll-mt-20 bg-[#faf7f0] px-6 py-16 md:px-10 md:py-20 lg:px-16">
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-10 max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#a2712c]">Ways to give</p>
-              <h2 id="causes-title" className="mt-2 font-['Cormorant_Garamond'] text-4xl font-light leading-tight text-[#30271e] md:text-5xl">Find a cause close to your heart.</h2>
-              <p className="mt-4 text-base leading-relaxed text-[#6c6157]">Daan is an offering made in the spirit of selfless giving. These are some of the ways support can serve the ashram community.</p>
-            </div>
-            <div className="mb-12">
-              <div className="mb-5 flex items-center gap-4">
-                <h3 className="shrink-0 text-xs font-semibold uppercase tracking-[0.22em] text-[#8e6330]">Everyday seva</h3>
-                <span className="h-px w-full bg-[#d9c9b0]" />
-              </div>
-              <div className="grid gap-4 lg:grid-cols-2">{dailySeva.map((cause) => <CauseCard key={cause.name} cause={cause} />)}</div>
-            </div>
-            <div>
-              <div className="mb-5 flex items-center gap-4">
-                <h3 className="shrink-0 text-xs font-semibold uppercase tracking-[0.22em] text-[#8e6330]">Ongoing projects</h3>
-                <span className="h-px w-full bg-[#d9c9b0]" />
-              </div>
-              <div className="grid gap-4 lg:grid-cols-2">{projects.map((cause) => <CauseCard key={cause.name} cause={cause} />)}</div>
-            </div>
-            <p className="mt-8 border-l-2 border-[#b48a4e] pl-5 text-sm leading-relaxed text-[#6c6157]">
-              Other ways to help include a full day of ashram service and tending the gardens. If you are unsure where to direct your gift, general ashram support is welcome.
-            </p>
           </div>
         </section>
 
