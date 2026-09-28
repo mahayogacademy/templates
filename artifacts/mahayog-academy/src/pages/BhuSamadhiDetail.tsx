@@ -464,8 +464,8 @@ export default function BhuSamadhiDetail() {
 
       <GallerySection
         year="2015"
-        place="Chatara, Nepal"
-        heading="Bhu-Samadhi at Chatara"
+        place="Chataradham, Nepal"
+        heading="Bhu-Samadhi at Chataradham"
         body="The 2015 Bhu-Samadhi took place during a year of great turbulence for Nepal — the same year as the devastating earthquake. Many disciples received it as an act of grace offered to the land itself. Thousands gathered to keep vigil, pray, and hold the occasion as a collective ceremony of protection and healing."
         previewSrcs={["bs2015-03-barley-harvest.jpg", "bs2015-02-inspection.jpg", "bs2015-01-in-chamber.jpg"]}
         bgColor="bg-[#f4ede0]"
