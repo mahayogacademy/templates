@@ -486,7 +486,7 @@ export default function BhuSamadhiDetail() {
         year="2008"
         place="Chataradham, Nepal"
         heading="Bhu-Samadhi at Chataradham"
-        body="Students and disciples gathered at Chataradham to witness the Bhu-Samadhi their Guru had told them of in his teachings. He remained within the sealed earth for nine days."
+        body="In 2008, Gurudev entered Bhu-Samadhi in Nepal for nine days. This extraordinary spiritual undertaking became a powerful expression of the ancient yogic tradition, restoring practical understanding of a sacred practice rarely witnessed in modern times."
         previewSrcs={["bs2008-03-entering-pit.jpg", "bs2008-10-barley-grown.jpg", "bs2008-17-emerging.jpg"]}
         bgColor="bg-[#f4ede0]"
       >
