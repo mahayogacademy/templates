@@ -112,41 +112,31 @@ export default function Donate() {
     <div className="min-h-[100dvh] bg-[#faf7f0] text-[#3d3830]">
       <Nav />
       <main>
-        <section aria-labelledby="donate-title" className="relative overflow-hidden border-b border-[#e8ddcd] bg-[#f5eee3]">
-          <div className="pointer-events-none absolute -left-24 top-10 h-96 w-96 rounded-full border border-[#dbc8aa]/45" />
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pb-10 pt-14 md:grid-cols-[1.06fr_0.94fr] md:gap-16 md:px-10 md:pb-16 md:pt-20 lg:px-16">
-            <div className="relative z-10 max-w-[650px]">
-              <div className="mb-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#a2712c]">
-                <span className="h-px w-8 bg-[#bd9251]" /> Daan · Selfless giving
-              </div>
-              <h1 id="donate-title" className="font-['Cormorant_Garamond'] text-[clamp(3.6rem,7vw,7rem)] font-light leading-[0.87] tracking-[-0.045em] text-[#30271e]">
-                Give to the<br /><em className="font-light text-[#a8722d]">life of the ashram.</em>
-              </h1>
-              <p className="mt-7 max-w-lg text-base leading-[1.85] text-[#62584e] md:text-lg">
-                Your offering can support everyday seva, food for visitors, care for the goshala, and spaces for learning and worship.
-              </p>
-              <a href="#bank-transfer" data-testid="link-bank-details-hero" className="mt-8 inline-flex items-center justify-center gap-3 rounded-full bg-[#a8722d] px-7 py-4 text-sm font-medium text-[#fffaf0] shadow-[0_8px_24px_rgba(108,70,25,0.16)] transition-colors hover:bg-[#86551f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8722d] sm:text-base">
-                See bank transfer details <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-              </a>
-              <a href="#causes" data-testid="link-causes-hero" className="mt-5 flex w-fit items-center gap-2 text-sm font-medium text-[#86551f] underline underline-offset-4 hover:text-[#5f3c17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8722d]">
-                Explore ways to give <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </a>
-              <p className="mt-5 text-xs leading-relaxed text-[#827568]">
-                Bank transfer details are below. This page does not process payments online.
-              </p>
-            </div>
-            <div className="relative hidden md:block">
-              <div className="absolute -left-5 -top-5 h-full w-full rounded-t-[180px] rounded-b-[8px] border border-[#bf9b64]/65" />
-              <div className="relative h-[500px] overflow-hidden rounded-t-[180px] rounded-b-[8px] lg:h-[560px]">
-                <img src={`${b}images/donate-hero.png`} alt="A diya lamp offered in devotion" className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#271a0c]/65 via-transparent to-transparent" />
-                <p className="absolute bottom-8 left-8 right-8 font-['Cormorant_Garamond'] text-2xl italic text-[#fff8e9]">
-                  A simple act of care, offered freely.
-                </p>
-              </div>
-            </div>
+        <section aria-labelledby="donate-title" className="relative flex min-h-[420px] items-end overflow-hidden bg-[#28170d] px-6 pb-10 pt-20 md:min-h-[500px] md:px-10 md:pb-14 lg:px-16">
+          <img src={`${b}images/donate-hero.png`} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#160b05]/85 via-[#160b05]/20 to-transparent" />
+          <div className="relative z-10 mx-auto w-full max-w-7xl">
+            <h1 id="donate-title" className="max-w-3xl font-['Cormorant_Garamond'] text-[clamp(3.3rem,7vw,6.5rem)] font-light leading-[0.95] tracking-[-0.035em] text-white">
+              Give to the<br /><em className="font-light text-[#f2cf87]">life of the ashram.</em>
+            </h1>
           </div>
         </section>
+
+        <div className="border-b border-[#e8ddcd] bg-[#f5eee3] px-6 py-8 md:px-10 md:py-10 lg:px-16">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-12">
+            <p className="max-w-xl text-base leading-relaxed text-[#62584e] md:text-lg">
+              Your offering can support everyday seva, food for visitors, care for the goshala, and spaces for learning and worship.
+            </p>
+            <div className="flex shrink-0 flex-col items-start gap-4 sm:flex-row sm:items-center">
+              <a href="#bank-transfer" data-testid="link-bank-details-hero" className="inline-flex items-center justify-center gap-3 rounded-full bg-[#a8722d] px-7 py-4 text-sm font-medium text-white transition-colors hover:bg-[#86551f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8722d]">
+                See bank transfer details <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
+              <a href="#causes" data-testid="link-causes-hero" className="inline-flex items-center gap-2 text-sm font-medium text-[#86551f] underline underline-offset-4 hover:text-[#5f3c17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8722d]">
+                Explore ways to give <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
 
         <section aria-labelledby="how-title" className="px-6 py-14 md:px-10 md:py-20 lg:px-16">
           <div className="mx-auto max-w-7xl">
