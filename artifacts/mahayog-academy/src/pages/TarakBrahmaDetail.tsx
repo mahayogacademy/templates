@@ -369,7 +369,7 @@ export default function TarakBrahmaDetail() {
               A sight not seen in Nepal for seven centuries
             </h2>
             <p className="text-[#6a5c48] text-base mt-4 max-w-2xl mx-auto leading-relaxed">
-              At the culmination of the Mahayagya, hundreds of sacred fires were lit simultaneously across the grounds in an ancient Vedic pattern. Thousands stood witness through the night, the sky alive with flame and the air resonant with mantra.
+              At the culmination of the Mahayagya countless sacred wicks illuminated together in a vast offering of light. Thousands gathered to witness the grounds glow as prayers and mantras filled the atmosphere.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
