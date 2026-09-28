@@ -1,22 +1,12 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
-import { MapPin, Monitor, CalendarDays, ChevronDown } from "lucide-react";
+import { Monitor, CalendarDays, ChevronDown } from "lucide-react";
 import { useState } from "react";
 
 const b = import.meta.env.BASE_URL;
 
 const WAYS = [
-  {
-    icon: MapPin,
-    title: "In-Person Darshan",
-    sub: "At the Ashram & Sacred Sites",
-    desc: "Visit His Holiness at the head ashram in Baharachettra, Nepal. Direct proximity, personal blessing, and immersion in the ashram's living spiritual atmosphere.",
-    detail: "Contact the ashram to confirm availability before visiting.",
-    cta: { label: "Plan Your Visit", href: "/ashram" },
-    bg: "bg-[#fdf8f0]",
-    border: "border-[#e8dece]",
-  },
   {
     icon: Monitor,
     title: "Online Satsang",
@@ -161,17 +151,17 @@ export default function GuruDarshan() {
         </div>
       </section>
 
-      {/* ── THREE WAYS ── */}
+      {/* ── TWO WAYS ── */}
       <section className="py-20 px-6" style={{ background: "linear-gradient(180deg, #f5ede0 0%, #ede3cf 100%)" }}>
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
             <p className="text-xs uppercase tracking-[0.25em] text-[#b8892a] font-medium mb-3">How to Receive</p>
             <h2 className="font-['Cormorant_Garamond'] text-4xl font-light text-[#3d3830]">
-              Three Pathways to Darshan
+              Two Pathways to Darshan
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {WAYS.map((w) => {
               const Icon = w.icon;
               return (
