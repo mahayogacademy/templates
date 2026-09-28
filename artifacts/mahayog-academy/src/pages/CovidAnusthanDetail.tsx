@@ -131,13 +131,13 @@ export default function CovidAnusthanDetail() {
           </h2>
           <div className="space-y-5 text-[#4a3f32] text-base leading-[1.9]">
             <p>
-              In the spring of 2020, Nepal and the world faced an unprecedented public health emergency. As governments imposed lockdowns and hospitals strained under pressure, Jagadguru Mahayogi Siddhababa turned to what the Vedic tradition has always offered in times of collective affliction: a structured, disciplined <em>anusthan</em> — a ceremonial programme of inner and outer purification.
+              In the spring of 2020, Nepal and the world faced an unprecedented public health emergency. As governments imposed lockdowns and hospitals strained under pressure, Jagadguru Mahayogi Siddhababa turned to what the Vedic tradition has always offered in times of collective affliction: a structured, disciplined <em>anusthan</em>, a ceremonial programme of inner and outer purification.
             </p>
             <p>
-              The Himalayan Siddha Mahayog Anusthan was not a retreat from the crisis but an active engagement with it. Drawing on the Vedic understanding that disease arises from imbalance — physical, energetic, and spiritual — Siddhababa offered a 15-day protocol that addressed all three dimensions simultaneously: Ayurvedic diet and herbs for the body, pranayama and yogasana for the vital energy, and mantra, celibacy, and silence for the mind and spirit.
+              The Himalayan Siddha Mahayog Anusthan was not a retreat from the crisis but an active engagement with it. Drawing on the Vedic understanding that disease arises from imbalance, Siddhababa offered a 15-day protocol that addressed all dimensions simultaneously: Ayurvedic diet and herbs for the body, pranayama and yogasana for the vital energy, and mantra, celibacy, and meditation for the mind and spirit.
             </p>
             <p>
-              Broadcast live each morning from 5 to 7 AM Nepal Standard Time on the <em>Himalayan Siddha Mahayog</em> YouTube channel, the programme reached thousands of households across Nepal and around the world — families following the practice in their own homes, guided daily by Siddhababa's instructions.
+              Broadcast live each morning from 5 to 7 AM Nepal Standard Time on the <em>Himalayan Siddha Mahayog</em> YouTube channel, the programme reached thousands of households across Nepal and around the world: families following the practice in their own homes, guided daily by Siddhababa's instructions.
             </p>
             <p className="text-[#6a5c48] italic border-l-2 border-[#b8892a]/40 pl-4">
               The entire program was conducted in accordance with the directives of the World Health Organization and the policies of the Government of Nepal — a modern response grounded in ancient knowledge.
