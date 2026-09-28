@@ -1,485 +1,234 @@
-import { useState } from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
-import { ArrowRight, Copy, CheckCheck, Heart } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Heart, ShieldCheck } from "lucide-react";
 
 const b = import.meta.env.BASE_URL;
+const OFFICIAL_DAAN_URL = "https://siddhamahayog.org/page/daan";
 
-const SEVA_OPTIONS = [
+const dailySeva = [
   {
     name: "Gau Seva",
     sub: "Care of Sacred Cows",
     img: "seva-gau-seva.png",
     description:
-      "The ashram's goshala shelters and tends to sacred cows, which are revered as an embodiment of divine grace. Your contribution provides fodder, care, and shelter for these gentle beings.",
+      "The ashram's goshala shelters and tends to sacred cows. Gifts help provide fodder, medicine, and daily care.",
   },
   {
     name: "Hanuman Pūjā",
     sub: "Temple Worship",
     img: "seva-hanuman-puja.png",
     description:
-      "Daily pūjā, oil lamps, flowers, and offerings sustain the Hanuman Temple. Your donation keeps the sacred flame burning and the atmosphere of devotion alive.",
+      "Daily pūjā, oil lamps, flowers, and offerings sustain the Hanuman Temple and its atmosphere of devotion.",
   },
   {
     name: "Akhanda Kīrtan",
     sub: "Continuous Chanting",
     img: "seva-akhanda-kirtan.png",
     description:
-      "Since 2010, the Ram mantra has been chanted without interruption, 24 hours a day. Supporting this seva ensures this unbroken stream of sacred sound continues.",
+      "Since 2010, the Ram mantra has been chanted without interruption, 24 hours a day. Support helps sustain this ongoing seva.",
   },
   {
     name: "Brahmand Bhojan",
-    sub: "Prasad Distribution",
+    sub: "Food Offerings",
     img: "seva-brahmand-bhojan.png",
     description:
-      "Every day, pilgrims, seekers, and the local community receive prasad at the ashram. Your offering feeds hundreds and embodies the spirit of selfless giving.",
+      "Pilgrims, seekers, and the local community share prasad at the ashram. Offerings help provide food for this service.",
   },
 ];
 
-const PROJECTS = [
+const projects = [
   {
     name: "108 Hanuman Temple",
     sub: "Sacred Construction",
     img: "project-hanuman-temple.png",
     description:
-      "A landmark temple dedicated to Lord Hanuman is being built at the ashram. Your support helps fund the construction, carving, and consecration of this enduring centre of devotion.",
+      "Support the construction, carving, and consecration of a temple dedicated to Lord Hanuman at the ashram.",
   },
   {
     name: "Ram Mandir",
     sub: "Temple of Lord Rāma",
     img: "project-ram-mandir.png",
     description:
-      "A dedicated Ram Mandir will serve as a permanent place of worship and pilgrimage. Donations contribute to the building, ornamentation, and daily maintenance of this sacred space.",
+      "Help build and maintain a dedicated place of worship and pilgrimage for Lord Rāma.",
   },
   {
     name: "Gurukul",
     sub: "Vedic Education",
     img: "project-gurukul.png",
     description:
-      "The Gurukul provides children with a traditional Vedic education rooted in Sanskrit, dharma, and inner discipline. Your gift helps fund teachers, materials, food, and the future of this living tradition.",
+      "Gifts help provide teachers, learning materials, and food for children studying Sanskrit, dharma, and inner discipline.",
   },
   {
     name: "Global Spiritual Teaching",
     sub: "Vedanta · Mahayog · Yoga",
     img: "project-global-teaching.png",
     description:
-      "Reaching seekers worldwide through teachings in Vedanta, Himalayan Siddha Mahayog, yoga, and meditation. Your support enables retreats, online programmes, and outreach across continents.",
+      "Support retreats, online programmes, and teachings in Vedanta, Himalayan Siddha Mahayog, yoga, and meditation.",
   },
 ];
 
-const PURPOSES = [
-  "Guru Seva",
-  "Full Day Ashram Seva",
-  "Gau Seva",
-  "Hanuman Pūjā",
-  "Akhanda Kīrtan",
-  "Brahmand Bhojan",
-  "108 Hanuman Temple",
-  "Ram Mandir",
-  "Gurukul",
-  "Global Spiritual Teaching",
-  "General Ashram Support",
-  "Other",
-];
+type Cause = (typeof dailySeva)[number];
 
-const NEPAL_ACCOUNT = {
-  bankName: "Nepal SBI Bank Ltd.",
-  accountName: "Jagadguru Ramanadacharya Seva Peeth",
-  accountNumber: "XXXXXXXXXXXXXXXX",
-  branch: "Itahari Branch, Sunsari",
-  swiftCode: "NSBINPKA",
-};
-
-const INTL_ACCOUNT = {
-  bankName: "Nepal SBI Bank Ltd.",
-  accountName: "Jagadguru Ramanadacharya Seva Peeth",
-  accountNumber: "XXXXXXXXXXXXXXXX",
-  swiftCode: "NSBINPKA",
-  iban: "—",
-  address: "Baharachettra, Sunsari, Nepal",
-};
-
-function CopyField({ label, value }: { label: string; value: string }) {
-  const [copied, setCopied] = useState(false);
-  function copy() {
-    navigator.clipboard.writeText(value).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  }
+function CauseCard({ cause }: { cause: Cause }) {
   return (
-    <div className="flex items-center justify-between py-3 border-b border-[#e8dece] last:border-b-0 gap-4">
-      <div>
-        <p className="text-sm uppercase tracking-[0.2em] text-[#9a8f84] font-medium mb-0.5">{label}</p>
-        <p className="text-base text-[#2e2820] font-medium">{value}</p>
+    <article className="group flex flex-col sm:flex-row overflow-hidden rounded-[20px] border border-[#e5d9c7] bg-[#fffdf8] transition-colors hover:border-[#c69b53]">
+      <div className="h-40 sm:h-auto sm:w-[34%] shrink-0 overflow-hidden bg-[#e9ddca]">
+        <img
+          src={`${b}images/${cause.img}`}
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
       </div>
-      <button
-        onClick={copy}
-        className="shrink-0 flex items-center gap-1.5 text-xs text-[#b8892a] hover:text-[#9d7422] transition-colors px-3 py-1.5 rounded-full border border-[#e2d0b8] hover:border-[#d4a843] bg-white"
-      >
-        {copied ? <CheckCheck className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-        {copied ? "Copied" : "Copy"}
-      </button>
-    </div>
+      <div className="flex flex-col justify-center p-5 sm:p-6">
+        <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.19em] text-[#a5752b]">{cause.sub}</p>
+        <h4 className="font-['Cormorant_Garamond'] text-[27px] leading-none font-semibold text-[#332a22]">{cause.name}</h4>
+        <p className="mt-3 text-sm leading-relaxed text-[#6c6157]">{cause.description}</p>
+      </div>
+    </article>
   );
 }
 
-function ReferenceBuilder() {
-  const [name, setName] = useState("");
-  const [purpose, setPurpose] = useState(PURPOSES[0]);
-  const [otherText, setOtherText] = useState("");
-  const [comments, setComments] = useState("");
-  const [copied, setCopied] = useState(false);
-
-  const isOther = purpose === "Other";
-  const purposeLabel = isOther ? (otherText.trim() || "") : purpose;
-  const isReady = name.trim().length > 0 && (!isOther || otherText.trim().length > 0);
-
-  function buildRef(fallbackName = "[Your Name]", fallbackPurpose?: string) {
-    const n = name.trim() || fallbackName;
-    const p = purposeLabel || fallbackPurpose || "Please specify";
-    const c = comments.trim();
-    return c ? `${n} | ${p} | ${c}` : `${n} | ${p}`;
-  }
-
-  const displayReference = buildRef(name.trim() ? undefined : "[Your Name]");
-
-  function copy() {
-    if (!isReady) return;
-    navigator.clipboard.writeText(buildRef()).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    });
-  }
-
+function OfficialLink({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="bg-white rounded-2xl border border-[#e8dece] shadow-sm p-8 mb-10">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-8 h-8 rounded-full bg-[#b8892a] flex items-center justify-center text-white text-sm font-semibold shrink-0">1</div>
-        <div>
-          <p className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2e2820]">Build Your Payment Reference</p>
-          <p className="text-sm text-[#9a8f84]">Generate the reference text to paste into your bank transfer</p>
-        </div>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-4 mb-4">
-        {/* Name */}
-        <div>
-          <label className="block text-xs uppercase tracking-[0.2em] text-[#9a8f84] font-medium mb-2">Your Full Name</label>
-          <input
-            type="text"
-            placeholder="e.g. Jane Smith"
-            value={name}
-            onChange={(e) => { setName(e.target.value); setCopied(false); }}
-            className="w-full px-4 py-3 rounded-xl border border-[#e2d0b8] bg-[#faf9f6] text-[#2e2820] text-base placeholder:text-[#b8a898] focus:outline-none focus:border-[#b8892a] focus:ring-2 focus:ring-[#b8892a]/15 transition"
-          />
-        </div>
-
-        {/* Purpose */}
-        <div>
-          <label className="block text-xs uppercase tracking-[0.2em] text-[#9a8f84] font-medium mb-2">Purpose of Donation</label>
-          <select
-            value={purpose}
-            onChange={(e) => { setPurpose(e.target.value); setCopied(false); }}
-            className="w-full px-4 py-3 rounded-xl border border-[#e2d0b8] bg-[#faf9f6] text-[#2e2820] text-base focus:outline-none focus:border-[#b8892a] focus:ring-2 focus:ring-[#b8892a]/15 transition appearance-none cursor-pointer"
-          >
-            {PURPOSES.map((p) => (
-              <option key={p} value={p}>{p}</option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      {/* Other — custom text input */}
-      {isOther && (
-        <div className="mb-4">
-          <label className="block text-xs uppercase tracking-[0.2em] text-[#9a8f84] font-medium mb-2">Please Specify</label>
-          <input
-            type="text"
-            placeholder="e.g. Ashram renovation fund"
-            value={otherText}
-            onChange={(e) => { setOtherText(e.target.value); setCopied(false); }}
-            className="w-full px-4 py-3 rounded-xl border border-[#e2d0b8] bg-[#faf9f6] text-[#2e2820] text-base placeholder:text-[#b8a898] focus:outline-none focus:border-[#b8892a] focus:ring-2 focus:ring-[#b8892a]/15 transition"
-          />
-        </div>
-      )}
-
-      {/* Comments — optional, always visible */}
-      <div className="mb-6">
-        <label className="block text-xs uppercase tracking-[0.2em] text-[#9a8f84] font-medium mb-2">
-          Comments <span className="normal-case tracking-normal text-[#b8a898]">(optional)</span>
-        </label>
-        <input
-          type="text"
-          placeholder="e.g. In memory of my grandfather"
-          value={comments}
-          onChange={(e) => { setComments(e.target.value); setCopied(false); }}
-          className="w-full px-4 py-3 rounded-xl border border-[#e2d0b8] bg-[#faf9f6] text-[#2e2820] text-base placeholder:text-[#b8a898] focus:outline-none focus:border-[#b8892a] focus:ring-2 focus:ring-[#b8892a]/15 transition"
-        />
-      </div>
-
-      {/* Generated reference */}
-      <div className="rounded-xl border border-[#e2d0b8] bg-[#fdf6ec] p-4 flex items-center justify-between gap-4">
-        <div className="flex-1 min-w-0">
-          <p className="text-sm uppercase tracking-[0.2em] text-[#9a8f84] font-medium mb-1">Your Payment Reference</p>
-          <p className={`text-lg font-semibold font-['Cormorant_Garamond'] truncate ${isReady ? "text-[#2e2820]" : "text-[#b8a898] italic"}`}>
-            {displayReference}
-          </p>
-        </div>
-        <button
-          onClick={copy}
-          disabled={!isReady}
-          className={`shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
-            isReady
-              ? copied
-                ? "bg-green-600 text-white"
-                : "bg-[#b8892a] hover:bg-[#9d7422] text-white shadow-md shadow-[#b8892a]/20"
-              : "bg-[#e8dece] text-[#b8a898] cursor-not-allowed"
-          }`}
-        >
-          {copied ? <CheckCheck className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-          {copied ? "Copied!" : "Copy Reference"}
-        </button>
-      </div>
-      {!isReady && (
-        <p className="text-xs text-[#b8a898] mt-2 text-center">
-          {!name.trim() && isOther && !otherText.trim()
-            ? "Enter your name and specify your purpose above"
-            : !name.trim()
-              ? "Enter your name above to generate and copy your reference"
-              : "Please specify your purpose above"}
-        </p>
-      )}
-    </div>
+    <a
+      href={OFFICIAL_DAAN_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-testid={compact ? "link-official-daan-bottom" : "link-official-daan-hero"}
+      className={`inline-flex items-center justify-center gap-3 rounded-full bg-[#a8722d] font-medium text-[#fffaf0] shadow-[0_8px_24px_rgba(108,70,25,0.16)] transition-colors hover:bg-[#86551f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8722d] ${compact ? "px-6 py-3 text-sm" : "px-7 py-4 text-sm sm:text-base"}`}
+    >
+      View current donation details <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+      <span className="sr-only">(opens external site in a new tab)</span>
+    </a>
   );
 }
 
 export default function Donate() {
   return (
-    <div className="bg-[#faf9f6] text-[#3d3830] min-h-screen">
+    <div className="min-h-[100dvh] bg-[#faf7f0] text-[#3d3830]">
       <Nav />
-
-      {/* ── HERO ── */}
-      <section className="relative h-[70vh] min-h-[500px] flex items-end justify-center overflow-hidden pb-0">
-        <img
-          src={`${b}images/donate-hero.png`}
-          alt="Offering a diya — a lamp of devotion"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        {/* top-to-bottom cream fade for seamless transition */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1a0f05]/55 via-[#1a0f05]/20 to-[#faf9f6]" />
-        {/* bottom-to-mid dark layer so text stays legible */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f05]/80 via-[#1a0f05]/50 to-transparent" />
-        <div className="relative z-10 text-center px-6 max-w-3xl mx-auto pb-20">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-12 bg-[#e8c56a]" />
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2C12 2 15 9 22 12C22 12 15 15 12 22C12 22 9 15 2 12C2 12 9 9 12 2Z" stroke="#e8c56a" strokeWidth="1.2" fill="none"/>
-            </svg>
-            <div className="h-px w-12 bg-[#e8c56a]" />
-          </div>
-          <h1 className="font-['Cormorant_Garamond'] text-5xl md:text-7xl font-light text-white leading-tight mb-4">
-            Offer Your Support
-          </h1>
-          <p className="text-lg text-[#f0e4c8] tracking-widest uppercase font-light">
-            Every gift sustains a living place of wisdom &amp; grace
-          </p>
-        </div>
-      </section>
-
-      {/* ── WHY DONATE ── */}
-      <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <span className="uppercase tracking-[0.25em] text-xs text-[#b8892a] font-medium">The Sacred Mission</span>
-          <h2 className="font-['Cormorant_Garamond'] text-4xl md:text-5xl font-light text-[#2e2820] mt-3 mb-8 leading-snug">
-            Why Your Gift Matters
-          </h2>
-          <div className="h-px w-12 bg-[#b8892a]/50 mx-auto mb-8" />
-          <p className="text-lg text-[#5a5248] leading-relaxed mb-6">
-            Mahayogi Siddhababa Spiritual Academy is a not-for-profit, volunteer-run centre and holds no commercial interests.
-          </p>
-          <p className="text-lg text-[#5a5248] leading-relaxed">
-            Its services — gau seva, prasad distribution, spiritual education, and the welcoming of seekers from every corner of the world — is sustained entirely by the generosity of devotees and well-wishers.
-          </p>
-          <p className="font-['Cormorant_Garamond'] text-2xl font-light italic text-[#b8892a] mt-10">
-            "Your kindness keeps the lamp of service burning."
-          </p>
-        </div>
-      </section>
-
-      {/* ── SEVA OPTIONS ── */}
-      <section className="py-16 px-6 bg-[#f5ece0] border-t border-b border-[#e2d0b8]">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="uppercase tracking-[0.25em] text-xs text-[#b8892a] font-medium">Choose Your Offering</span>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl font-light text-[#2e2820] mt-2">Where Your Gift Goes</h2>
-          </div>
-
-          {/* Daily Seva */}
-          <p className="text-xs uppercase tracking-[0.25em] text-[#9a8f84] font-medium mb-5">Daily Ashram Seva</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
-            {SEVA_OPTIONS.map((s) => (
-              <div
-                key={s.name}
-                className="flex flex-col rounded-2xl bg-white border border-[#e2d0b8] shadow-sm hover:shadow-md hover:border-[#d4a843]/50 transition-all duration-300 overflow-hidden"
-              >
-                <div className="overflow-hidden" style={{ height: "160px" }}>
-                  <img
-                    src={`${b}images/${s.img}`}
-                    alt={s.name}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-5 flex flex-col flex-1">
-                  <p className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2e2820] mb-0.5">{s.name}</p>
-                  <p className="text-xs uppercase tracking-[0.15em] text-[#b8892a] font-medium mb-3">{s.sub}</p>
-                  <p className="text-sm text-[#6a6058] leading-relaxed flex-1">{s.description}</p>
-                </div>
+      <main>
+        <section aria-labelledby="donate-title" className="relative overflow-hidden border-b border-[#e8ddcd] bg-[#f5eee3]">
+          <div className="pointer-events-none absolute -left-24 top-10 h-96 w-96 rounded-full border border-[#dbc8aa]/45" />
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pb-10 pt-14 md:grid-cols-[1.06fr_0.94fr] md:gap-16 md:px-10 md:pb-16 md:pt-20 lg:px-16">
+            <div className="relative z-10 max-w-[650px]">
+              <div className="mb-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#a2712c]">
+                <span className="h-px w-8 bg-[#bd9251]" /> Daan · Selfless giving
               </div>
-            ))}
-          </div>
-
-          {/* Divider */}
-          <div className="flex items-center gap-4 mb-10">
-            <div className="flex-1 h-px bg-[#e2d0b8]" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#b8892a]/50" />
-            <div className="flex-1 h-px bg-[#e2d0b8]" />
-          </div>
-
-          {/* Ongoing Projects */}
-          <p className="text-xs uppercase tracking-[0.25em] text-[#9a8f84] font-medium mb-5">Ongoing Projects</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PROJECTS.map((s) => (
-              <div
-                key={s.name}
-                className="flex flex-col rounded-2xl bg-white border border-[#e2d0b8] shadow-sm hover:shadow-md hover:border-[#d4a843]/50 transition-all duration-300 overflow-hidden"
-              >
-                <div className="overflow-hidden" style={{ height: "160px" }}>
-                  <img
-                    src={`${b}images/${s.img}`}
-                    alt={s.name}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-5 flex flex-col flex-1">
-                  <p className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2e2820] mb-0.5">{s.name}</p>
-                  <p className="text-xs uppercase tracking-[0.15em] text-[#b8892a] font-medium mb-3">{s.sub}</p>
-                  <p className="text-sm text-[#6a6058] leading-relaxed flex-1">{s.description}</p>
-                </div>
+              <h1 id="donate-title" className="font-['Cormorant_Garamond'] text-[clamp(3.6rem,7vw,7rem)] font-light leading-[0.87] tracking-[-0.045em] text-[#30271e]">
+                Give to the<br /><em className="font-light text-[#a8722d]">life of the ashram.</em>
+              </h1>
+              <p className="mt-7 max-w-lg text-base leading-[1.85] text-[#62584e] md:text-lg">
+                Your offering can support everyday seva, food for visitors, care for the goshala, and spaces for learning and worship.
+              </p>
+              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <OfficialLink />
+                <span className="text-xs leading-relaxed text-[#766a5e] sm:max-w-[155px]">
+                  Opens the official Siddhamahayog Daan page.
+                </span>
               </div>
-            ))}
+              <a href="#causes" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#86551f] underline underline-offset-4 hover:text-[#5f3c17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8722d]">
+                Explore ways to give <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+              <p className="mt-5 text-xs leading-relaxed text-[#827568]">
+                No payment is taken on this page. Please confirm the current details on the official site before transferring.
+              </p>
+            </div>
+            <div className="relative hidden md:block">
+              <div className="absolute -left-5 -top-5 h-full w-full rounded-t-[180px] rounded-b-[8px] border border-[#bf9b64]/65" />
+              <div className="relative h-[500px] overflow-hidden rounded-t-[180px] rounded-b-[8px] lg:h-[560px]">
+                <img src={`${b}images/donate-hero.png`} alt="A diya lamp offered in devotion" className="h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#271a0c]/65 via-transparent to-transparent" />
+                <p className="absolute bottom-8 left-8 right-8 font-['Cormorant_Garamond'] text-2xl italic text-[#fff8e9]">
+                  A simple act of care, offered freely.
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── HOW TO DONATE ── */}
-      <section className="py-20 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-14">
-            <span className="uppercase tracking-[0.25em] text-xs text-[#b8892a] font-medium">Bank Transfer</span>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl font-light text-[#2e2820] mt-2">How to Donate</h2>
-            <p className="text-base text-[#6a6058] mt-4 max-w-xl mx-auto leading-relaxed">
-              Follow the two steps below — build your reference first, then use the bank details to complete your transfer.
-            </p>
+        <section aria-labelledby="how-title" className="px-6 py-14 md:px-10 md:py-20 lg:px-16">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-8 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#a2712c]">A clear next step</p>
+                <h2 id="how-title" className="mt-2 font-['Cormorant_Garamond'] text-4xl font-light leading-tight text-[#30271e] md:text-5xl">
+                  How to offer your support
+                </h2>
+              </div>
+              <p className="max-w-sm text-sm leading-relaxed text-[#74685d]">You can choose a particular seva or simply support the ashram’s wider work.</p>
+            </div>
+            <ol className="grid gap-0 overflow-hidden rounded-[24px] border border-[#e7d9c5] bg-[#fffdf8] md:grid-cols-3">
+              <li className="border-b border-[#e7d9c5] p-6 md:border-b-0 md:border-r md:p-8">
+                <span className="font-['Cormorant_Garamond'] text-3xl text-[#b48a4e]">01</span>
+                <h3 className="mt-3 font-['Cormorant_Garamond'] text-2xl font-semibold text-[#332a22]">Choose what speaks to you</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#6c6157]">Explore the daily seva and ongoing projects below, or make a general offering.</p>
+              </li>
+              <li className="border-b border-[#e7d9c5] p-6 md:border-b-0 md:border-r md:p-8">
+                <span className="font-['Cormorant_Garamond'] text-3xl text-[#b48a4e]">02</span>
+                <h3 className="mt-3 font-['Cormorant_Garamond'] text-2xl font-semibold text-[#332a22]">Check the official Daan page</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#6c6157]">Find the current instructions and transfer information directly from Siddhamahayog.</p>
+              </li>
+              <li className="p-6 md:p-8">
+                <span className="font-['Cormorant_Garamond'] text-3xl text-[#b48a4e]">03</span>
+                <h3 className="mt-3 font-['Cormorant_Garamond'] text-2xl font-semibold text-[#332a22]">Need a hand?</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#6c6157]">
+                  If you have a question about your offering or need help with the details,{" "}
+                  <Link href="/contact" data-testid="link-contact-steps" className="font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">contact us</Link>.
+                </p>
+              </li>
+            </ol>
           </div>
+        </section>
 
-          {/* Step 1 — Reference Builder */}
-          <ReferenceBuilder />
-
-          {/* Step 2 — Bank Details */}
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-8 rounded-full bg-[#b8892a] flex items-center justify-center text-white text-sm font-semibold shrink-0">2</div>
+        <section id="causes" aria-labelledby="causes-title" className="scroll-mt-20 border-y border-[#e4d5c0] bg-[#f1e8da] px-6 py-16 md:px-10 md:py-20 lg:px-16">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-10 max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#a2712c]">Ways to give</p>
+              <h2 id="causes-title" className="mt-2 font-['Cormorant_Garamond'] text-4xl font-light leading-tight text-[#30271e] md:text-5xl">Find a cause close to your heart.</h2>
+              <p className="mt-4 text-base leading-relaxed text-[#6c6157]">Daan is an offering made in the spirit of selfless giving. These are some of the ways support can serve the ashram community.</p>
+            </div>
+            <div className="mb-12">
+              <div className="mb-5 flex items-center gap-4">
+                <h3 className="shrink-0 text-xs font-semibold uppercase tracking-[0.22em] text-[#8e6330]">Everyday seva</h3>
+                <span className="h-px w-full bg-[#d9c9b0]" />
+              </div>
+              <div className="grid gap-4 lg:grid-cols-2">{dailySeva.map((cause) => <CauseCard key={cause.name} cause={cause} />)}</div>
+            </div>
             <div>
-              <p className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2e2820]">Transfer to the Ashram Account</p>
-              <p className="text-sm text-[#9a8f84]">Use the bank details below and paste your reference into the payment notes</p>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-
-            {/* Nepal / Domestic */}
-            <div className="bg-white rounded-2xl border border-[#e8dece] p-8 shadow-sm">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-full bg-[#b8892a]/10 flex items-center justify-center shrink-0">
-                  <span className="text-sm">🇳🇵</span>
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#9a8f84] font-medium">Domestic Transfer</p>
-                  <p className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2e2820]">Nepal</p>
-                </div>
+              <div className="mb-5 flex items-center gap-4">
+                <h3 className="shrink-0 text-xs font-semibold uppercase tracking-[0.22em] text-[#8e6330]">Ongoing projects</h3>
+                <span className="h-px w-full bg-[#d9c9b0]" />
               </div>
-              <CopyField label="Bank Name" value={NEPAL_ACCOUNT.bankName} />
-              <CopyField label="Account Name" value={NEPAL_ACCOUNT.accountName} />
-              <CopyField label="Account Number" value={NEPAL_ACCOUNT.accountNumber} />
-              <CopyField label="Branch" value={NEPAL_ACCOUNT.branch} />
-              <CopyField label="SWIFT / BIC" value={NEPAL_ACCOUNT.swiftCode} />
+              <div className="grid gap-4 lg:grid-cols-2">{projects.map((cause) => <CauseCard key={cause.name} cause={cause} />)}</div>
             </div>
-
-            {/* International */}
-            <div className="bg-white rounded-2xl border border-[#e8dece] p-8 shadow-sm">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-full bg-[#b8892a]/10 flex items-center justify-center shrink-0">
-                  <span className="text-sm">🌍</span>
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#9a8f84] font-medium">International Wire</p>
-                  <p className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2e2820]">Worldwide</p>
-                </div>
-              </div>
-              <CopyField label="Bank Name" value={INTL_ACCOUNT.bankName} />
-              <CopyField label="Account Name" value={INTL_ACCOUNT.accountName} />
-              <CopyField label="Account Number" value={INTL_ACCOUNT.accountNumber} />
-              <CopyField label="SWIFT / BIC" value={INTL_ACCOUNT.swiftCode} />
-              <CopyField label="Bank Address" value={INTL_ACCOUNT.address} />
-            </div>
-
-          </div>
-
-          {/* Note */}
-          <div className="mt-8 p-5 bg-[#fdf6ec] border border-[#e8d8b8] rounded-2xl text-center">
-            <p className="text-sm text-[#5a5248] leading-relaxed">
-              For large donations or to receive a receipt, please{" "}
-              <Link href="/contact">
-                <span className="text-[#b8892a] hover:text-[#9d7422] underline underline-offset-2 cursor-pointer transition-colors">contact us</span>
-              </Link>
-              .
+            <p className="mt-8 border-l-2 border-[#b48a4e] pl-5 text-sm leading-relaxed text-[#6c6157]">
+              Other ways to help include a full day of ashram service and tending the gardens. If you are unsure where to direct your gift, general ashram support is welcome.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── QUOTE / CLOSING ── */}
-      <section className="relative py-24 px-6 overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={`${b}images/donate-hero.png`}
-            alt=""
-            aria-hidden
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-[#1a0f05]/78" />
-        </div>
-        <div className="relative z-10 max-w-2xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-10 bg-[#e8c56a]/60" />
-            <Heart className="w-4 h-4 text-[#e8c56a]" strokeWidth={1.5} />
-            <div className="h-px w-10 bg-[#e8c56a]/60" />
+        <section aria-labelledby="closing-title" className="px-6 py-16 md:px-10 md:py-24 lg:px-16">
+          <div className="mx-auto grid max-w-7xl gap-8 rounded-[24px] bg-[#342b22] px-7 py-10 text-[#f9f1df] md:grid-cols-[1fr_auto] md:items-center md:px-12 md:py-12">
+            <div>
+              <Heart aria-hidden="true" strokeWidth={1.5} className="mb-4 h-5 w-5 text-[#d9b874]" />
+              <h2 id="closing-title" className="font-['Cormorant_Garamond'] text-3xl font-light leading-tight md:text-4xl">Ready to make an offering?</h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#d6c9b8]">
+                For accurate, up-to-date transfer information, continue to the official Daan page. For questions, we are here to help.
+              </p>
+              <Link href="/contact" data-testid="link-contact-bottom" className="mt-4 inline-flex items-center gap-1 text-sm text-[#e5c98e] underline underline-offset-4 hover:text-[#fff4d3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e5c98e]">
+                Contact the academy <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="flex flex-col items-start gap-3 md:items-end">
+              <OfficialLink compact />
+              <span className="inline-flex items-center gap-2 text-xs text-[#d6c9b8]"><ShieldCheck aria-hidden="true" className="h-4 w-4" /> External official site · no payment here</span>
+            </div>
           </div>
-          <p className="font-['Cormorant_Garamond'] text-3xl md:text-4xl font-light text-white italic leading-relaxed mb-8">
-            "When the hand opens in giving, the heart opens to grace."
-          </p>
-          <div className="mt-10">
-            <Link href="/contact">
-              <span className="inline-flex items-center gap-2 bg-[#b8892a] hover:bg-[#9d7422] text-white text-sm px-8 py-3.5 rounded-full tracking-wider transition-colors duration-200 cursor-pointer">
-                Get in Touch
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
+        </section>
+      </main>
       <Footer />
     </div>
   );

@@ -1,2 +1,3 @@
 - [Generated hero image framing](generated-hero-framing.md) — image tools may return square output despite wide prompts; verify crops at real viewport sizes.
 - [CMYK photo previews](cmyk-photo-previews.md) — a gray band in a JPEG preview may be a color-profile issue; inspect an sRGB conversion before cropping.
+- [Donation transfer details](donation-transfer-details.md) — the academy Donate page replaces the old Daan page; verify payment details before displaying them.
