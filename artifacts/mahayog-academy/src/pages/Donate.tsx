@@ -117,24 +117,16 @@ export default function Donate() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#160b05]/85 via-[#160b05]/20 to-transparent" />
           <div className="relative z-10 mx-auto w-full max-w-7xl">
             <h1 id="donate-title" className="max-w-3xl font-['Cormorant_Garamond'] text-[clamp(3.3rem,7vw,6.5rem)] font-light leading-[0.95] tracking-[-0.035em] text-white">
-              Give to the<br /><em className="font-light text-[#f2cf87]">life of the ashram.</em>
+              Support the<br /><em className="font-light text-[#f2cf87]">Academy’s mission.</em>
             </h1>
           </div>
         </section>
 
         <div className="border-b border-[#e8ddcd] bg-[#f5eee3] px-6 py-8 md:px-10 md:py-10 lg:px-16">
-          <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-12">
-            <p className="max-w-xl text-base leading-relaxed text-[#62584e] md:text-lg">
-              Your offering can support everyday seva, food for visitors, care for the goshala, and spaces for learning and worship.
+          <div className="mx-auto max-w-7xl">
+            <p className="max-w-3xl text-base leading-relaxed text-[#62584e] md:text-lg">
+              Your offering supports the Academy’s teaching, learning, and community work, alongside daily seva and care at the ashram.
             </p>
-            <div className="flex shrink-0 flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <a href="#bank-transfer" data-testid="link-bank-details-hero" className="inline-flex items-center justify-center gap-3 rounded-full bg-[#a8722d] px-7 py-4 text-sm font-medium text-white transition-colors hover:bg-[#86551f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8722d]">
-                See bank transfer details <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-              </a>
-              <a href="#causes" data-testid="link-causes-hero" className="inline-flex items-center gap-2 text-sm font-medium text-[#86551f] underline underline-offset-4 hover:text-[#5f3c17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a8722d]">
-                Explore ways to give <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </a>
-            </div>
           </div>
         </div>
 
@@ -147,7 +139,7 @@ export default function Donate() {
                   How to offer your support
                 </h2>
               </div>
-              <p className="max-w-sm text-sm leading-relaxed text-[#74685d]">You can choose a particular seva or simply support the ashram’s wider work.</p>
+              <p className="max-w-sm text-sm leading-relaxed text-[#74685d]">You can choose a particular seva or support the Academy’s wider work.</p>
             </div>
             <ol className="grid gap-0 overflow-hidden rounded-[24px] border border-[#e7d9c5] bg-[#fffdf8] md:grid-cols-3">
               <li className="border-b border-[#e7d9c5] p-6 md:border-b-0 md:border-r md:p-8">
