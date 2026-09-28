@@ -4,41 +4,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const b = import.meta.env.BASE_URL;
 
-const CEREMONY_ELEMENTS = [
-  {
-    title: "Ram Naam Sankirtan",
-    desc: "Continuous collective chanting of the divine names of Bhagwan Shri Ram, the primary practice of the Ramarchan, generating an unbroken field of sacred sound and devotion.",
-  },
-  {
-    title: "Shri Ramcharitmanas Path",
-    desc: "Recitation of the complete Ramcharitmanas, Goswami Tulsidas's immortal devotional rendering of Lord Ram's life, read by rotating teams of scholars and seekers throughout the ceremony.",
-  },
-  {
-    title: "Pushp Archan",
-    desc: "The ceremonial offering of flowers at the lotus feet of Bhagwan Shri Ram, a form of pure devotion in which each petal is offered with a name, a prayer, and a surrendered heart.",
-  },
-  {
-    title: "Havan & Vedic Offerings",
-    desc: "Sacred fire offerings made with ghee, herbs, grains, and sanctified materials, accompanied by Vedic mantras, consecrating the entire ceremony ground as a divine altar.",
-  },
-  {
-    title: "Bhajans & Kirtan",
-    desc: "Unbroken streams of devotional song in praise of Shri Ram, in the tradition of Mirabai, Tulsidas, Kabir, and the great saints, filling the ashram with the current of Bhakti.",
-  },
-  {
-    title: "Satsang & Discourse",
-    desc: "Teachings by Jagadguru Mahayogi Siddhababa on the life, qualities, and dharma of Bhagwan Shri Ram, and on Bhakti as the supreme path of liberation in this age.",
-  },
-  {
-    title: "Prasadam Distribution",
-    desc: "Daily distribution of blessed food and panchamrit (the five sacred substances) to all participants, as an expression of Shri Ram's boundless grace and the Guru's generosity.",
-  },
-  {
-    title: "Closing Maha-Archan",
-    desc: "The culminating 108th Ramarchan, performed in a state of collective stillness and devotion, an offering of the entire ceremony, and of all hearts present, at Shri Ram's feet.",
-  },
-];
-
 const PLAYLISTS = [
   {
     id: "PLVoaXKRxO25o_ttbnjnFnxUmuXJ6QB350",
@@ -178,26 +143,6 @@ export default function RamarchanDetail() {
                 <p className="text-[#3a2f28] text-sm leading-relaxed">Performed for the welfare of all humanity (peace, liberation, the healing of collective sorrow) and as an act of pure gratitude for the life and sacrifice of Maryada Purushottam Shri Ram.</p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CEREMONY ELEMENTS ── */}
-      <section className="py-20 px-6 bg-[#faf9f6]">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Elements of the Ceremony</p>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">Eight Streams of Devotion</h2>
-            <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {CEREMONY_ELEMENTS.map(({ title, desc }) => (
-              <div key={title} className="bg-[#f4ede0] rounded-xl border border-[#e8dece] p-5 hover:border-[#b8892a]/40 transition-colors">
-                <div className="w-6 h-px bg-[#b8892a]/60 mb-3" />
-                <h3 className="font-['Cormorant_Garamond'] text-lg text-[#2c1a08] font-semibold mb-2">{title}</h3>
-                <p className="text-[#6a5c48] text-sm leading-relaxed">{desc}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
