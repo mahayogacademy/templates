@@ -179,10 +179,10 @@ export default function AtirudriDetail() {
               </h2>
               <div className="space-y-4 text-[#4a3f32] text-base leading-[1.9]">
                 <p>
-                  Pashupatinath (Lord Shiva in his form as the Protector of All Living Beings) is one of the most sacred Hindu temples on earth. Set in the Gaushala region of Kathmandu on the banks of the holy Bagmati River, the temple is considered the protector of the universe and the guardian deity of Nepal. It is a UNESCO World Heritage Site and draws millions of pilgrims each year.
+                  Pashupatinath (Lord Shiva in his form as the Protector of All Living Beings) is one of the most sacred Hindu temples on earth. Situated in Kathmandu on the banks of the holy Bagmati River, the temple is considered the protector of the universe and the guardian deity of Nepal. It is a UNESCO World Heritage Site and draws millions of pilgrims each year.
                 </p>
                 <p>
-                  The Atirudra Mahayagya of 2022 was, by the account of those who organised it, the first time in recorded history that this ceremony was conducted at Pashupatinath, making the event a landmark moment not only for Nepal but for the entire Vedic world. Under the leadership of His Holiness Jagadguru Mahayogi Siddhababa, the nine-day ceremony unfolded within the sanctified precincts of this ancient temple from July 18 to July 26, 2022.
+                  The Atirudra Mahayagya of 2022 was conducted for the first time in Pashupatinath Temple premises, based on available historical records; making the event a landmark moment not only for Nepal but for the entire Vedic world. Under the leadership of His Holiness Jagadguru Mahayogi Siddhababa, the nine-day ceremony unfolded within the sanctified precincts of this ancient temple from July 18 to July 26, 2022.
                 </p>
               </div>
               <div className="mt-6 grid grid-cols-2 gap-3">
