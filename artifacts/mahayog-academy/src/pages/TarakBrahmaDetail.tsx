@@ -126,13 +126,13 @@ export default function TarakBrahmaDetail() {
               </h2>
               <div className="space-y-4 text-[#4a3f32] text-base leading-[1.9]">
                 <p>
-                  In the Vedic and Vaishnava traditions, <em>Tarak</em> means that which carries one across: across the ocean of birth and death, across the cycle of karma, across the veil of illusion. <em>Tarak Brahma</em> is therefore the liberating absolute, the aspect of the Divine that, when invoked with sincerity and precision, dissolves the root of bondage.
+                  In the Vedic tradition, <em>Tarak</em> means that which carries one across: across the ocean of birth and death, across the cycle of karma, across the veil of illusion. <em>Tarak Brahma</em> is therefore the liberating absolute, the aspect of the Divine that, when invoked with sincerity and precision, dissolves the root of bondage.
                 </p>
                 <p>
-                  The Shri Sampraday (the lineal tradition to which Jagadguru Mahayogi Siddhababa belongs), founded by Jagadguru Ramanandacharya, holds the six-syllable <em>Tarak Brahma</em> mantra of Shri Ram as the supreme vehicle of liberation. When offered collectively in a Mahayagya of this scale, its power is said to radiate beyond the individual practitioners to purify the environment, bless the land, and uplift all beings.
+                  Shree Sampradaya (the <Link href="/lineage" className="text-[#9e731f] underline underline-offset-4 decoration-[#b8892a]/60 hover:text-[#6d4b15] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8892a]">lineal tradition</Link> to which Jagadguru Mahayogi Siddhababa belongs), revived by Jagadguru Ramanandacharya, holds the six-syllable <em>Tarak Brahma</em> mantra of Shree Ram as the supreme vehicle of liberation. When offered collectively in a Mahayagya of this scale, its power is said to radiate beyond the individual practitioners to purify the environment, bless the land, and uplift all beings.
                 </p>
                 <p>
-                  The Mahayagya involves continuous Vedic recitation by hundreds of trained pandits, unbroken sacred fire (havan), collective chanting, and an elaborate ceremonial structure governed by precise Vedic ordinance.
+                  The Mahayagya involves continuous Vedic recitation by thousands of initiated sadhaks, sacred fire (havan), collective chanting, and an elaborate ceremonial structure governed by precise Vedic ordinance.
                 </p>
               </div>
 
