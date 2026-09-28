@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import Nav from "@/components/Nav";
-import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 const b = import.meta.env.BASE_URL;
 
@@ -23,13 +23,13 @@ const SEQUENCE_2008 = [
     src: "bs2008-03-entering-pit.jpg",
     step: "3",
     label: "The Descent",
-    caption: "Gurudev sits in the pit and begins withdrawing from outer awareness, entering the state of samadhi.",
+    caption: "Gurudev enters the pit and gradually withdraws his awareness from the external world.",
   },
   {
     src: "bs2008-04-lying-in-pit.jpg",
     step: "4",
     label: "Into the Earth",
-    caption: "He reclines within the pit — the body fully at rest, consciousness turning entirely inward.",
+    caption: "Gurudev slowly lays down.",
   },
   {
     src: "bs2008-05-last-seen.jpg",
@@ -46,8 +46,8 @@ const SEQUENCE_2008 = [
   {
     src: "bs2008-07-sand-spread.jpg",
     step: "7",
-    label: "Four Tonnes of Sand",
-    caption: "Observers and disciples spread four tonnes of sand over the covering, watched by local officials and press.",
+    label: "Four Tonnes of Soil",
+    caption: "Observers and disciples spread four tonnes of soil over the covering, watched by local officials and press.",
   },
   {
     src: "bs2008-08-barley-sowed.jpg",
@@ -71,7 +71,7 @@ const SEQUENCE_2008 = [
     src: "bs2008-11-barley-inspected.jpg",
     step: "11",
     label: "Inspected",
-    caption: "Disciples inspect and tend to the barley growth, maintaining vigil with prayer and kirtan throughout.",
+    caption: "Disciples inspect the barley growth, maintaining vigil with prayer and kirtan throughout.",
   },
   {
     src: "bs2008-12-cutting-straw.jpg",
@@ -82,8 +82,8 @@ const SEQUENCE_2008 = [
   {
     src: "bs2008-13-removing-sand.jpg",
     step: "13",
-    label: "Sand Removed",
-    caption: "Officials and disciples clear the sand by hand, with care and ceremony.",
+    label: "Soil Removed",
+    caption: "Officials and disciples clear the soil by hand, with care and ceremony.",
   },
   {
     src: "bs2008-14-lid-removed.jpg",
@@ -95,13 +95,13 @@ const SEQUENCE_2008 = [
     src: "bs2008-15-pit-open.jpg",
     step: "15",
     label: "He is There",
-    caption: "Gurudev lies motionless, exactly as he was placed — body undisturbed, consciousness returning from the depths.",
+    caption: "Gurudev lies motionless, exactly as he was placed.",
   },
   {
     src: "bs2008-16-lamp-offering.jpg",
     step: "16",
-    label: "Lamp Offered",
-    caption: "A devotee offers a lit lamp over the open pit, welcoming Gurudev's consciousness back into the world.",
+    label: "Aarti Offered",
+    caption: "Aarti with a lit lamp is performed, welcoming Gurudev back into the world.",
   },
   {
     src: "bs2008-17-emerging.jpg",
@@ -118,20 +118,20 @@ const SEQUENCE_2008 = [
   {
     src: "bs2008-19-crowd.jpg",
     step: "19",
-    label: "Thousands Gathered",
-    caption: "Thousands of devotees and onlookers have gathered at Chataradham to receive darshan after the emergence.",
+    label: "Tears of Joy",
+    caption: "Devotees are overcome with joy and emotion upon Gurudev’s return.",
   },
   {
     src: "bs2008-20-blessings.jpg",
     step: "20",
     label: "Blessings Given",
-    caption: "Gurudev addresses the assembly and gives blessings — still serene, absorbed, radiating grace.",
+    caption: "Gurudev addresses the assembly and gives blessings.",
   },
   {
     src: "bs2008-21-vigil-prayers.jpg",
     step: "·",
     label: "The Vigil — Inside",
-    caption: "Throughout the nine days, devotees gathered inside the hall — praying, chanting, and keeping continuous presence around the sealed samadhi.",
+    caption: "Throughout the nine days, devotees gathered inside the hall; praying, chanting, and keeping continuous presence near the sacred site of Gurudev’s Samadhi.",
   },
   {
     src: "bs2008-22-crowd-outside.jpg",
@@ -146,18 +146,68 @@ const SEQUENCE_2008 = [
     caption: "Following the emergence, disciples and community leaders offered formal written tributes and recognitions to Gurudev.",
   },
   {
-    src: "bs2008-24-recognition-2.jpg",
-    step: "·",
-    label: "Recognition by Elders",
-    caption: "An elder dignitary presents a formal document — acknowledgement from the wider community of what they had witnessed.",
-  },
-  {
     src: "bs2008-25-recognition-3.jpg",
     step: "·",
     label: "Official Acknowledgement",
     caption: "Local officials and public figures formally recognised the event — an extraordinary occurrence in the living tradition of Himalayan yoga.",
   },
 ];
+
+const RECOGNITION_BY_ELDERS_2008 = {
+  src: "bs2008-24-recognition-2.jpg",
+  step: "·",
+  label: "Recognition by Elders",
+  caption: "An elder dignitary presents a formal document — acknowledgement from the wider community of what they had witnessed.",
+};
+
+type PhotoRecord2008 = (typeof SEQUENCE_2008)[number];
+
+function PhotoCard2008({ item, secondPhoto }: { item: PhotoRecord2008; secondPhoto?: PhotoRecord2008 }) {
+  const [slide, setSlide] = useState(0);
+  const current = secondPhoto && slide === 1 ? secondPhoto : item;
+
+  return (
+    <div className="group">
+      <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
+        <img
+          src={`${b}images/${current.src}`}
+          alt={current.label}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute top-3 left-3 bg-[#b8892a]/90 text-white text-xs font-['Inter'] font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+          {current.step}
+        </div>
+        {secondPhoto && (
+          <div className="absolute inset-x-3 bottom-3 flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => setSlide((s) => 1 - s)}
+              aria-label="Previous recognition photo"
+              className="rounded-full bg-white/90 p-2 text-[#2e1f0e] shadow-md hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8892a]"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <span className="rounded-full bg-[#2e1f0e]/80 px-3 py-1 text-xs text-white" aria-live="polite">
+              {slide + 1} / 2
+            </span>
+            <button
+              type="button"
+              onClick={() => setSlide((s) => 1 - s)}
+              aria-label="Next recognition photo"
+              className="rounded-full bg-white/90 p-2 text-[#2e1f0e] shadow-md hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8892a]"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        )}
+      </div>
+      <div className="pt-3 px-1">
+        <p className="font-['Cormorant_Garamond'] text-lg text-[#2e1f0e] font-semibold leading-snug mb-1">{current.label}</p>
+        <p className="font-['Inter'] text-sm text-[#6a5c48] leading-relaxed">{current.caption}</p>
+      </div>
+    </div>
+  );
+}
 
 // Complete 2017 Pokhara Bhu-Samadhi sequence
 const SEQUENCE_2017 = [
@@ -442,22 +492,11 @@ export default function BhuSamadhiDetail() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {SEQUENCE_2008.map((item) => (
-            <div key={item.src} className="group">
-              <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
-                <img
-                  src={`${b}images/${item.src}`}
-                  alt={item.label}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute top-3 left-3 bg-[#b8892a]/90 text-white text-xs font-['Inter'] font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
-                  {item.step}
-                </div>
-              </div>
-              <div className="pt-3 px-1">
-                <p className="font-['Cormorant_Garamond'] text-lg text-[#2e1f0e] font-semibold leading-snug mb-1">{item.label}</p>
-                <p className="font-['Inter'] text-sm text-[#6a5c48] leading-relaxed">{item.caption}</p>
-              </div>
-            </div>
+            <PhotoCard2008
+              key={item.src}
+              item={item}
+              secondPhoto={item.label === "Community Recognition" ? RECOGNITION_BY_ELDERS_2008 : undefined}
+            />
           ))}
         </div>
       </GallerySection>
