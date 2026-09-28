@@ -132,7 +132,7 @@ export default function HanumadDetail() {
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                <em>Kotihom</em> means the offering of one crore (ten million) fire oblations, known as <em>ahutis</em>, into the sacred flame, each accompanied by the recitation of the Hanuman mantra. It is among the most demanding and powerful of all Vedic fire ceremonies: requiring continuous, disciplined, multi-day performance by teams of trained Vedic pandits working in rotation.
+                <em>Kotihom</em> means the offering of one crore (ten million) fire oblations, known as <em>ahutis</em>, into the sacred flame, each accompanied by the recitation of the Hanuman mantra. It is among the most demanding and powerful of all Vedic fire ceremonies: requiring continuous, disciplined, multi-day performance.
               </p>
               <p>
                 Combined with the continuous recitation of the Hanuman Sahasranama, Hanuman Chalisa, Sundarkanda, and Hanumanashtak, the ceremony generates a field of extraordinary sacred energy, invoking Shri Hanuman's qualities of strength, protection, devotion, and the dissolution of all obstacles.
@@ -152,7 +152,7 @@ export default function HanumadDetail() {
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Kaushiki River</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">The ceremony was held on the banks of the sacred Kaushiki river, where the sage Vishwamitra and countless Siddhas performed their austerities. This land is considered Prachin Haridwar, the ancient Haridwar of Nepal.</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">The ceremony was held on the banks of the sacred Kaushiki river, where the sage Vishwamitra and countless Siddhas performed their austerities. This land is considered Prachin (Ancient) Haridwar.</p>
               </div>
             </div>
           </div>
