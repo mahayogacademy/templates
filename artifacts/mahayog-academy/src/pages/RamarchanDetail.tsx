@@ -136,11 +136,11 @@ export default function RamarchanDetail() {
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Number</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">108 is a sacred number in Vedic practice, familiar from the beads of a mala. This Mahayagya brought together 108 full-day Ramarchans during Chaturmas.</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">108 is a sacred number in Vedic practice, reflected in the beads of a mala. The average Earth-to-Sun distance is about 108 times the Sun's diameter; the average Earth-to-Moon distance is roughly 110 times the Moon's diameter. These are approximate ratios, not fixed measurements.</p>
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Prasad</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">Offerings to Shri Sita Ram are then offered to Hanuman Ji. The Mahaprasad is shared with everyone as a blessing of peace and grace.</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">Sharing prasad with all is a central tenet of Ramarchan. After offerings are made to Shri Sita Ram and Hanuman Ji, the Mahaprasad is distributed generously to everyone, expressing that the blessings of the yagya are meant for all.</p>
               </div>
             </div>
           </div>
