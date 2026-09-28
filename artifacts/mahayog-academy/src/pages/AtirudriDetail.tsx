@@ -185,19 +185,6 @@ export default function AtirudriDetail() {
                   The Atirudra Mahayagya of 2022 was conducted for the first time in Pashupatinath Temple premises, based on available historical records; making the event a landmark moment not only for Nepal but for the entire Vedic world. Under the leadership of His Holiness Jagadguru Mahayogi Siddhababa, the nine-day ceremony unfolded within the sanctified precincts of this ancient temple from July 18 to July 26, 2022.
                 </p>
               </div>
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                {[
-                  { label: "Location", value: "Gaushala, Kathmandu" },
-                  { label: "Dates", value: "18–26 July 2022" },
-                  { label: "Daily Hours", value: "8:00 AM – 4:00 PM" },
-                  { label: "Presiding Master", value: "Jagadguru Mahayogi Siddhababa" },
-                ].map(({ label, value }) => (
-                  <div key={label} className="rounded-xl bg-[#f4ede0] border border-[#d8cebb] p-4">
-                    <p className="text-sm uppercase tracking-[0.15em] text-[#b8892a] font-medium mb-1">{label}</p>
-                    <p className="text-[#2c1a08] text-sm font-light leading-snug">{value}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>
