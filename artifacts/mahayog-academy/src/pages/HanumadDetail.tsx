@@ -10,8 +10,8 @@ const CEREMONY_GALLERY = [
   { src: "hanumad-crowd-satsang.jpg", alt: "Thousands of devotees with hands raised in blessing during the Hanumad Mahayagya satsang" },
   { src: "hanumad-puja-outdoor.jpg", alt: "Siddhababa performing puja at the outdoor ceremony ground with Ram Darbar backdrop" },
   { src: "hanumad-crowd-hanuman.jpg", alt: "Massive gathering at night with the 80-foot Hanuman statue lit above the crowd" },
-  { src: "hanumad-venue-aerial.jpg", alt: "Aerial view of the ceremony ground at Barahakshetra — saffron banners and the golden Hanuman statue" },
-  { src: "hanumad-mandap-night.jpg", alt: "The illuminated yagya mandap at night — golden lights outlining the sacred pavilion" },
+  { src: "hanumad-venue-aerial.jpg", alt: "Aerial view of the ceremony ground at Barahakshetra, with saffron banners and the golden Hanuman statue" },
+  { src: "hanumad-mandap-night.jpg", alt: "The illuminated yagya mandap at night, with golden lights outlining the sacred pavilion" },
   { src: "hanumad-devotees-yellow.jpg", alt: "Group of women devotees in yellow and white assembled on the ceremony stage" },
   { src: "hanumad-aarati-night.jpg", alt: "Women devotees performing aarati with oil lamps at the night ceremony" },
   { src: "hanumad-satsang-stage.jpg", alt: "Siddhababa on stage with a large Ram-Hanuman painting, devotees filling the satsang hall" },
@@ -19,7 +19,7 @@ const CEREMONY_GALLERY = [
   { src: "hanumad-girls-dance.jpg", alt: "Young girls in traditional costume performing a devotional dance during the Mahayagya" },
   { src: "hanumad-cultural-performers.jpg", alt: "Cultural performers in traditional Nepali and classical costume assembled at the ceremony" },
   { src: "hanumad-siddhababa-havan.jpg", alt: "Jagadguru Mahayogi Siddhababa at the sacred havan fire" },
-  { src: "hanumad-havan-night.jpg", alt: "Rows of sacred fire at the Kotihom — devotees gathered around the night havan" },
+  { src: "hanumad-havan-night.jpg", alt: "Rows of sacred fire at the Kotihom, with devotees gathered around the night havan" },
 ];
 
 const SAINTS_GALLERY = [
@@ -59,7 +59,7 @@ export default function HanumadDetail() {
             Sankat Mochan<br />Shree Hanumad Mahayagya
           </h1>
           <p className="text-[#f0e4c8] text-base tracking-widest uppercase font-light mt-4">
-            The Remover of All Obstacles — Kotihom
+            The Remover of All Obstacles: Kotihom
           </p>
         </div>
       </section>
@@ -101,13 +101,13 @@ export default function HanumadDetail() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                In April 2024, the joyous occasions of Shri Ram Navami and Hanuman Jayanti — the appearance days of Bhagwan Shri Ram and Shri Hanuman Ji — fell in the same sacred month. By the grace of Jagadguru Mahayogi Siddhababa, this rare confluence became the occasion for one of the most extraordinary religious gatherings in Nepal's modern history.
+                In April 2024, the joyous occasions of Shri Ram Navami and Hanuman Jayanti (the appearance days of Bhagwan Shri Ram and Shri Hanuman Ji) fell in the same sacred month. By the grace of Jagadguru Mahayogi Siddhababa, this rare confluence became the occasion for one of the most extraordinary religious gatherings in Nepal's modern history.
               </p>
               <p>
-                The Sankat Mochan Shree Hanumad Mahayagya (Kotihom) was convened at the sacred grounds of Shree Ram Tarak Brahma Peeth, Barahakshetra — the Prachin Haridwar of Nepal, on the banks of the divine Kaushiki river, home to an 80-foot golden Hanuman statue, the tallest of its kind in the country.
+                The Sankat Mochan Shree Hanumad Mahayagya (Kotihom) was convened at the sacred grounds of Shree Ram Tarak Brahma Peeth in Barahakshetra, the Prachin Haridwar of Nepal. On the banks of the divine Kaushiki river, the site is home to an 80-foot golden Hanuman statue, the tallest of its kind in the country.
               </p>
               <p>
-                The thirty-one-day programme drew hundreds of thousands of devotees from across Nepal, India, and the world — for Ram Katha, Hanuman Katha, the Kotihom ceremony, Sant Samagam, and guided Mahayog Meditation.
+                The thirty-one-day programme drew hundreds of thousands of devotees from across Nepal, India, and the world for Ram Katha, Hanuman Katha, the Kotihom ceremony, Sant Samagam, and guided Mahayog Meditation.
               </p>
             </div>
             <div className="rounded-2xl overflow-hidden shadow-2xl">
@@ -132,19 +132,19 @@ export default function HanumadDetail() {
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                <em>Kotihom</em> means the offering of one crore (ten million) fire oblations — <em>ahutis</em> — into the sacred flame, each accompanied by the recitation of the Hanuman mantra. It is among the most demanding and powerful of all Vedic fire ceremonies: requiring continuous, disciplined, multi-day performance by teams of trained Vedic pandits working in rotation.
+                <em>Kotihom</em> means the offering of one crore (ten million) fire oblations, known as <em>ahutis</em>, into the sacred flame, each accompanied by the recitation of the Hanuman mantra. It is among the most demanding and powerful of all Vedic fire ceremonies: requiring continuous, disciplined, multi-day performance by teams of trained Vedic pandits working in rotation.
               </p>
               <p>
-                Combined with the continuous recitation of the Hanuman Sahasranama, Hanuman Chalisa, Sundarkanda, and Hanumanashtak, the ceremony generates a field of extraordinary sacred energy — invoking Shri Hanuman's qualities of strength, protection, devotion, and the dissolution of all obstacles.
+                Combined with the continuous recitation of the Hanuman Sahasranama, Hanuman Chalisa, Sundarkanda, and Hanumanashtak, the ceremony generates a field of extraordinary sacred energy, invoking Shri Hanuman's qualities of strength, protection, devotion, and the dissolution of all obstacles.
               </p>
               <p>
-                <em>Sankat Mochan</em> — "the one who removes all calamity" — is one of Hanuman Ji's most beloved names. The ceremony was offered for the welfare of all living beings: for healing, for protection from suffering, for liberation, and for the upliftment of humanity.
+                <em>Sankat Mochan</em> ("the one who removes all calamity") is one of Hanuman Ji's most beloved names. The ceremony was offered for the welfare of all living beings: for healing, for protection from suffering, for liberation, and for the upliftment of humanity.
               </p>
             </div>
             <div className="space-y-4">
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">1 Crore Ahutis</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">Ten million fire offerings with the Hanuman mantra — continuous from 6 AM to noon each day across seven days, with additional Sundarkanda, Chalisa, and Sahasranama recitations.</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">Ten million fire offerings with the Hanuman mantra, performed continuously from 6 AM to noon each day across seven days, with additional Sundarkanda, Chalisa, and Sahasranama recitations.</p>
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Sacred Ground</p>
@@ -152,7 +152,7 @@ export default function HanumadDetail() {
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
                 <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Kaushiki River</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">The ceremony was held on the banks of the sacred Kaushiki river — where the sage Vishwamitra and countless Siddhas performed their austerities. This land is considered Prachin Haridwar, the ancient Haridwar of Nepal.</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">The ceremony was held on the banks of the sacred Kaushiki river, where the sage Vishwamitra and countless Siddhas performed their austerities. This land is considered Prachin Haridwar, the ancient Haridwar of Nepal.</p>
               </div>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function HanumadDetail() {
               <div className="px-5 py-5 space-y-4">
                 <div>
                   <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 9</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Kalas Yatra — Holy Procession</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Kalas Yatra: Holy Procession</p>
                   <p className="text-[#6a5c48] text-xs mt-0.5 leading-relaxed">Opening procession consecrating the sacred ground · 7:30 AM</p>
                 </div>
                 <div className="w-full h-px bg-[#e8dece]" />
@@ -189,7 +189,7 @@ export default function HanumadDetail() {
               </div>
             </div>
 
-            {/* Phase 2 — highlight */}
+            {/* Phase 2: highlight */}
             <div className="bg-[#f4ede0] rounded-2xl border-2 border-[#b8892a] overflow-hidden">
               <div className="bg-[#2c1a08] px-5 py-4">
                 <p className="text-[#e8c56a] text-sm uppercase tracking-[0.25em] font-medium">Core Ceremony · April 17–23</p>
@@ -204,7 +204,7 @@ export default function HanumadDetail() {
                 <div className="w-full h-px bg-[#e8dece]" />
                 <div>
                   <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 17–23 · 6 AM–12 PM</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Kotihom — 1 Crore Hanuman Mantra Ahutis</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Kotihom: 1 Crore Hanuman Mantra Ahutis</p>
                 </div>
                 <div className="w-full h-px bg-[#e8dece]" />
                 <div>
@@ -214,12 +214,12 @@ export default function HanumadDetail() {
                 <div className="w-full h-px bg-[#e8dece]" />
                 <div>
                   <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 19 · 1 PM</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Divine Darshan — Congregation of Saints</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Divine Darshan: Congregation of Saints</p>
                 </div>
                 <div className="w-full h-px bg-[#e8dece]" />
                 <div>
                   <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 23 · 12 PM</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Purnahuti — Final Offerings · Hanuman Jayanti · Maha-Aarati</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Purnahuti: Final Offerings · Hanuman Jayanti · Maha-Aarati</p>
                 </div>
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function HanumadDetail() {
             <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">A Historic Meeting</p>
             <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">Two Great Saints</h2>
             <p className="text-[#6a5c48] text-base mt-4 max-w-2xl mx-auto leading-relaxed">
-              A special highlight of the Mahayagya was the gracious presence of <strong>Shree Bageshwardham Sarkar</strong> — Shree Shree Dhirendra Krishna Shastriji — the beloved saint of Hanuman Ji, widely revered across India. His joining with Jagadguru Mahayogi Siddhababa in this sacred ceremony was described as an extraordinarily rare blessing — two great saints together for the welfare of all.
+              A special highlight of the Mahayagya was the gracious presence of <strong>Shree Bageshwardham Sarkar</strong> (Shree Shree Dhirendra Krishna Shastriji), the beloved saint of Hanuman Ji, widely revered across India. His joining with Jagadguru Mahayogi Siddhababa in this sacred ceremony was described as an extraordinarily rare blessing: two great saints together for the welfare of all.
             </p>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
           </div>
@@ -274,7 +274,7 @@ export default function HanumadDetail() {
           <div className="mt-10 bg-[#6b3a00] rounded-2xl p-8 text-center border-2 border-[#b8892a]/50">
             <p className="text-[#e8c56a] text-sm uppercase tracking-[0.3em] font-medium mb-2">World Book of Records</p>
             <p className="font-['Cormorant_Garamond'] text-2xl text-white font-light leading-snug">
-              The Sankat Mochan Shree Hanumad Mahayagya was recognised with a World Book of Records — Certificate of Excellence, awarded to Jagadguru Mahayogi Siddhababa during the ceremony.
+              The Sankat Mochan Shree Hanumad Mahayagya received a World Book of Records Certificate of Excellence, awarded to Jagadguru Mahayogi Siddhababa during the ceremony.
             </p>
           </div>
         </div>
@@ -324,12 +324,12 @@ export default function HanumadDetail() {
           <h2 className="font-['Cormorant_Garamond'] text-3xl text-[#2c1a08] font-light mb-10">The Blessings of the Mahayagya</h2>
           <div className="grid sm:grid-cols-2 gap-4 text-left">
             {[
-              "An increase in sattvic qualities — clarity, peace, and the joy of inner freedom",
+              "An increase in sattvic qualities: clarity, peace, and the joy of inner freedom",
               "Protection from the negative forces of circumstance, negativity, and harm",
-              "Relief from planetary difficulties — the Hanuman mantra being the supreme remedy",
+              "Relief from planetary difficulties, with the Hanuman mantra regarded as the supreme remedy",
               "The fruit of days spent in the current of sacred intention and the Guru's grace",
               "Participation in a collective offering for the welfare of all humanity",
-              "The rare blessing of Sant Samagam — the gathering of two great saints",
+              "The rare blessing of Sant Samagam: the gathering of two great saints",
             ].map((benefit) => (
               <div key={benefit} className="flex gap-3 items-start bg-[#faf9f6] rounded-xl p-4 border border-[#e8dece]">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#b8892a] mt-2 flex-shrink-0" />
@@ -356,11 +356,11 @@ export default function HanumadDetail() {
             <path d="M12 2C12 2 15 9 22 12C22 12 15 15 12 22C12 22 9 15 2 12C2 12 9 9 12 2Z" stroke="#e8c56a" strokeWidth="1.2" fill="none"/>
           </svg>
           <blockquote className="font-['Cormorant_Garamond'] text-3xl md:text-4xl text-white font-light italic leading-snug mb-6">
-            "I take refuge in Hanuman — swift as the mind, equal in speed to the wind,<br className="hidden md:block" />
+            "I take refuge in Hanuman, swift as the mind, equal in speed to the wind,<br className="hidden md:block" />
             master of the senses, foremost among the wise,<br className="hidden md:block" />
             son of the wind god, messenger of Sri Rama."
           </blockquote>
-          <p className="text-[#e8c56a] text-sm tracking-widest uppercase">— Manojavam Shloka</p>
+          <p className="text-[#e8c56a] text-sm tracking-widest uppercase">Manojavam Shloka</p>
         </div>
       </section>
 
