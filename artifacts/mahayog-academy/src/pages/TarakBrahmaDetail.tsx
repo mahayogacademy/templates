@@ -201,7 +201,7 @@ export default function TarakBrahmaDetail() {
               The Grand Yagya Mandap
             </h2>
             <p className="text-[#6a5c48] text-base mt-4 max-w-2xl mx-auto leading-relaxed">
-              A pyramid-shaped sacred structure of nine tiers was constructed at Barahkshetra to house the ceremony — a form that echoes ancient Vedic yagya architecture, rarely seen at this scale in the modern era.
+              A Shree Yantra shaped sacred structure of nine tiers was constructed at Barahkshetra to house the ceremony — a form that echoes ancient Vedic architecture, rarely seen at this scale in the modern era.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
