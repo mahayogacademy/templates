@@ -253,7 +253,7 @@ export default function GuruDarshan() {
               <div className="rounded-xl bg-[#fdf6ec] border border-[#e8dece] p-6">
                 <p className="text-sm uppercase tracking-[0.2em] text-[#b8892a] font-medium mb-3">A Note on Grace</p>
                 <p className="text-base text-[#5a5248] leading-relaxed">
-                  Darshan is ultimately an act of grace, it is not something that can be forced or engineered. Come as you are. The sincerity of your presence matters far more than outward formality. His Holiness receives all seekers with equal compassion, regardless of where they are on the path.
+                  Darshan is ultimately an act of grace, it is not something that can be forced or engineered. Come as you are. The sincerity of your presence matters far more than outward formality. His Holiness welcomes all seekers with love and compassion.
                 </p>
               </div>
             </div>
