@@ -131,7 +131,7 @@ const SEQUENCE_2008 = [
     src: "bs2008-21-vigil-prayers.jpg",
     step: "·",
     label: "The Vigil — Inside",
-    caption: "Throughout the nine days, devotees gathered inside the hall; praying, chanting, and keeping continuous presence near the sacred site of Gurudev’s Samadhi.",
+    caption: "Throughout the nine days, devotees gathered inside the hall; praying, chanting, singing and meditating.",
   },
   {
     src: "bs2008-22-crowd-outside.jpg",
