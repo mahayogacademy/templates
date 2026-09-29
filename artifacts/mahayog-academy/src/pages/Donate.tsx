@@ -27,7 +27,7 @@ const projects = [
     img: "ram-mandir-1.jpg",
     imagePosition: "center",
     description:
-      "Help build and maintain a dedicated place of worship and pilgrimage for Lord Rāma.",
+      "Help build the planned nine-storey Ram Mandir at Chatara Dham in Sunsari, Nepal. Inspired by the Sri Yantra, it is envisioned as a sacred replica of Dev Sabha, with Lord Ram and Maa Sita at its centre.",
   },
   {
     name: "Gurukul",
