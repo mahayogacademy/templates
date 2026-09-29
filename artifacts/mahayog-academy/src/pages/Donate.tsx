@@ -19,7 +19,7 @@ const projects = [
     img: "hanuman-temple-portrait.png",
     imagePosition: "50% 30%",
     description:
-      "Support the sacred vow to establish 108 Hanuman temples across Nepal—places of worship and community centres for meditation, education, and cultural revival, built with local communities.",
+      "Support the sacred vow to establish 108 Hanuman temples across Nepal. Built with local communities, these places of worship will also serve as centres for meditation, education, and cultural revival.",
   },
   {
     name: "Ram Mandir",
@@ -35,7 +35,7 @@ const projects = [
     img: "pillar-residential-boys.jpg",
     imagePosition: "center",
     description:
-      "Support Jagadguru Ramanandacharya Gurukul at Chataradham, Barahakshetra, Nepal—a residential school blending Vedic values, Sanskrit, and meditation with a modern curriculum for Grades 6–12.",
+      "Support Jagadguru Ramanandacharya Gurukul at Chataradham, Barahakshetra, Nepal. This residential school blends Vedic values, Sanskrit, and meditation with a modern curriculum for Grades 6–12.",
   },
 ];
 
