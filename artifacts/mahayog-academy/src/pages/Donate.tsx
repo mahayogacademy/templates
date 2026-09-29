@@ -130,7 +130,7 @@ export default function Donate() {
                 <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
                   <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center lg:gap-12">
                     <div className="overflow-hidden rounded-[16px] bg-[#e8ddca]">
-                      <img src={`${b}images/project-global-teaching.png`} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover lg:aspect-[4/3]" />
+                      <img src={`${b}images/mahayog-group-meditation.jpg`} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover lg:aspect-[4/3]" />
                     </div>
                     <div>
                       <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#986c32]">Vedanta · Mahayog · Yoga</p>
