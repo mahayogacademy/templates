@@ -160,7 +160,7 @@ export default function Donate() {
                   <span className="min-w-0">
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">Care in practice</span>
                     <span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">Ashram Seva</span>
-                    <span className="mt-2 block text-sm leading-relaxed text-[#75695d]">Daily worship, nourishment, and tending to this sacred place.</span>
+                    <span className="mt-2 block text-sm leading-relaxed text-[#75695d]">Support 24-hour Ram mantra chanting, daily worship, meals for pilgrims, and care for the goshala.</span>
                   </span>
                   <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#dbc8aa] text-[#865b2b] transition-colors group-hover:bg-[#f5eee3]">
                     <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" />
