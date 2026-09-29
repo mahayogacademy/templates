@@ -164,7 +164,14 @@ export default function Donate() {
                 </summary>
                 <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
                   <p className="mb-7 max-w-3xl text-sm leading-7 text-[#6c6157]">From the uninterrupted Ram mantra to meals shared at the ashram, these offerings support the rhythms of devotional life. Amounts below are in Nepali rupees (NPR).</p>
-                  <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+                  <article className="rounded-[16px] border border-[#d9bd90] bg-[#f1e8da] p-5 sm:p-6">
+                    <h3 className="font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22]">Care for the whole ashram</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#6c6157]">Full Ashram Seva supports all ashram activities for one day, including the individual forms of seva below.</p>
+                    <ul className="mt-3 border-t border-[#d9bd90]">
+                      <SevaRow name="Full Ashram Seva" amount="51,000" />
+                    </ul>
+                  </article>
+                  <div className="mt-4 grid gap-4 lg:grid-cols-2 lg:items-start">
                     <div className="space-y-4">
                       <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
                         <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">Kirtan Seva</h3>
@@ -200,12 +207,6 @@ export default function Donate() {
                           <SevaRow name="Normal Aarati" amount="1,100" />
                           <SevaRow name="Maha Aarati (Tuesday)" amount="2,100" />
                           <SevaRow name="Full Day Seva to Hanuman Ji from early morning to Sayan Bhog" amount="11,000" />
-                        </ul>
-                      </article>
-                      <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
-                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">Care for the whole ashram</h3>
-                        <ul className="mt-3">
-                          <SevaRow name="Full Ashram Seva" detail="All ashram activities for one day" amount="51,000" />
                         </ul>
                       </article>
                       <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
