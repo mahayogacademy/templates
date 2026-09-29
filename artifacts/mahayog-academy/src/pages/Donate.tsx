@@ -19,7 +19,7 @@ const projects = [
     img: "hanuman-temple-portrait.png",
     imagePosition: "50% 30%",
     description:
-      "Help local communities establish 108 Hanuman temples across Nepal as centres for worship, meditation, and education.",
+      "Help establish 108 Hanuman temples across Nepal as centres for worship, meditation, and education.",
   },
   {
     name: "Ram Mandir",
