@@ -19,7 +19,7 @@ const projects = [
     img: "hanuman-temple-portrait.png",
     imagePosition: "50% 30%",
     description:
-      "Support the sacred vow to establish 108 Hanuman temples across Nepal. Built with local communities, these places of worship will also serve as centres for meditation, education, and cultural revival.",
+      "Help local communities establish 108 Hanuman temples across Nepal as centres for worship, meditation, and education.",
   },
   {
     name: "Ram Mandir",
@@ -27,7 +27,7 @@ const projects = [
     img: "ram-mandir-1.jpg",
     imagePosition: "center",
     description:
-      "Help build the planned 9-storey Ram Mandir at Chatara Dham in Sunsari, Nepal. It is envisioned as a sacred replica of Dev Sabha, with Lord Ram and Maa Sita at its centre.",
+      "Help build the 9-storey Ram Mandir at Chatara Dham, Nepal, a Dev Sabha replica centred on Lord Ram and Maa Sita.",
   },
   {
     name: "Gurukul",
