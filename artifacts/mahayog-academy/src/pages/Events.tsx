@@ -1,8 +1,9 @@
 import { useState, useEffect, type ComponentType } from "react";
+import { useTranslation } from "react-i18next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
-import { MapPin, Monitor, CalendarDays, Clock, ChevronRight, ArrowRight, Globe, List, LayoutGrid, ChevronLeft } from "lucide-react";
+import { Monitor, Clock, ChevronRight, ArrowRight, Globe, List, LayoutGrid, ChevronLeft } from "lucide-react";
 
 const b = import.meta.env.BASE_URL;
 
@@ -169,19 +170,27 @@ const MILESTONES = [
   },
 ];
 
-const KIND_LABELS: { value: EventKind; label: string }[] = [
-  { value: "all",      label: "All" },
-  { value: "special",  label: "Special Events" },
-  { value: "retreat",  label: "Retreats" },
-  { value: "festival", label: "Annual Festivals" },
-  { value: "ekadashi", label: "Ekadashi" },
-  { value: "course",   label: "Courses" },
+const KIND_LABELS: { value: EventKind }[] = [
+  { value: "all" },
+  { value: "special" },
+  { value: "retreat" },
+  { value: "festival" },
+  { value: "ekadashi" },
+  { value: "course" },
 ];
 
-const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const DAY_NAMES = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-
 // ── CALENDAR HELPERS ──────────────────────────────────────────────────────────
+
+function formatMonth(year: number, month: number, locale: string, withYear = true) {
+  return new Date(year, month, 1).toLocaleDateString(locale, {
+    month: "long",
+    ...(withYear ? { year: "numeric" } : {}),
+  });
+}
+
+function localizeDigits(value: string | number, locale: string) {
+  return new Intl.NumberFormat(locale).format(Number(value));
+}
 
 function getDaysInMonth(year: number, month: number) {
   return new Date(year, month + 1, 0).getDate();
@@ -193,6 +202,11 @@ function getFirstDayOfMonth(year: number, month: number) {
 // ── SUB-COMPONENTS ────────────────────────────────────────────────────────────
 
 function CalendarView({ events }: { events: AnyEvent[] }) {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language === "hi" ? "hi-IN" : i18n.language === "ne" ? "ne-NP" : "en";
+  const dayNames = Array.from({ length: 7 }, (_, day) =>
+    new Date(2023, 0, day + 1).toLocaleDateString(locale, { weekday: "short" })
+  );
   const today = new Date(2026, 3, 29); // April 29 2026
   const [viewMonth, setViewMonth] = useState(today.getMonth());
   const [viewYear, setViewYear] = useState(today.getFullYear());
@@ -235,7 +249,7 @@ function CalendarView({ events }: { events: AnyEvent[] }) {
           <ChevronLeft size={18} className="text-[#7a6e5a]" />
         </button>
         <h3 className="font-['Cormorant_Garamond'] text-2xl font-light text-[#2c1a08]">
-          {MONTH_NAMES[viewMonth]} {viewYear}
+          {formatMonth(viewYear, viewMonth, locale)}
         </h3>
         <button onClick={nextMonth} className="p-2 rounded-full hover:bg-[#f0e8d8] transition-colors cursor-pointer">
           <ChevronRight size={18} className="text-[#7a6e5a]" />
@@ -245,7 +259,7 @@ function CalendarView({ events }: { events: AnyEvent[] }) {
       {/* Grid */}
       <div className="rounded-2xl border border-[#e8dece] overflow-hidden bg-white/60">
         <div className="grid grid-cols-7 border-b border-[#e8dece]">
-          {DAY_NAMES.map(d => (
+          {dayNames.map(d => (
             <div key={d} className="py-2 text-center text-sm uppercase tracking-[0.15em] text-[#9a8f84] font-medium">{d}</div>
           ))}
         </div>
@@ -269,7 +283,7 @@ function CalendarView({ events }: { events: AnyEvent[] }) {
               >
                 <span className={`text-sm w-7 h-7 flex items-center justify-center rounded-full font-medium transition-colors
                   ${isToday ? "bg-[#b8892a] text-white" : isSelected ? "text-[#b8892a]" : "text-[#5a5248]"}`}>
-                  {day}
+                  {localizeDigits(day, locale)}
                 </span>
                 {hasEvent && (
                   <div className="flex gap-0.5 mt-1">
@@ -289,29 +303,31 @@ function CalendarView({ events }: { events: AnyEvent[] }) {
         <div className="rounded-xl border border-[#e8d8b8] bg-[#fdf6ec] p-5 space-y-3">
           <div className="flex items-center justify-between mb-1">
             <p className="text-xs uppercase tracking-[0.2em] text-[#9a8f84] font-medium">
-              {selected ? `Events on ${MONTH_NAMES[viewMonth]} ${selected}` : `All events · ${MONTH_NAMES[viewMonth]} ${viewYear}`}
+              {selected
+                ? t("eventsUI.controls.eventsOn", { month: formatMonth(viewYear, viewMonth, locale, false), day: localizeDigits(selected, locale) })
+                : t("eventsUI.controls.allEvents", { month: formatMonth(viewYear, viewMonth, locale, false), year: localizeDigits(viewYear, locale) })}
             </p>
             {selected && (
-              <button onClick={() => setSelected(null)} className="text-xs text-[#b8892a] hover:underline cursor-pointer">Show all</button>
+              <button onClick={() => setSelected(null)} className="text-xs text-[#b8892a] hover:underline cursor-pointer">{t("eventsUI.controls.showAll")}</button>
             )}
           </div>
           {selectedEvents.map((ev, idx) => (
             <div key={ev.id}>
               {idx > 0 && <div className="border-t border-[#e8d8b8] my-4" />}
-              <p className="text-sm uppercase tracking-[0.2em] text-[#b8892a] font-medium mb-1">{ev.kindLabel}</p>
-              <p className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2c1a08] mb-1">{ev.title}</p>
-              <p className="text-sm text-[#7a6e5a] mb-1">{ev.date}{ev.compact ? " · Nepal Standard Time" : ""}</p>
+              <p className="text-sm uppercase tracking-[0.2em] text-[#b8892a] font-medium mb-1">{t(`eventsUI.events.${ev.id}.kind`)}</p>
+              <p className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2c1a08] mb-1">{t(`eventsUI.events.${ev.id}.title`)}</p>
+              <p className="text-sm text-[#7a6e5a] mb-1">{ev.recurring ? t(`eventsUI.events.${ev.id}.date`) : ev.dateObj?.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}{ev.compact ? ` · ${t("eventsUI.controls.nepalTime")}` : ""}</p>
               {!ev.compact && (
                 <>
                   <div className="flex flex-wrap gap-3 mb-2">
-                    {ev.time && <span className="flex items-center gap-1 text-sm text-[#7a6e5a]"><Clock size={13} className="text-[#b8892a]" />{ev.time}</span>}
-                    {ev.locationIcon && ev.location && (() => { const Icon = ev.locationIcon!; return <span className="flex items-center gap-1 text-sm text-[#7a6e5a]"><Icon size={13} className="text-[#b8892a]" />{ev.location}</span>; })()}
+                    {ev.time && <span className="flex items-center gap-1 text-sm text-[#7a6e5a]"><Clock size={13} className="text-[#b8892a]" />{t(`eventsUI.events.${ev.id}.time`)}</span>}
+                    {ev.locationIcon && ev.location && (() => { const Icon = ev.locationIcon!; return <span className="flex items-center gap-1 text-sm text-[#7a6e5a]"><Icon size={13} className="text-[#b8892a]" />{t(`eventsUI.events.${ev.id}.location`)}</span>; })()}
                   </div>
-                  {ev.desc && <p className="text-base text-[#5a5248] leading-relaxed mb-3">{ev.desc}</p>}
+                  {ev.desc && <p className="text-base text-[#5a5248] leading-relaxed mb-3">{t(`eventsUI.events.${ev.id}.description`)}</p>}
                   {ev.cta && (
                     <Link href={ev.cta.href}>
                       <span className="inline-flex items-center gap-1.5 text-sm border border-[#b8892a] text-[#b8892a] hover:bg-[#b8892a] hover:text-white rounded-full px-4 py-1.5 font-medium cursor-pointer transition-colors duration-200">
-                        {ev.cta.label} <ArrowRight size={13} />
+                        {t(`eventsUI.events.${ev.id}.cta`)} <ArrowRight size={13} />
                       </span>
                     </Link>
                   )}
@@ -324,7 +340,7 @@ function CalendarView({ events }: { events: AnyEvent[] }) {
 
       {/* No events this month notice */}
       {Object.keys(eventsByDay).length === 0 && (
-        <p className="text-center text-[#9a8f84] text-sm py-4">No scheduled events this month. Check upcoming months.</p>
+        <p className="text-center text-[#9a8f84] text-sm py-4">{t("eventsUI.controls.noMonthEvents")}</p>
       )}
     </div>
   );
@@ -333,6 +349,8 @@ function CalendarView({ events }: { events: AnyEvent[] }) {
 // ── PAGE ──────────────────────────────────────────────────────────────────────
 
 export default function Events() {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language === "hi" ? "hi-IN" : i18n.language === "ne" ? "ne-NP" : "en";
   const [filter, setFilter] = useState<EventKind>("all");
   const [view, setView] = useState<ViewMode>("list");
 
@@ -368,22 +386,22 @@ export default function Events() {
       <section className="relative h-[60vh] min-h-[420px] flex items-center justify-center overflow-hidden">
         <img
           src={`${b}images/gurudev-darshan-congregation.jpg`}
-          alt="Seekers gathered for a sacred event with His Holiness"
+          alt={t("eventsUI.hero.alt")}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a0500]/80 via-[#1a0c03]/55 to-[#faf9f6]" />
         <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="h-px w-14 bg-[#e8c56a]/50" />
-            <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium">Mahayogi Siddhababa Spiritual Academy</p>
+            <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium">{t("eventsUI.hero.eyebrow")}</p>
             <div className="h-px w-14 bg-[#e8c56a]/50" />
           </div>
           <h1 className="font-['Cormorant_Garamond'] text-5xl md:text-7xl font-light text-white leading-tight mb-6"
             style={{ textShadow: "0 2px 40px rgba(0,0,0,0.5)" }}>
-            Sacred Gatherings<br /><em className="italic font-extralight">&amp; Events</em>
+            {t("eventsUI.hero.title")}<br /><em className="italic font-extralight">{t("eventsUI.hero.titleAccent")}</em>
           </h1>
           <p className="text-white/90 text-base md:text-lg font-light leading-relaxed max-w-xl mx-auto">
-            Join seekers from around the world at satsangs, festivals, retreats, and sacred ceremonies throughout the year.
+            {t("eventsUI.hero.description")}
           </p>
         </div>
       </section>
@@ -393,8 +411,8 @@ export default function Events() {
       <div className="md:sticky md:top-0 z-30 bg-[#faf9f6]/95 backdrop-blur-sm border-b border-[#e8dece] px-6 py-3">
         <nav className="max-w-3xl mx-auto flex flex-col md:flex-row items-stretch rounded-2xl md:rounded-full border border-[#d8cebb] bg-[#f4ede0] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#d8cebb] text-sm font-medium">
           {[
-            { label: "Upcoming Events", href: "#upcoming" },
-            { label: "Historic Events", href: "#historic" },
+            { label: t("eventsUI.navigation.upcoming"), href: "#upcoming" },
+            { label: t("eventsUI.navigation.historic"), href: "#historic" },
           ].map(({ label, href }) => (
             <a
               key={href}
@@ -416,7 +434,7 @@ export default function Events() {
         {/* Section header + controls */}
         <div className="flex flex-wrap items-center gap-4 mb-6">
           <div className="flex items-center gap-4 flex-1">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#b8892a] font-medium whitespace-nowrap">Upcoming Events</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-[#b8892a] font-medium whitespace-nowrap">{t("eventsUI.sections.upcoming")}</p>
             <div className="flex-1 h-px bg-[#e8dece]" />
           </div>
           {/* View toggle */}
@@ -424,12 +442,12 @@ export default function Events() {
             <button
               onClick={() => setView("list")}
               className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${view === "list" ? "bg-white text-[#3d3830] shadow-sm" : "text-[#7a6e5a] hover:text-[#3d3830]"}`}>
-              <List size={13} /> List
+              <List size={13} /> {t("eventsUI.controls.list")}
             </button>
             <button
               onClick={() => setView("calendar")}
               className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${view === "calendar" ? "bg-white text-[#3d3830] shadow-sm" : "text-[#7a6e5a] hover:text-[#3d3830]"}`}>
-              <LayoutGrid size={13} /> Calendar
+              <LayoutGrid size={13} /> {t("eventsUI.controls.calendar")}
             </button>
           </div>
         </div>
@@ -446,7 +464,7 @@ export default function Events() {
                     ? "bg-[#3d3020] text-white border-[#3d3020]"
                     : "bg-white text-[#6a5c48] border-[#d8cebb] hover:border-[#b8892a] hover:text-[#3d3020]"
                 }`}>
-                {k.label}
+                {t(`eventsUI.controls.${k.value}`)}
               </button>
             ))}
           </div>
@@ -456,9 +474,9 @@ export default function Events() {
         {view === "list" && (() => {
           if (visible.length === 0) return (
             <div className="text-center py-16 text-[#9a8f84]">
-              <p className="font-['Cormorant_Garamond'] text-2xl font-light">No events in this category right now.</p>
+              <p className="font-['Cormorant_Garamond'] text-2xl font-light">{t("eventsUI.controls.noCategoryEvents")}</p>
               <p className="text-sm mt-2">
-                <button onClick={() => setFilter("all")} className="text-[#b8892a] underline cursor-pointer">View all events</button>
+                <button onClick={() => setFilter("all")} className="text-[#b8892a] underline cursor-pointer">{t("eventsUI.controls.viewAllEvents")}</button>
               </p>
             </div>
           );
@@ -471,7 +489,7 @@ export default function Events() {
           const monthOrder: string[] = [];
           sorted.forEach(ev => {
             const mon = ev.dateObj
-              ? ev.dateObj.toLocaleString("en-US", { month: "long", year: "numeric" })
+              ? ev.dateObj.toLocaleString(locale, { month: "long", year: "numeric" })
               : (ev.date || "").split(" ").slice(-2).join(" ");
             if (!monthMap.has(mon)) { monthMap.set(mon, []); monthOrder.push(mon); }
             monthMap.get(mon)!.push(ev);
@@ -490,9 +508,9 @@ export default function Events() {
                   <div className="space-y-3">
                     {items.map(ev => {
                       const Icon = ev.locationIcon;
-                      const dateNum = ev.dateObj ? ev.dateObj.getDate().toString() : (ev.date || "").split(" ")[0];
+                      const dateNum = ev.dateObj ? localizeDigits(ev.dateObj.getDate(), locale) : (ev.date || "").split(" ")[0];
                       const dateMon = ev.dateObj
-                        ? ev.dateObj.toLocaleString("en-US", { month: "short" }).toUpperCase()
+                        ? ev.dateObj.toLocaleString(locale, { month: "short" })
                         : (ev.date || "").split(" ").slice(-2, -1)[0]?.slice(0, 3).toUpperCase() ?? "";
                       const isRich = !ev.compact;
 
@@ -520,21 +538,21 @@ export default function Events() {
                           {/* Content */}
                           <div className="flex-1 px-5 py-4 flex flex-col justify-center">
                             <p className="font-['Cormorant_Garamond'] text-2xl font-normal text-[#5c2d0a] leading-tight">
-                              {ev.title}
+                              {t(`eventsUI.events.${ev.id}.title`)}
                             </p>
                             {ev.subtitle && (
-                              <p className="text-sm text-[#5c4e38] mt-1 leading-relaxed">{ev.subtitle}</p>
+                              <p className="text-sm text-[#5c4e38] mt-1 leading-relaxed">{t(`eventsUI.events.${ev.id}.subtitle`)}</p>
                             )}
                             {(ev.time || ev.location) && (
                               <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5">
                                 {ev.time && (
                                   <span className="flex items-center gap-1 text-sm text-[#9a8f84]">
-                                    <Clock size={12} className="text-[#b8892a]" />{ev.time}
+                                    <Clock size={12} className="text-[#b8892a]" />{t(`eventsUI.events.${ev.id}.time`)}
                                   </span>
                                 )}
                                 {Icon && ev.location && (
                                   <span className="flex items-center gap-1 text-sm text-[#9a8f84]">
-                                    <Icon size={12} className="text-[#b8892a]" />{ev.location}
+                                    <Icon size={12} className="text-[#b8892a]" />{t(`eventsUI.events.${ev.id}.location`)}
                                   </span>
                                 )}
                               </div>
@@ -545,7 +563,7 @@ export default function Events() {
                             <div className="shrink-0 flex items-center w-full md:w-auto px-5 pb-4 md:pb-0 md:pl-2 md:pr-5 border-t md:border-t-0 border-[#ece5d8] pt-3 md:pt-0">
                               <Link href={ev.cta.href}>
                                 <span className="inline-flex items-center gap-1.5 bg-[#b8892a] hover:bg-[#c9981f] text-white text-[11px] px-4 py-2 rounded-full tracking-widest uppercase transition-all duration-200 cursor-pointer shadow-sm whitespace-nowrap">
-                                  {ev.cta.label} <ArrowRight size={11} />
+                                  {t(`eventsUI.events.${ev.id}.cta`)} <ArrowRight size={11} />
                                 </span>
                               </Link>
                             </div>
@@ -567,10 +585,10 @@ export default function Events() {
                           {/* Text */}
                           <div className="flex-1 px-5 py-4 flex flex-col justify-center">
                             <p className="font-['Cormorant_Garamond'] text-2xl font-normal text-[#5c2d0a] leading-tight">
-                              {ev.title}
+                              {t(`eventsUI.events.${ev.id}.title`)}
                             </p>
                             {ev.subtitle && (
-                              <p className="text-sm text-[#5c4e38] mt-1 leading-relaxed">{ev.subtitle}</p>
+                              <p className="text-sm text-[#5c4e38] mt-1 leading-relaxed">{t(`eventsUI.events.${ev.id}.subtitle`)}</p>
                             )}
                           </div>
                         </div>
@@ -589,13 +607,13 @@ export default function Events() {
 
       {/* ── IMAGE BREAK ── */}
       <section className="relative h-64 overflow-hidden">
-        <img src={`${b}images/events-quote-bg.png`} alt="Seekers in collective satsang"
+        <img src={`${b}images/events-quote-bg.png`} alt={t("eventsUI.sections.satsangAlt")}
           className="absolute inset-0 w-full h-full object-cover object-center" />
         <div className="absolute inset-0 bg-[#1a0c03]/75" />
         <div className="absolute inset-0 flex items-center justify-center px-6">
           <p className="font-['Cormorant_Garamond'] text-2xl md:text-3xl font-light text-white text-center max-w-2xl"
             style={{ textShadow: "0 2px 20px rgba(0,0,0,0.5)" }}>
-            "Where seekers gather with sincerity, the presence of the Guru is never absent."
+            {t("eventsUI.sections.quote")}
           </p>
         </div>
       </section>
@@ -604,12 +622,12 @@ export default function Events() {
       <section id="historic" className="bg-[#f0e8d8] py-24 px-6 relative overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#b8892a] font-medium mb-4">A Legacy of Sacred Service</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-[#b8892a] font-medium mb-4">{t("eventsUI.sections.legacy")}</p>
             <h2 className="font-['Cormorant_Garamond'] text-4xl md:text-5xl font-light text-[#2c1a08] leading-snug mb-4">
-              Historic Events
+              {t("eventsUI.sections.historic")}
             </h2>
             <p className="text-[#6a5c48] text-base max-w-xl mx-auto leading-relaxed">
-              Over the years, Jagadguru Mahayogi Siddhababa has presided over some of the most significant spiritual events in the lineage, grand Mahayagyas, collective anuṣṭhāns, and historic moments of grace.
+              {t("eventsUI.sections.historicDescription")}
             </p>
           </div>
 
@@ -621,7 +639,7 @@ export default function Events() {
                 {/* Background image */}
                 <img
                   src={`${b}images/${m.img}`}
-                  alt={m.title}
+                  alt={t(`eventsUI.milestones.${m.slug}.title`)}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   style={{ objectPosition: m.imgPosition ?? "center" }}
                 />
@@ -632,16 +650,16 @@ export default function Events() {
                 {/* Year pill, top left */}
                 <div className="absolute top-4 left-4 transition-opacity duration-300 group-hover:opacity-0">
                   <span className="font-['Cormorant_Garamond'] text-lg font-semibold text-white bg-[#b8892a]/80 backdrop-blur-sm px-3 py-1 rounded-full">
-                    {m.year}
+                    {m.year.replace(/\d+/g, digits => localizeDigits(digits, locale))}
                   </span>
                 </div>
 
                 {/* Content, bottom */}
                 <div className="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between">
                   <h3 className="font-['Cormorant_Garamond'] text-xl md:text-2xl font-light text-white leading-snug"
-                    dangerouslySetInnerHTML={{ __html: m.titleHtml ?? m.title }} />
+                    dangerouslySetInnerHTML={{ __html: t(`eventsUI.milestones.${m.slug}.titleHtml`, { defaultValue: t(`eventsUI.milestones.${m.slug}.title`) }) }} />
                   <span className="shrink-0 ml-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-[#e8c56a] text-xs uppercase tracking-widest font-medium">
-                    Read →
+                    {t("eventsUI.controls.read")}
                   </span>
                 </div>
               </Link>
@@ -674,25 +692,25 @@ export default function Events() {
           </div>
           <h2 className="font-['Cormorant_Garamond'] text-5xl md:text-6xl font-light text-white leading-tight mb-4"
             style={{ textShadow: "0 0 40px rgba(212,160,48,0.3), 0 2px 20px rgba(0,0,0,0.6)" }}>
-            Stay Connected
+            {t("eventsUI.sections.stayConnected")}
           </h2>
           <p className="text-[#c8b08a] text-base leading-relaxed mb-10 max-w-md mx-auto">
-            Register for a programme to receive invitations to satsangs and events, or contact the Academy to learn about upcoming gatherings near you.
+            {t("eventsUI.sections.stayConnectedDescription")}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/register">
               <span className="inline-flex items-center gap-2 bg-[#b8892a] hover:bg-[#d4a030] text-white text-sm px-9 py-4 rounded-full tracking-widest transition-all duration-300 cursor-pointer"
                 style={{ boxShadow: "0 0 30px rgba(184,137,42,0.3), 0 4px 20px rgba(0,0,0,0.4)" }}>
-                Register for a Programme <ChevronRight size={15} />
+                {t("eventsUI.sections.register")} <ChevronRight size={15} />
               </span>
             </Link>
             <Link href="/contact">
               <span className="inline-flex items-center gap-2 border border-[#e8c56a]/40 hover:border-[#e8c56a]/70 text-[#e8c56a] text-sm px-9 py-4 rounded-full tracking-widest transition-all duration-300 cursor-pointer">
-                Contact the Academy
+                {t("eventsUI.sections.contact")}
               </span>
             </Link>
           </div>
-          <p className="text-[#7a6248] text-xs mt-6 tracking-wide">Open to all seekers · All traditions welcome</p>
+          <p className="text-[#7a6248] text-xs mt-6 tracking-wide">{t("eventsUI.sections.openToAll")}</p>
         </div>
       </section>
       <Footer />

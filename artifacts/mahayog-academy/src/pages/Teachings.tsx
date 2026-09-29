@@ -1,9 +1,11 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { Link } from "wouter";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Search, Play, ArrowRight, BookOpen, Newspaper, Video, ChevronRight, Mic2 } from "lucide-react";
-import { ARTICLES } from "@/data/articles";
+import { getLocalizedArticles } from "@/data/articles";
 
 const b = import.meta.env.BASE_URL;
 
@@ -22,20 +24,6 @@ interface Item {
   href: string;
   featured?: boolean;
 }
-
-/* ── Build article items from real data ── */
-const ARTICLE_ITEMS: Item[] = ARTICLES.map((a, i) => ({
-  id: a.id,
-  type: "article",
-  title: a.title,
-  excerpt: a.excerpt,
-  date: a.date,
-  tags: [a.tag],
-  thumbnail: a.thumbnail,
-  thumbnailGradient: a.thumbnailGradient,
-  href: `/teachings/${a.id}`,
-  featured: i === 0,
-}));
 
 /* ── Videos ── */
 const VIDEO_ITEMS: Item[] = [
@@ -203,15 +191,15 @@ const INTERVIEW_ITEMS: Item[] = [
   },
 ];
 
-const ITEMS: Item[] = [...ARTICLE_ITEMS, ...VIDEO_ITEMS, ...NEWS_ITEMS, ...INTERVIEW_ITEMS];
+const STATIC_ITEMS: Item[] = [...VIDEO_ITEMS, ...NEWS_ITEMS, ...INTERVIEW_ITEMS];
 
 /* ── UI helpers ── */
 
-const TYPE_LABELS: Record<string, { label: string; color: string; bg: string }> = {
-  article:   { label: "Article",   color: "text-[#b8892a]", bg: "bg-[#b8892a]/10" },
-  video:     { label: "Video",     color: "text-[#8b5a2a]", bg: "bg-[#8b5a2a]/10" },
-  news:      { label: "News",      color: "text-[#4a7a5a]", bg: "bg-[#4a7a5a]/10" },
-  interview: { label: "Interview", color: "text-[#5a4a8a]", bg: "bg-[#5a4a8a]/10" },
+const TYPE_STYLES: Record<string, { color: string; bg: string }> = {
+  article:   { color: "text-[#b8892a]", bg: "bg-[#b8892a]/10" },
+  video:     { color: "text-[#8b5a2a]", bg: "bg-[#8b5a2a]/10" },
+  news:      { color: "text-[#4a7a5a]", bg: "bg-[#4a7a5a]/10" },
+  interview: { color: "text-[#5a4a8a]", bg: "bg-[#5a4a8a]/10" },
 };
 
 const TYPE_ICONS = {
@@ -221,16 +209,8 @@ const TYPE_ICONS = {
   interview: Mic2,
 };
 
-const FILTERS: { key: ContentType; label: string }[] = [
-  { key: "all",       label: "All"        },
-  { key: "article",   label: "Articles"   },
-  { key: "video",     label: "Videos"     },
-  { key: "interview", label: "Interviews" },
-  { key: "news",      label: "News"       },
-];
-
-function TypeBadge({ type }: { type: Item["type"] }) {
-  const { label, color, bg } = TYPE_LABELS[type];
+function TypeBadge({ type, label }: { type: Item["type"]; label: string }) {
+  const { color, bg } = TYPE_STYLES[type];
   return (
     <span className={`text-sm font-semibold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full ${bg} ${color}`}>
       {label}
@@ -262,7 +242,7 @@ function CardThumbnail({ item }: { item: Item }) {
   );
 }
 
-function ContentCard({ item }: { item: Item }) {
+function ContentCard({ item, t }: { item: Item; t: TFunction }) {
   const isExternal = item.href.startsWith("http");
 
   const inner = (
@@ -270,7 +250,7 @@ function ContentCard({ item }: { item: Item }) {
       <CardThumbnail item={item} />
       <div className="flex flex-col flex-1 min-h-0">
         <div className="flex items-center gap-2 mb-2.5 flex-shrink-0">
-          <TypeBadge type={item.type} />
+          <TypeBadge type={item.type} label={t(`teachingsUI.types.${item.type}`)} />
           <span className="text-[#9a8070] text-xs">{item.tags.join(" · ")}</span>
         </div>
         <h3 className="font-['Cormorant_Garamond'] text-xl text-[#2c1a08] font-medium leading-snug mb-2 line-clamp-2 flex-shrink-0">
@@ -281,8 +261,8 @@ function ContentCard({ item }: { item: Item }) {
         </p>
         <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#e8dece] flex-shrink-0">
           <span className="text-[#9a8070] text-xs">{item.date}</span>
-          <span className={`text-xs font-medium flex items-center gap-1 ${TYPE_LABELS[item.type].color}`}>
-            {item.type === "video" || item.type === "interview" ? "Watch" : "Read"}
+          <span className={`text-xs font-medium flex items-center gap-1 ${TYPE_STYLES[item.type].color}`}>
+            {item.type === "video" || item.type === "interview" ? t("teachingsUI.watch") : t("teachingsUI.read")}
             <ChevronRight size={13} />
           </span>
         </div>
@@ -296,7 +276,7 @@ function ContentCard({ item }: { item: Item }) {
   return <Link href={item.href}><span className="flex">{inner}</span></Link>;
 }
 
-function FeaturedCard({ item }: { item: Item }) {
+function FeaturedCard({ item, t }: { item: Item; t: TFunction }) {
   const isExternal = item.href.startsWith("http");
   const Wrapper = ({ children }: { children: React.ReactNode }) =>
     isExternal
@@ -314,13 +294,13 @@ function FeaturedCard({ item }: { item: Item }) {
           )}
           <div className="absolute top-4 left-4">
             <span className="bg-[#b8892a] text-white text-sm font-semibold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full">
-              Featured
+              {t("teachingsUI.featured")}
             </span>
           </div>
         </div>
         <div className="p-8 md:p-10 flex flex-col justify-center">
           <div className="flex items-center gap-2 mb-4">
-            <TypeBadge type={item.type} />
+            <TypeBadge type={item.type} label={t(`teachingsUI.types.${item.type}`)} />
             <span className="text-[#9a8070] text-xs">{item.tags.join(" · ")}</span>
           </div>
           <h2 className="font-['Cormorant_Garamond'] text-3xl md:text-4xl text-[#2c1a08] font-light leading-snug mb-4">
@@ -333,7 +313,7 @@ function FeaturedCard({ item }: { item: Item }) {
             <span className="text-[#9a8070] text-xs">{item.date}</span>
             <Wrapper>
               <span className="inline-flex items-center gap-2 bg-[#b8892a] hover:bg-[#9d7422] text-white text-xs px-5 py-2.5 rounded-full transition-colors cursor-pointer">
-                Read Article <ArrowRight size={13} />
+                {t("teachingsUI.readArticle")} <ArrowRight size={13} />
               </span>
             </Wrapper>
           </div>
@@ -344,16 +324,46 @@ function FeaturedCard({ item }: { item: Item }) {
 }
 
 /* ── Page ── */
-/* ── Derive sorted unique tags across all items ── */
-const ALL_TAGS = Array.from(new Set(ITEMS.flatMap(i => i.tags))).sort();
-
 export default function Teachings() {
+  const { t, i18n } = useTranslation();
   const [activeFilter, setActiveFilter] = useState<ContentType>("all");
   const [activeTag, setActiveTag] = useState<string>("");
   const [search, setSearch] = useState("");
 
-  const featured = ITEMS.find(i => i.featured);
-  const nonFeatured = ITEMS.filter(i => !i.featured);
+  const language = (i18n.resolvedLanguage ?? i18n.language).split("-")[0] as "en" | "hi" | "ne";
+  useEffect(() => setActiveTag(""), [language]);
+  const articles = getLocalizedArticles(language);
+  const articleItems: Item[] = articles.map((a, i) => ({
+    id: a.id,
+    type: "article",
+    title: a.title,
+    excerpt: a.excerpt,
+    date: a.date,
+    tags: [a.tag],
+    thumbnail: a.thumbnail,
+    thumbnailGradient: a.thumbnailGradient,
+    href: `/teachings/${a.id}`,
+    featured: i === 0,
+  }));
+  const localizedStaticItems = STATIC_ITEMS.map(item => ({
+    ...item,
+    title: t(`teachingsUI.items.${item.id}.title`),
+    excerpt: t(`teachingsUI.items.${item.id}.excerpt`),
+    date: t(`teachingsUI.items.${item.id}.date`),
+    tags: item.tags.map(tag => t(`teachingsUI.tags.${tag}`)),
+    duration: item.duration ? t(`teachingsUI.items.${item.id}.duration`) : undefined,
+  }));
+  const items: Item[] = [...articleItems, ...localizedStaticItems];
+  const allTags = Array.from(new Set(items.flatMap(item => item.tags))).sort();
+  const featured = items.find(i => i.featured);
+  const nonFeatured = items.filter(i => !i.featured);
+  const filters: { key: ContentType; label: string }[] = [
+    { key: "all", label: t("teachingsUI.filters.all") },
+    { key: "article", label: t("teachingsUI.filters.article") },
+    { key: "video", label: t("teachingsUI.filters.video") },
+    { key: "interview", label: t("teachingsUI.filters.interview") },
+    { key: "news", label: t("teachingsUI.filters.news") },
+  ];
 
   const filtered = useMemo(() => {
     return nonFeatured.filter(item => {
@@ -366,7 +376,7 @@ export default function Teachings() {
         item.tags.join(" ").toLowerCase().includes(q);
       return matchesType && matchesTag && matchesSearch;
     });
-  }, [activeFilter, activeTag, search]);
+  }, [activeFilter, activeTag, search, nonFeatured]);
 
   return (
     <div className="min-h-screen bg-[#faf9f6] font-['Inter']">
@@ -386,12 +396,12 @@ export default function Teachings() {
             </svg>
             <div className="h-px w-10 bg-[#e8c56a]/50" />
           </div>
-          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-4">Jagadguru Mahayogi Siddhababa</p>
+          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-4">{t("teachingsUI.hero.guruName")}</p>
           <h1 className="font-['Cormorant_Garamond'] text-5xl md:text-6xl font-light text-white leading-tight mb-4">
-            Teachings &amp; <span className="text-[#e8c56a]">Updates</span>
+            {t("teachingsUI.hero.title")} <span className="text-[#e8c56a]">{t("teachingsUI.hero.titleAccent")}</span>
           </h1>
           <p className="text-white/70 text-base leading-relaxed max-w-xl mx-auto">
-            Articles, discourses, videos, and Academy news — a living archive of Vedic wisdom for seekers everywhere.
+            {t("teachingsUI.hero.description")}
           </p>
         </div>
       </section>
@@ -401,7 +411,7 @@ export default function Teachings() {
         {/* Row 1: type + search */}
         <div className="max-w-6xl mx-auto px-6 pt-3 pb-2 flex flex-col sm:flex-row items-center gap-3">
           <div className="flex items-center gap-1 flex-wrap">
-            {FILTERS.map(({ key, label }) => {
+            {filters.map(({ key, label }) => {
               const Icon = key === "all" ? null : TYPE_ICONS[key];
               return (
                 <button
@@ -423,7 +433,7 @@ export default function Teachings() {
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9a8070]" />
             <input
               type="text"
-              placeholder="Search teachings…"
+              placeholder={t("teachingsUI.searchPlaceholder")}
               value={search}
               onChange={e => setSearch(e.target.value)}
               className="w-full pl-9 pr-4 py-2 text-sm bg-white border border-[#e8dece] rounded-full text-[#4a3728] placeholder-[#9a8070] focus:outline-none focus:border-[#b8892a] transition-colors"
@@ -433,7 +443,7 @@ export default function Teachings() {
         {/* Row 2: tag filters */}
         <div className="max-w-6xl mx-auto px-6 pb-2.5 overflow-x-auto">
           <div className="flex items-center gap-1.5 min-w-max">
-            <span className="text-sm uppercase tracking-[0.2em] text-[#9a8070] mr-1 shrink-0">Topic</span>
+            <span className="text-sm uppercase tracking-[0.2em] text-[#9a8070] mr-1 shrink-0">{t("teachingsUI.topic")}</span>
             <button
               onClick={() => setActiveTag("")}
               className={`px-3 py-1 rounded-full text-xs transition-all duration-150 ${
@@ -442,9 +452,9 @@ export default function Teachings() {
                   : "text-[#8a7a6a] hover:bg-[#f0e8d8] hover:text-[#6a5040]"
               }`}
             >
-              All Topics
+              {t("teachingsUI.allTopics")}
             </button>
-            {ALL_TAGS.map(tag => (
+            {allTags.map(tag => (
               <button
                 key={tag}
                 onClick={() => setActiveTag(activeTag === tag ? "" : tag)}
@@ -466,18 +476,20 @@ export default function Teachings() {
         <div className="max-w-6xl mx-auto">
 
           {activeFilter === "all" && !search && featured && (!activeTag || featured.tags.includes(activeTag)) && (
-            <FeaturedCard item={featured} />
+            <FeaturedCard item={featured} t={t} />
           )}
 
           <div className="flex items-center justify-between mb-6">
             <p className="text-[#9a8070] text-sm">
-              {filtered.length} {filtered.length === 1 ? "result" : "results"}
-              {activeTag && <span> in <span className="text-[#b8892a]">{activeTag}</span></span>}
-              {search && <span> for "<span className="text-[#b8892a]">{search}</span>"</span>}
+              {filtered.length === 1
+                ? t("teachingsUI.resultOne", { count: filtered.length })
+                : t("teachingsUI.resultMany", { count: filtered.length })}
+              {activeTag && <span> {t("teachingsUI.inTopic")} <span className="text-[#b8892a]">{activeTag}</span></span>}
+              {search && <span> {t("teachingsUI.forSearch")} "<span className="text-[#b8892a]">{search}</span>"</span>}
             </p>
             {(search || activeTag) && (
               <button onClick={() => { setSearch(""); setActiveTag(""); }} className="text-xs text-[#b8892a] hover:underline">
-                Clear filters
+                {t("teachingsUI.clearFilters")}
               </button>
             )}
           </div>
@@ -486,7 +498,7 @@ export default function Teachings() {
             <>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filtered.map(item => (
-                  <ContentCard key={item.id} item={item} />
+                  <ContentCard key={item.id} item={item} t={t} />
                 ))}
               </div>
 
@@ -495,8 +507,8 @@ export default function Teachings() {
                   <div className="flex items-start gap-3">
                     <Mic2 size={18} className="text-[#5a4a8a] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-[#2c1a08] text-sm font-medium leading-snug">More interviews available on the playlist</p>
-                      <p className="text-[#8a7a6a] text-xs mt-0.5">Additional interviews will appear here as they become publicly available on YouTube.</p>
+                      <p className="text-[#2c1a08] text-sm font-medium leading-snug">{t("teachingsUI.moreInterviews.title")}</p>
+                      <p className="text-[#8a7a6a] text-xs mt-0.5">{t("teachingsUI.moreInterviews.description")}</p>
                     </div>
                   </div>
                   <a
@@ -505,20 +517,20 @@ export default function Teachings() {
                     rel="noopener noreferrer"
                     className="shrink-0 inline-flex items-center gap-2 border border-[#5a4a8a]/40 text-[#5a4a8a] hover:bg-[#5a4a8a]/8 text-xs px-5 py-2.5 rounded-full transition-colors whitespace-nowrap"
                   >
-                    <Play size={12} fill="currentColor" /> View Full Playlist
+                    <Play size={12} fill="currentColor" /> {t("teachingsUI.viewPlaylist")}
                   </a>
                 </div>
               )}
             </>
           ) : (
             <div className="text-center py-20">
-              <p className="font-['Cormorant_Garamond'] text-2xl text-[#9a8070] font-light mb-2">Nothing found</p>
-              <p className="text-sm text-[#9a8070]">Try a different search term or filter.</p>
+              <p className="font-['Cormorant_Garamond'] text-2xl text-[#9a8070] font-light mb-2">{t("teachingsUI.empty.title")}</p>
+              <p className="text-sm text-[#9a8070]">{t("teachingsUI.empty.description")}</p>
               <button
                 onClick={() => { setSearch(""); setActiveFilter("all"); }}
                 className="mt-5 text-sm text-[#b8892a] border border-[#b8892a]/30 px-5 py-2 rounded-full hover:bg-[#b8892a]/5 transition-colors"
               >
-                Reset filters
+                {t("teachingsUI.resetFilters")}
               </button>
             </div>
           )}
@@ -538,12 +550,12 @@ export default function Teachings() {
         <div className="absolute inset-0 bg-[#0d0603]/80" aria-hidden="true" />
 
         <div className="relative max-w-3xl mx-auto text-center">
-          <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-4">Watch & Subscribe</p>
+          <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-4">{t("teachingsUI.youtube.eyebrow")}</p>
           <h2 className="font-['Cormorant_Garamond'] text-4xl md:text-5xl text-white font-light mb-5 leading-tight">
-            Explore More Videos
+            {t("teachingsUI.youtube.title")}
           </h2>
           <p className="text-white/75 text-base md:text-lg leading-relaxed max-w-xl mx-auto mb-10">
-            Hundreds of satsangs (wisdom talks), ceremony recordings, and discourses by Jagadguru Mahayogi Siddhababa are available on the Academy's YouTube channel.
+            {t("teachingsUI.youtube.description")}
           </p>
 
           {/* Channel preview card */}
@@ -555,11 +567,11 @@ export default function Teachings() {
           >
             <img
               src="https://yt3.googleusercontent.com/rVWRzjMusF6yCxNFnjmIvm4S1s2TmLLwHkFhM44rQksxGt26ipPdoEVAvT8R78mXJnc5ugEWPgg=s900-c-k-c0x00ffffff-no-rj"
-              alt="Himalayan Siddha Mahayog"
+              alt={t("teachingsUI.youtube.channelName")}
               className="w-14 h-14 rounded-full object-cover ring-2 ring-[#b8892a]/40 shrink-0"
             />
             <div className="text-left">
-              <p className="text-white font-medium text-sm leading-snug">Himalayan Siddha Mahayog</p>
+               <p className="text-white font-medium text-sm leading-snug">{t("teachingsUI.youtube.channelName")}</p>
               <p className="text-white/50 text-xs mt-0.5">@siddhamahayog · YouTube</p>
             </div>
             <div className="ml-auto shrink-0">
@@ -573,7 +585,7 @@ export default function Teachings() {
           <div className="block">
             <a href="https://www.youtube.com/@siddhamahayog" target="_blank" rel="noopener noreferrer">
               <span className="inline-flex items-center gap-2 bg-[#b8892a] hover:bg-[#9d7422] text-white text-sm px-8 py-3.5 rounded-full tracking-wide transition-colors cursor-pointer shadow-md">
-                <Play size={15} fill="white" /> Visit YouTube Channel
+                <Play size={15} fill="white" /> {t("teachingsUI.youtube.visitChannel")}
               </span>
             </a>
           </div>

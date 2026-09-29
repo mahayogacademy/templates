@@ -1,3 +1,6 @@
+import hindiArticles from "./articleTranslations.hi.json";
+import nepaliArticles from "./articleTranslations.ne.json";
+
 const b = import.meta.env.BASE_URL;
 
 export type ArticleBlock =
@@ -321,4 +324,33 @@ export const ARTICLES: Article[] = [
 
 export function getArticleById(id: string): Article | undefined {
   return ARTICLES.find(a => a.id === id);
+}
+
+const articleTranslations = {
+  hi: hindiArticles as Record<string, Pick<Article, "title" | "subtitle" | "tag" | "date" | "excerpt" | "content">>,
+  ne: nepaliArticles as Record<string, Pick<Article, "title" | "subtitle" | "tag" | "date" | "excerpt" | "content">>,
+};
+
+export function getLocalizedArticles(language: string): Article[] {
+  const code = language.split("-")[0];
+  if (code !== "hi" && code !== "ne") return ARTICLES;
+  return ARTICLES.map(article => {
+    const translated = articleTranslations[code][article.id];
+    if (!translated) throw new Error(`Missing ${code} translation for article ${article.id}`);
+    const content = article.content.map((block, index) => {
+      const copy = translated.content[index];
+      if (!copy || block.type !== copy.type) {
+        throw new Error(`Mismatched ${code} translation for ${article.id} block ${index}`);
+      }
+      // Keep asset paths from the canonical article, including the artifact base path.
+      return block.type === "image" && copy.type === "image"
+        ? { ...block, alt: copy.alt, caption: copy.caption }
+        : copy;
+    });
+    return { ...article, ...translated, content };
+  });
+}
+
+export function getLocalizedArticleById(id: string, language: string): Article | undefined {
+  return getLocalizedArticles(language).find(article => article.id === id);
 }

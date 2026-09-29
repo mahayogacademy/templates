@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 // ── Geometry ─────────────────────────────────────────────────────────────────
 const CX = 130;
@@ -51,6 +52,7 @@ const CROWN_RAYS = Array.from({ length: 16 }, (_, i) => {
 });
 
 export default function KundaliniRising() {
+  const { t } = useTranslation();
   const [phase, setPhase]                 = useState<0|1|2>(0);
   const [activeChakras, setActiveChakras] = useState<Set<number>>(new Set());
   const [dashOffset, setDashOffset]       = useState(SPINE_LEN);
@@ -79,6 +81,7 @@ export default function KundaliniRising() {
   };
 
   const isAfter = phase === 1 || phase === 2;
+  const chakraLabels = t("miscUI.chakra.labels", { returnObjects: true }) as string[];
 
   return (
     <section
@@ -113,14 +116,14 @@ export default function KundaliniRising() {
         <div className="text-center mb-10">
           <div className="flex items-center justify-center gap-4 mb-5">
             <div className="h-px w-10" style={{ background: "#4a3a20" }} />
-            <span className="uppercase tracking-[0.3em] text-xs font-medium" style={{ color: "#e8c56a" }}>Kundalini Shakti</span>
+            <span className="uppercase tracking-[0.3em] text-xs font-medium" style={{ color: "#e8c56a" }}>{t("miscUI.kundalini.eyebrow")}</span>
             <div className="h-px w-10" style={{ background: "#4a3a20" }} />
           </div>
           <h2 className="font-['Cormorant_Garamond'] font-light leading-tight mb-3" style={{ fontSize: "clamp(2rem,4vw,2.75rem)", color: "#f0e6cc" }}>
-            The Dormant Power Within
+            {t("miscUI.kundalini.heading")}
           </h2>
           <p className="text-base tracking-wide" style={{ color: "#e2d1b1" }}>
-            Click to witness the transformation through Shaktipat
+            {t("miscUI.kundalini.subtitle")}
           </p>
         </div>
 
@@ -136,7 +139,7 @@ export default function KundaliniRising() {
                 color: !isAfter ? "#f1d58e" : "#e2d1b1",
                 boxShadow: !isAfter ? "0 2px 14px rgba(184,137,42,.22)" : "none",
               }}
-            >◎ &nbsp;Before Shaktipat</button>
+            >◎ &nbsp;{t("miscUI.kundalini.beforeButton")}</button>
             <button
               onClick={handleAfter}
               disabled={phase === 1}
@@ -148,7 +151,7 @@ export default function KundaliniRising() {
                 color: isAfter ? "#0d0b08" : "#e2d1b1",
                 boxShadow: isAfter ? "0 2px 22px rgba(232,168,64,.42)" : "none",
               }}
-            >✦ &nbsp;After Mahayog Shaktipat</button>
+            >✦ &nbsp;{t("miscUI.kundalini.afterButton")}</button>
           </div>
         </div>
 
@@ -160,36 +163,36 @@ export default function KundaliniRising() {
             {!isAfter ? (
               <div key="b" style={{ animation: "kr-fade .5s ease" }}>
                 <p className="md:hidden uppercase tracking-[0.24em] text-xs mb-2" style={{ color: "#e8c56a" }}>
-                  Dormant · Head Facing Down
+                  {t("miscUI.kundalini.dormantState")}
                 </p>
                 <p className="md:hidden font-['Cormorant_Garamond'] font-light leading-tight mb-1" style={{ fontSize: "clamp(1.6rem,5vw,1.9rem)", color: "#e0ccaa" }}>
-                  Dormant Kundalini
+                  {t("miscUI.kundalini.dormantTitle")}
                 </p>
                 <p className="md:hidden font-['Cormorant_Garamond'] italic mb-3" style={{ fontSize: 14, color: "#d9c7a5" }}>
                   सुप्त कुण्डलिनी
                 </p>
                 <div className="md:hidden h-px w-7 mx-auto mb-4" style={{ background: "#3a2e18" }} />
                 <p className="text-base leading-relaxed" style={{ color: "#e9dcc4", lineHeight: 1.8 }}>
-                  The Kundalini Shakti lies coiled three and a half times at the base of the spine — like a sleeping serpent. Her head faces downward, consciousness absorbed in the material world. Her immense power sleeps, awaiting the Guru's grace.
+                  {t("miscUI.kundalini.dormantDescription")}
                 </p>
                 <p className="text-base mt-4 leading-loose" style={{ color: "#e9dcc4", lineHeight: 1.8 }}>
-                  In the average person, Kundalini remains dormant throughout life. Only through a rare Enlightened Master can this power be instantly and safely awakened.
+                  {t("miscUI.kundalini.dormantNote")}
                 </p>
               </div>
             ) : (
               <div key="a" style={{ animation: "kr-fade .5s ease" }}>
                 <p className="uppercase tracking-[0.24em] text-xs mb-2" style={{ color: "#e8c56a" }}>
-                  Awakened · Rising Through Sushumna
+                  {t("miscUI.kundalini.awakenedState")}
                 </p>
                 <p className="font-['Cormorant_Garamond'] font-light leading-tight mb-1" style={{ fontSize: "clamp(1.6rem,5vw,1.9rem)", color: "#e0ccaa" }}>
-                  Awakened Kundalini
+                  {t("miscUI.kundalini.awakenedTitle")}
                 </p>
                 <p className="font-['Cormorant_Garamond'] italic mb-3" style={{ fontSize: 14, color: "#d9c7a5" }}>
                   जागृत कुण्डलिनी
                 </p>
                 <div className="h-px w-7 mx-auto mb-4" style={{ background: "#4a3a18" }} />
                 <p className="text-base leading-relaxed" style={{ color: "#e9dcc4", lineHeight: 1.8 }}>
-                  Through the Guru's Shaktipat, Kundalini awakens and turns upward. She rises through the Sushumna Nadi, piercing each chakra, dissolving all veils, until she merges with Shiva at the Crown in Samadhi.
+                  {t("miscUI.kundalini.awakenedDescription")}
                 </p>
               </div>
             )}
@@ -302,7 +305,7 @@ export default function KundaliniRising() {
                   <line x1={CX - 0.5} y1={COIL_CY + 11.5} x2={CX - 3.5} y2={COIL_CY + 16} stroke="#8b1a1a" strokeWidth={0.9} strokeLinecap="round" />
                   <line x1={CX + 0.5} y1={COIL_CY + 11.5} x2={CX + 3.5} y2={COIL_CY + 16} stroke="#8b1a1a" strokeWidth={0.9} strokeLinecap="round" />
                   <line x1={CX}       y1={COIL_CY + 10}   x2={CX}       y2={COIL_CY + 12}  stroke="#8b1a1a" strokeWidth={0.9} strokeLinecap="round" />
-                   <text x={CX + 40} y={COIL_CY + 9} fontSize={10} fill="#e2d1b1" fontFamily="Inter, sans-serif" letterSpacing="0.18em">DORMANT</text>
+                    <text x={CX + 40} y={COIL_CY + 9} fontSize={10} fill="#e2d1b1" fontFamily="Inter, sans-serif" letterSpacing="0.18em">{t("miscUI.kundalini.dormantSvgLabel").toUpperCase()}</text>
                 </g>
               )}
             </svg>
@@ -331,7 +334,7 @@ export default function KundaliniRising() {
                       {c.name}
                     </p>
                      <p className="uppercase m-0" style={{ fontSize: 11, letterSpacing: "0.14em", color: act ? c.bright : "#d9c7a5", transition: "color .4s" }}>
-                      {c.en}
+                       {chakraLabels[i]}
                     </p>
                   </div>
                    <p className="font-['Cormorant_Garamond'] flex-shrink-0 m-0" style={{ fontSize: 15, color: act ? c.bright : "#d9c7a5", transition: "color .4s" }}>
@@ -347,7 +350,7 @@ export default function KundaliniRising() {
         <div className="mt-10 text-center max-w-xl mx-auto pt-6" style={{ borderTop: "1px solid #2a2018" }}>
           {isAfter ? (
              <p className="text-base leading-relaxed" style={{ color: "#e9dcc4", lineHeight: 1.8 }}>
-              When Kundalini reaches the Sahasrara, individual consciousness merges with universal consciousness — this is Samadhi, the ultimate aim of all Yoga.
+              {t("miscUI.kundalini.conclusion")}
             </p>
           ) : null}
         </div>

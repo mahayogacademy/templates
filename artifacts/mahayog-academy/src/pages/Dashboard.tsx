@@ -5,51 +5,53 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import { ArrowRight, BookOpen, Heart, Calendar, Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const b = import.meta.env.BASE_URL;
 
 const PROGRAM_INFO = {
   meditation: {
-    label: "Himalayan Siddha Mahayog Course",
-    subtitle: "5-Day Monthly Immersion",
+    label: "authUI.dashboard.meditationLabel",
+    subtitle: "authUI.dashboard.meditationSubtitle",
     colour: "text-[#b8892a]",
     bg: "bg-[#fdf6ec]",
     border: "border-[#e8c56a]/40",
-    welcome: "Your registration for the Himalayan Siddha Mahayog Course has been received. We are honoured to welcome you to this ancient lineage of Himalayan meditation.",
+    welcome: "authUI.dashboard.meditationWelcome",
     nextSteps: [
-      { icon: Calendar, text: "Your first session begins on the upcoming first Saturday of the month. You will receive a confirmation email with joining details." },
-      { icon: BookOpen, text: "Please read the preparation guidelines sent to your registered email before your first session." },
-      { icon: Users, text: "Join our global community of practitioners — connect, ask questions, and share your journey." },
-      { icon: Heart, text: "Come with an open heart and no expectations. No prior meditation experience is needed." },
+      { icon: Calendar, text: "authUI.dashboard.meditationStep1" },
+      { icon: BookOpen, text: "authUI.dashboard.meditationStep2" },
+      { icon: Users, text: "authUI.dashboard.meditationStep3" },
+      { icon: Heart, text: "authUI.dashboard.meditationStep4" },
     ],
     links: [
-      { label: "About the Course", href: "/mahayog-course" },
-      { label: "Guru Darshan", href: "/guru-darshan" },
-      { label: "Events Calendar", href: "/events" },
+      { label: "authUI.dashboard.aboutCourse", href: "/mahayog-course" },
+      { label: "authUI.dashboard.guruDarshan", href: "/guru-darshan" },
+      { label: "authUI.dashboard.eventsCalendar", href: "/events" },
     ],
   },
   vedanta: {
-    label: "Vedanta Philosophy Course",
-    subtitle: "300 Hours · Online · Open Enrolment",
+    label: "authUI.dashboard.vedantaLabel",
+    subtitle: "authUI.dashboard.vedantaSubtitle",
     colour: "text-[#b8892a]",
     bg: "bg-[#fdf6ec]",
     border: "border-[#e8c56a]/40",
-    welcome: "Your enrolment in the Vedanta Philosophy Course has been received. You are stepping onto a 300-hour journey through the deepest teachings of Advaita Vedanta, guided by His Holiness and senior faculty.",
+    welcome: "authUI.dashboard.vedantaWelcome",
     nextSteps: [
-      { icon: Calendar, text: "Daily sessions are held via Zoom at a consistent time each day. Your schedule and link will be sent to your registered email." },
-      { icon: BookOpen, text: "Course materials and pre-reading will be shared before your first session. Take your time with them." },
-      { icon: Users, text: "You will be welcomed into a small cohort of sincere students from around the world — a community of inquiry and practice." },
-      { icon: Heart, text: "This path requires patience and consistency. One hour a day, every day, is the practice." },
+      { icon: Calendar, text: "authUI.dashboard.vedantaStep1" },
+      { icon: BookOpen, text: "authUI.dashboard.vedantaStep2" },
+      { icon: Users, text: "authUI.dashboard.vedantaStep3" },
+      { icon: Heart, text: "authUI.dashboard.vedantaStep4" },
     ],
     links: [
-      { label: "About the Course", href: "/vedanta" },
-      { label: "Teachings & Articles", href: "/teachings" },
-      { label: "Guru Darshan", href: "/guru-darshan" },
+      { label: "authUI.dashboard.aboutCourse", href: "/vedanta" },
+      { label: "authUI.dashboard.teachingsArticles", href: "/teachings" },
+      { label: "authUI.dashboard.guruDarshan", href: "/guru-darshan" },
     ],
   },
 };
 
 export default function Dashboard() {
+  const { t } = useTranslation();
   const { user, isLoaded, isSignedIn } = useUser();
   const [, setLocation] = useLocation();
   const [program, setProgram] = useState<"meditation" | "vedanta" | null>(null);
@@ -68,7 +70,7 @@ export default function Dashboard() {
   if (!isLoaded || !isSignedIn) return null;
 
   const info = program ? PROGRAM_INFO[program] : null;
-  const firstName = user.firstName || user.username || "Dear Seeker";
+  const firstName = user.firstName || user.username || t("authUI.dashboard.dearSeeker");
 
   return (
     <div className="bg-[#faf9f6] min-h-screen">
@@ -91,12 +93,12 @@ export default function Dashboard() {
             </svg>
             <div className="h-px w-10 bg-[#e8c56a]/80" />
           </div>
-          <p className="text-[#e8c56a] text-sm uppercase tracking-[0.3em] font-medium mb-3">Welcome</p>
+          <p className="text-[#e8c56a] text-sm uppercase tracking-[0.3em] font-medium mb-3">{t("authUI.dashboard.welcome")}</p>
           <h1 className="font-['Cormorant_Garamond'] text-5xl md:text-6xl font-light text-white leading-tight mb-4">
-            Namaste, {firstName}
+            {t("authUI.dashboard.namaste", { name: firstName })}
           </h1>
           <p className="text-white/70 text-base leading-relaxed">
-            Your account is active. May your journey be filled with clarity, peace, and grace.
+            {t("authUI.dashboard.accountActive")}
           </p>
         </div>
       </section>
@@ -108,22 +110,22 @@ export default function Dashboard() {
           <div className={`${info.bg} border ${info.border} rounded-2xl p-8`}>
             <div className="flex items-center gap-3 mb-1">
               <div className="w-2 h-2 rounded-full bg-[#b8892a]" />
-              <p className="text-sm uppercase tracking-[0.25em] text-[#b8892a] font-medium">Registration Confirmed</p>
+              <p className="text-sm uppercase tracking-[0.25em] text-[#b8892a] font-medium">{t("authUI.dashboard.registrationConfirmed")}</p>
             </div>
             <h2 className="font-['Cormorant_Garamond'] text-3xl font-light text-[#2c1a08] mt-2 mb-1">
-              {info.label}
+              {t(info.label)}
             </h2>
-            <p className="text-sm text-[#7a6252] mb-5">{info.subtitle}</p>
-            <p className="text-base text-[#5a5248] leading-relaxed">{info.welcome}</p>
+            <p className="text-sm text-[#7a6252] mb-5">{t(info.subtitle)}</p>
+            <p className="text-base text-[#5a5248] leading-relaxed">{t(info.welcome)}</p>
           </div>
         ) : (
           <div className="bg-[#fdf6ec] border border-[#e8c56a]/40 rounded-2xl p-8">
-            <p className="text-sm uppercase tracking-[0.25em] text-[#b8892a] font-medium mb-2">Your Account</p>
+            <p className="text-sm uppercase tracking-[0.25em] text-[#b8892a] font-medium mb-2">{t("authUI.dashboard.yourAccount")}</p>
             <h2 className="font-['Cormorant_Garamond'] text-3xl font-light text-[#2c1a08] mb-3">
-              Welcome to the Academy
+              {t("authUI.dashboard.welcomeAcademy")}
             </h2>
             <p className="text-base text-[#5a5248] leading-relaxed">
-              You are now part of the Mahayogi Siddhababa Spiritual Academy community. Explore our programmes, events, and teachings below.
+              {t("authUI.dashboard.accountCommunity")}
             </p>
           </div>
         )}
@@ -131,14 +133,14 @@ export default function Dashboard() {
         {/* ── NEXT STEPS ── */}
         {info && (
           <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-[#b8892a] font-medium mb-5">What Happens Next</p>
+            <p className="text-sm uppercase tracking-[0.25em] text-[#b8892a] font-medium mb-5">{t("authUI.dashboard.whatNext")}</p>
             <div className="space-y-4">
               {info.nextSteps.map(({ icon: Icon, text }, i) => (
                 <div key={i} className="flex items-start gap-4 bg-white rounded-xl px-6 py-4 border border-[#e8dece]">
                   <div className="shrink-0 w-9 h-9 rounded-full bg-[#b8892a] flex items-center justify-center mt-0.5">
                     <Icon size={16} className="text-white" strokeWidth={1.5} />
                   </div>
-                  <p className="text-base text-[#5a5248] leading-relaxed">{text}</p>
+                  <p className="text-base text-[#5a5248] leading-relaxed">{t(text)}</p>
                 </div>
               ))}
             </div>
@@ -147,16 +149,16 @@ export default function Dashboard() {
 
         {/* ── QUICK LINKS ── */}
         <div>
-          <p className="text-sm uppercase tracking-[0.25em] text-[#b8892a] font-medium mb-5">Explore</p>
+          <p className="text-sm uppercase tracking-[0.25em] text-[#b8892a] font-medium mb-5">{t("authUI.dashboard.explore")}</p>
           <div className="flex flex-wrap gap-3">
             {(info?.links ?? [
-              { label: "About the Academy", href: "/about" },
-              { label: "Events Calendar", href: "/events" },
-              { label: "Teachings & Articles", href: "/teachings" },
+              { label: "authUI.dashboard.aboutAcademy", href: "/about" },
+              { label: "authUI.dashboard.eventsCalendar", href: "/events" },
+              { label: "authUI.dashboard.teachingsArticles", href: "/teachings" },
             ]).map(({ label, href }) => (
               <Link key={href} href={href}>
                 <span className="inline-flex items-center gap-1.5 text-sm border border-[#b8892a] text-[#b8892a] hover:bg-[#b8892a] hover:text-white rounded-full px-5 py-2 font-medium cursor-pointer transition-colors duration-200">
-                  {label} <ArrowRight size={13} />
+                  {t(label)} <ArrowRight size={13} />
                 </span>
               </Link>
             ))}
@@ -166,13 +168,13 @@ export default function Dashboard() {
         {/* ── CONTACT NOTE ── */}
         <div className="text-center py-6 border-t border-[#e8dece]">
           <p className="text-base text-[#7a6252] leading-relaxed">
-            Questions about your programme?{" "}
+            {t("authUI.dashboard.questions")}{" "}
             <Link href="/contact">
               <span className="text-[#b8892a] underline underline-offset-4 cursor-pointer hover:text-[#9d7422] transition-colors">
-                Get in touch
+                {t("authUI.dashboard.getInTouch")}
               </span>
             </Link>
-            {" "}— our team is happy to help.
+            {" "}{t("authUI.dashboard.teamHelp")}
           </p>
         </div>
 

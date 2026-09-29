@@ -1,0 +1,182 @@
+{
+  "eventsUI": {
+    "hero": {
+      "alt": "Seekers gathered for a sacred event with His Holiness",
+      "eyebrow": "Mahayogi Siddhababa Spiritual Academy",
+      "title": "Sacred Gatherings",
+      "titleAccent": "& Events",
+      "description": "Join seekers from around the world at satsangs, festivals, retreats, and sacred ceremonies throughout the year."
+    },
+    "navigation": {
+      "upcoming": "Upcoming Events",
+      "historic": "Historic Events"
+    },
+    "controls": {
+      "list": "List",
+      "calendar": "Calendar",
+      "all": "All",
+      "special": "Special Events",
+      "retreat": "Retreats",
+      "festival": "Annual Festivals",
+      "ekadashi": "Ekadashi",
+      "course": "Courses",
+      "showAll": "Show all",
+      "viewAllEvents": "View all events",
+      "noCategoryEvents": "No events in this category right now.",
+      "noMonthEvents": "No scheduled events this month. Check upcoming months.",
+      "eventsOn": "Events on {{month}} {{day}}",
+      "allEvents": "All events · {{month}} {{year}}",
+      "nepalTime": "Nepal Standard Time",
+      "read": "Read →"
+    },
+    "sections": {
+      "upcoming": "Upcoming Events",
+      "satsangAlt": "Seekers in collective satsang",
+      "legacy": "A Legacy of Sacred Service",
+      "historic": "Historic Events",
+      "historicDescription": "Over the years, Jagadguru Mahayogi Siddhababa has presided over some of the most significant spiritual events in the lineage, grand Mahayagyas, collective anuṣṭhāns, and historic moments of grace.",
+      "quote": "\"Where seekers gather with sincerity, the presence of the Guru is never absent.\"",
+      "stayConnected": "Stay Connected",
+      "stayConnectedDescription": "Register for a programme to receive invitations to satsangs and events, or contact the Academy to learn about upcoming gatherings near you.",
+      "register": "Register for a Programme",
+      "contact": "Contact the Academy",
+      "openToAll": "Open to all seekers · All traditions welcome"
+    },
+    "events": {
+      "3": {
+        "kind": "Special Event",
+        "title": "Guru Purnima Mahotsav",
+        "subtitle": "The Most Sacred Day of the Guru–Disciple Relationship",
+        "date": "29 July 2026",
+        "time": "All day · Ashram gates open at sunrise",
+        "location": "Guru Ashram, Nepal · Also livestreamed",
+        "description": "Guru Purnima is the highest celebration of the Guru–disciple bond. Thousands gather at the ashram for puja, havan, collective chanting, and the rare opportunity for personal darshan with His Holiness.",
+        "note": "In-person attendance open to all sincere seekers.",
+        "cta": "Plan Your Visit"
+      },
+      "5": {
+        "kind": "Course",
+        "title": "Himalayan Siddha Mahayog Course",
+        "subtitle": "5-Day Monthly Immersion · First Saturday of Every Month",
+        "date": "Monthly · First Saturday",
+        "time": "5 days · Starting each first Saturday",
+        "location": "Online, global access",
+        "description": "A five-day monthly intensive in the living practice of Himalayan Siddha Mahayog. Each cycle begins on the first Saturday of the month and guides participants through authentic meditation, pranayama, and self-inquiry under the guidance of senior teachers.",
+        "note": "Open to all. No prior experience needed.",
+        "cta": "Enrol Now"
+      },
+      "4": {
+        "kind": "Course",
+        "title": "Vedanta Philosophy Course",
+        "subtitle": "300 Hours · Online · Ongoing, Enrol Anytime",
+        "date": "Ongoing · Open enrolment",
+        "time": "Daily sessions via Zoom · ~1 hr / day",
+        "location": "Online, global access",
+        "description": "A comprehensive 300-hour course in Advaita Vedanta studied alongside daily Himalayan Siddha Mahayog Meditation. Guided by His Holiness and senior faculty. Enrol at any time, the course is always open.",
+        "note": "Open to all backgrounds. No prior experience required.",
+        "cta": "Enrol Now"
+      },
+      "100": { "kind": "Ekadashi", "title": "Apara Ekadashi", "subtitle": "Sacred fast for the removal of sins and merit of ancestors", "date": "13 May 2026" },
+      "101": { "kind": "Ekadashi", "title": "Padmini Ekadashi (Adhika)", "subtitle": "Rare Adhika Masa Ekadashi, especially auspicious for fasting and prayer", "date": "27 May 2026" },
+      "102": { "kind": "Ekadashi", "title": "Paramā Ekadashi (Adhika)", "subtitle": "Culminating Ekadashi of the Adhika (intercalary) month", "date": "11 Jun 2026" },
+      "103": { "kind": "Ekadashi", "title": "Nirjala Ekadashi", "subtitle": "The most potent Ekadashi, observed without water, conferring the merit of all Ekadashis", "date": "25 Jun 2026" },
+      "104": { "kind": "Ekadashi", "title": "Yogini Ekadashi", "subtitle": "Fasting this day is said to cure disease and purify accumulated karma", "date": "11 Jul 2026" },
+      "105": { "kind": "Ekadashi", "title": "Devshayani Ekadashi", "subtitle": "Lord Vishnu enters Yoga Nidra, the sacred Chaturmas begins", "date": "25 Jul 2026" },
+      "106": { "kind": "Festival", "title": "Hariyali Teej", "subtitle": "Festival of Parvati, women fast, pray, and celebrate the arrival of the monsoon", "date": "1 Aug 2026" },
+      "107": { "kind": "Ekadashi", "title": "Kamika Ekadashi", "subtitle": "Ekadashi during Chaturmas, prayer and fasting carry exceptional merit", "date": "9 Aug 2026" },
+      "108": { "kind": "Festival", "title": "Nag Panchami", "subtitle": "Ancient worship of the Naga deities, milk offerings and prayer for protection", "date": "17 Aug 2026" },
+      "109": { "kind": "Ekadashi", "title": "Shravana Putrada Ekadashi", "subtitle": "Auspicious for seeking divine blessings for progeny and family wellbeing", "date": "23 Aug 2026" },
+      "110": { "kind": "Festival", "title": "Raksha Bandhan", "subtitle": "The sacred bond of protection between siblings, blessed through mantra and prayer", "date": "28 Aug 2026" },
+      "111": { "kind": "Festival", "title": "Krishna Janmashtami", "subtitle": "The divine appearance of Bhagwan Shri Krishna, midnight vigil, bhajan, and fasting", "date": "5 Sep 2026" },
+      "112": { "kind": "Ekadashi", "title": "Aja Ekadashi", "subtitle": "Fasting on this day is said to free one from the cycle of rebirth", "date": "7 Sep 2026" },
+      "113": { "kind": "Festival", "title": "Hartalika Teej", "subtitle": "The most sacred fast of Parvati, observed for spiritual merit and marital harmony", "date": "13 Sep 2026" },
+      "114": { "kind": "Festival", "title": "Ganesh Chaturthi", "subtitle": "The birth of Bhagwan Ganesha, puja, modak, and prayer for auspicious beginnings", "date": "14 Sep 2026" },
+      "115": { "kind": "Ekadashi", "title": "Parsva Ekadashi", "subtitle": "Lord Vishnu turns in cosmic sleep, a sacred milestone midway through Chaturmas", "date": "22 Sep 2026" },
+      "116": { "kind": "Ekadashi", "title": "Indira Ekadashi", "subtitle": "Observed for the liberation of ancestors, offerings and prayer for departed souls", "date": "6 Oct 2026" },
+      "117": { "kind": "Festival", "title": "Navaratri Begins", "subtitle": "Nine nights of Shakti worship, the Goddess invoked in all her divine forms", "date": "12 Oct 2026" },
+      "118": { "kind": "Festival", "title": "Saraswati Puja · Maha Navami", "subtitle": "Worship of the Goddess of wisdom and arts, the culminating night of Navaratri", "date": "20 Oct 2026" },
+      "119": { "kind": "Festival", "title": "Vijayadashami", "subtitle": "Victory of dharma over adharma, the tenth day; conclusion of Navaratri", "date": "21 Oct 2026" },
+      "120": { "kind": "Ekadashi", "title": "Papankusha Ekadashi", "subtitle": "Said to destroy the gravest sins, puja and fasting are especially recommended", "date": "22 Oct 2026" },
+      "121": { "kind": "Festival", "title": "Sharad Purnima", "subtitle": "Full moon of autumn, Lakshmi descends to earth; moonlit offerings and kirtan", "date": "25 Oct 2026" },
+      "122": { "kind": "Ekadashi", "title": "Rama Ekadashi", "subtitle": "Ekadashi of the Diwali fortnight, deeply auspicious for worship and japa", "date": "5 Nov 2026" },
+      "123": { "kind": "Festival", "title": "Dhanteras", "subtitle": "Worship of Dhanvantari and Lakshmi, the first day of the Diwali celebration", "date": "7 Nov 2026" },
+      "124": { "kind": "Festival", "title": "Lakshmi Puja · Diwali", "subtitle": "The festival of lights, Lakshmi puja, diyas lit across the land, and community joy", "date": "9 Nov 2026" },
+      "125": { "kind": "Festival", "title": "Govardhan Puja", "subtitle": "Krishna's victory over Indra, worship of Govardhan and gratitude for divine grace", "date": "10 Nov 2026" },
+      "126": { "kind": "Festival", "title": "Kansa Vadh", "subtitle": "Celebration of the Lord's liberation of the world from the tyrant Kansa", "date": "19 Nov 2026" },
+      "127": { "kind": "Ekadashi", "title": "Devutthana Ekadashi · Tulasi Vivah", "subtitle": "Lord Vishnu awakens from Yoga Nidra; the sacred marriage of Tulasi and Shaligram is celebrated", "date": "21 Nov 2026" },
+      "128": { "kind": "Ekadashi", "title": "Utpanna Ekadashi", "subtitle": "The origin-Ekadashi, marking the appearance of the Ekadashi Devi", "date": "4 Dec 2026" },
+      "129": { "kind": "Festival", "title": "Vivah Panchami", "subtitle": "The sacred marriage of Bhagwan Rama and Sita, recitation of Manas and festive puja", "date": "14 Dec 2026" },
+      "130": { "kind": "Ekadashi", "title": "Mokshada Ekadashi · Gita Jayanti", "subtitle": "The Bhagavad Gita was revealed on this day, the Ekadashi of liberation", "date": "20 Dec 2026" }
+    },
+    "milestones": {
+      "bhu-samadhi": { "title": "Bhu-Samadhi of Jagadguru Mahayogi Siddhababa", "titleHtml": "<em>Bhu-Samadhi</em> of Jagadguru Mahayogi Siddhababa" },
+      "tarak-brahma-mahayagya": { "title": "Shree Tarak Brahma Mahayagya" },
+      "covid-anusthan": { "title": "Himalayan Siddha Mahayog Anuṣṭhān (COVID-19)" },
+      "atirudri-mahayagya": { "title": "Atirudri Mahayagya" },
+      "ramarchan-mahayagya": { "title": "108 Ramarchan Mahayagya" },
+      "hanumad-mahayagya": { "title": "Sankat Mochan Shree Hanumad Mahayagya" }
+    },
+    "historic": {
+      "bhu-samadhi": {
+        "titleHtml": "<em>Bhu-Samadhi</em> of Jagadguru Mahayogi Siddhababa's Revered Guru",
+        "body": [
+          "The Bhu-Samadhi — the sacred passing of a realised saint into the eternal — of Pujya Nritya Gopal Das Ji Maharaj, the revered Guru of Jagadguru Mahayogi Siddhababa, stands as one of the most profound moments in the history of this spiritual lineage.",
+          "Observed across multiple sacred occasions spanning 2008, 2015, and 2016, the ceremonies were conducted with full Vedic rites, collective prayer, and deep reverence. Thousands of disciples and seekers gathered at the ashram to pay homage to a Mahatma of the highest order, whose presence had shaped the spiritual destiny of countless souls.",
+          "For Jagadguru Mahayogi Siddhababa, this was not simply a moment of grief but a sacred transition — a divine teaching in itself. The Guru does not die; the Guru merges. His Holiness has since carried forward the mission of his own Guru with unwavering dedication, continuing to guide seekers on the path of liberation.",
+          "The Bhu-Samadhi ceremonies included Vedic chanting, collective meditation, Bhandara (sacred food distribution), and extended periods of silence and prayer. They remain an enduring point of collective memory for the Academy's community worldwide."
+        ]
+      },
+      "tarak-brahma-mahayagya": {
+        "titleHtml": "Shree Tarak Brahma Mahayagya",
+        "body": [
+          "The Shree Tarak Brahma Mahayagya of 2019 was among the most powerful and large-scale fire ceremonies ever conducted under the direct guidance of Jagadguru Mahayogi Siddhababa. Tarak Brahma, the liberating aspect of the Divine, was invoked through an unbroken stream of Vedic havan, mantra recitation, and devotional offering.",
+          "Thousands of seekers gathered over multiple days at the Guru Ashram in Nepal, participating in the collective yagya. Vedic pandits chanted continuously, while disciples from across Nepal, India, and international centres joined in person and online.",
+          "The Mahayagya is considered among the most potent forms of collective spiritual practice, believed to purify the environment, invoke divine grace, and uplift the consciousness of all who participate — and indeed, of all beings whose welfare is held in intention during the rites.",
+          "His Holiness presided over the ceremony throughout, offering teachings on the significance of Tarak Brahma, the science of havan, and the deeper purpose of collective spiritual effort. The event is remembered as a milestone of grace in the Academy's history."
+        ]
+      },
+      "covid-anusthan": {
+        "titleHtml": "Himalayan Siddha Mahayog Anuṣṭhān (COVID-19)",
+        "body": [
+          "When the COVID-19 pandemic swept across the world in 2020 and 2021, Jagadguru Mahayogi Siddhababa responded not with silence, but with sustained spiritual action. He led an extended collective anuṣṭhān — a rigorous, time-bound observance of prayer, mantra japa, havan, and meditation — invoking healing, protection, and peace for the world.",
+          "Seekers from across continents participated online, joining their intention and practice to the collective field of the ceremony. The anuṣṭhān ran across multiple weeks, with His Holiness personally guiding each session and holding the group in his presence even across digital distance.",
+          "The anuṣṭhān brought together practitioners of Himalayan Siddha Mahayog in a shared experience of spiritual solidarity — a reminder that the path of yoga is not merely personal, but is offered in service to all beings. Many participants reported profound experiences of inner stillness, healing, and connection during the practice.",
+          "This event stands as a testament to the living relevance of the ancient tradition in the modern world, and to the compassion of a Guru who turns every crisis into an invitation for deeper practice."
+        ]
+      },
+      "atirudri-mahayagya": {
+        "titleHtml": "Atirudri Mahayagya",
+        "body": [
+          "The Atirudri Mahayagya is considered one of the most exalted and demanding of all Vedic fire ceremonies. It involves the complete recitation of the Shri Rudram — a hymn of immense power dedicated to Lord Shiva — one thousand, one hundred and forty-four times in full. Combined with the corresponding Vedic havan offerings at each stage, it is a ceremony of extraordinary scope and spiritual potency.",
+          "In 2022, Jagadguru Mahayogi Siddhababa presided over the Atirudri Mahayagya at the Guru Ashram, with a team of highly trained Vedic pandits conducting the recitation across multiple continuous days. The ceremony was accompanied by devotional kirtan, communal satsang, and the constant fragrance of sacred offerings.",
+          "Seekers and disciples who attended described the atmosphere as electric with divine presence — the accumulated power of mantra, fire, and collective intention creating an environment of tangible grace. Many reported deep experiences of stillness, clarity, and inner purification.",
+          "The Atirudri is conducted for the welfare of all — for individual liberation, collective healing, and the protection of the world. His Holiness offered teachings throughout the ceremony on the nature of Shiva, the science of sound, and the transformative power of Vedic fire ritual."
+        ]
+      },
+      "ramarchan-mahayagya": {
+        "titleHtml": "108 Ramarchan Mahayagya",
+        "body": [
+          "The 108 Ramarchan Mahayagya of 2023 was a monumental collective offering to Bhagwan Shri Ram, performed under the direct guidance of Jagadguru Mahayogi Siddhababa. Ramarchan refers to the complete worship of Lord Ram, encompassing the recitation of his names, the narration of his story, offerings of flowers, ghee, and sacred items, and continuous devotional singing.",
+          "To perform 108 complete Ramarchans is considered a feat of extraordinary devotion, requiring continuous practice across multiple days and nights. The ceremony drew Vedic scholars, devoted seekers, and community members from across Nepal, India, and international centres.",
+          "The timing of the 2023 Mahayagya coincided with a period of collective renewal and rededication for the Academy's community. His Holiness framed the ceremony as an offering for peace, for liberation, and for the welfare of all living beings — a reflection of the Bhagwan Shri Ram himself, whose life was entirely given in service.",
+          "Participants carried home not merely memories, but a tangible shift in their inner state — the fruit of days spent in the current of sacred intention, mantra, and the Guru's grace."
+        ]
+      },
+      "hanumad-mahayagya": {
+        "titleHtml": "Sankat Mochan Shree Hanumad Mahayagya",
+        "body": [
+          "Dedicated to Lord Hanuman, the Sankat Mochan — the Remover of Obstacles — the Shree Hanumad Mahayagya of 2024 was a powerful invocation of strength, protection, and devotion. Under the guidance of Jagadguru Mahayogi Siddhababa, seekers gathered at the ashram for an extended ceremony of havan, Sundarkanda path, Hanuman Chalisa, and kirtan.",
+          "Lord Hanuman holds a central place in the devotional life of the Academy's community. As the supreme devotee of Bhagwan Shri Ram and the embodiment of selfless service, Hanuman ji represents the ideal of the spiritual aspirant, one whose strength, intelligence, and will are entirely placed in service of the Divine.",
+          "The Mahayagya was attended by thousands, with the entire ashram grounds alive with the sound of Hanuman's names throughout the day and night. His Holiness offered teachings on the nature of Bhakti, the grace of Hanuman, and the power of surrender as a spiritual practice.",
+          "Many who attended described a feeling of lightness and courage that remained with them long after the ceremony ended — a gift, perhaps, of the Sankat Mochan himself, who is said to dissolve all obstacles from the path of sincere devotees."
+        ]
+      }
+    },
+    "detail": {
+      "notFound": "Event not found.",
+      "back": "Back to Events",
+      "allHistoric": "All Historic Events",
+      "contact": "Contact the Academy"
+    }
+  }
+}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import Nav from "@/components/Nav";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const b = import.meta.env.BASE_URL;
 
@@ -10,170 +11,172 @@ const SEQUENCE_2008 = [
   {
     src: "bs2008-01-pit-prepared.jpg",
     step: "1",
-    label: "Preparation",
-    caption: "The brick-lined samadhi pit is prepared and consecrated inside the decorated hall at Chataradham.",
+    label: "sequence2008.0.label",
+    caption: "sequence2008.0.caption",
   },
   {
     src: "bs2008-02-media-meeting.jpg",
     step: "2",
-    label: "Press Briefing",
-    caption: "Gurudev meets with journalists and observers before entering — the public samadhi is an open, transparent act.",
+    label: "sequence2008.1.label",
+    caption: "sequence2008.1.caption",
   },
   {
     src: "bs2008-03-entering-pit.jpg",
     step: "3",
-    label: "The Descent",
-    caption: "Gurudev enters the pit and gradually withdraws his awareness from the external world.",
+    label: "sequence2008.2.label",
+    caption: "sequence2008.2.caption",
   },
   {
     src: "bs2008-04-lying-in-pit.jpg",
     step: "4",
-    label: "Into the Earth",
-    caption: "Gurudev slowly lays down.",
+    label: "sequence2008.3.label",
+    caption: "sequence2008.3.caption",
   },
   {
     src: "bs2008-05-last-seen.jpg",
     step: "5",
-    label: "Last Seen",
-    caption: "The final moment before sealing. Disciples witness his entry with reverence and silence.",
+    label: "sequence2008.4.label",
+    caption: "sequence2008.4.caption",
   },
   {
     src: "bs2008-06-covering.jpg",
     step: "6",
-    label: "Sealed",
-    caption: "The pit is covered with plastic sheet and a heavy wooden board, then sealed with earth.",
+    label: "sequence2008.5.label",
+    caption: "sequence2008.5.caption",
   },
   {
     src: "bs2008-07-sand-spread.jpg",
     step: "7",
-    label: "Four Tonnes of Soil",
-    caption: "Observers and disciples spread four tonnes of soil over the covering, watched by local officials and press.",
+    label: "sequence2008.6.label",
+    caption: "sequence2008.6.caption",
   },
   {
     src: "bs2008-08-barley-sowed.jpg",
     step: "8",
-    label: "Barley Sowed",
-    caption: "21 kg of barley is sowed on the sealed mound — a traditional sacred measure of time and life-force.",
+    label: "sequence2008.7.label",
+    caption: "sequence2008.7.caption",
   },
   {
     src: "bs2008-09-barley-mound.jpg",
     step: "9",
-    label: "The Mound",
-    caption: "The sealed mound at rest. A picture of the Divine Mother is placed over it. The vigil begins.",
+    label: "sequence2008.8.label",
+    caption: "sequence2008.8.caption",
   },
   {
     src: "bs2008-10-barley-grown.jpg",
     step: "10",
-    label: "Nine Days Later",
-    caption: "The barley has grown into a lush golden carpet — a sign of the life-force radiating through the earth.",
+    label: "sequence2008.9.label",
+    caption: "sequence2008.9.caption",
   },
   {
     src: "bs2008-11-barley-inspected.jpg",
     step: "11",
-    label: "Inspected",
-    caption: "Disciples inspect the barley growth, maintaining vigil with prayer and kirtan throughout.",
+    label: "sequence2008.10.label",
+    caption: "sequence2008.10.caption",
   },
   {
     src: "bs2008-12-cutting-straw.jpg",
     step: "12",
-    label: "The Opening Begins",
-    caption: "The grown straw is carefully cut and removed. The mound is opened layer by layer.",
+    label: "sequence2008.11.label",
+    caption: "sequence2008.11.caption",
   },
   {
     src: "bs2008-13-removing-sand.jpg",
     step: "13",
-    label: "Soil Removed",
-    caption: "Officials and disciples clear the soil by hand, with care and ceremony.",
+    label: "sequence2008.12.label",
+    caption: "sequence2008.12.caption",
   },
   {
     src: "bs2008-14-lid-removed.jpg",
     step: "14",
-    label: "Lid Lifted",
-    caption: "The wooden covering is raised. The pit is open after nine days.",
+    label: "sequence2008.13.label",
+    caption: "sequence2008.13.caption",
   },
   {
     src: "bs2008-15-pit-open.jpg",
     step: "15",
-    label: "He is There",
-    caption: "Gurudev lies motionless, exactly as he was placed.",
+    label: "sequence2008.14.label",
+    caption: "sequence2008.14.caption",
   },
   {
     src: "bs2008-16-lamp-offering.jpg",
     step: "16",
-    label: "Aarti Offered",
-    caption: "Aarti with a lit lamp is performed, welcoming Gurudev back into the world.",
+    label: "sequence2008.15.label",
+    caption: "sequence2008.15.caption",
   },
   {
     src: "bs2008-17-emerging.jpg",
     step: "17",
-    label: "Emerging",
-    caption: "Disciples gently help Gurudev sit. His eyes remain closed, still held in the stillness of samadhi.",
+    label: "sequence2008.16.label",
+    caption: "sequence2008.16.caption",
   },
   {
     src: "bs2008-18-after-care.jpg",
     step: "18",
-    label: "Tears of Joy",
-    caption: "Devotees are overcome with joy and emotion upon Gurudev’s return.",
+    label: "sequence2008.17.label",
+    caption: "sequence2008.17.caption",
   },
   {
     src: "bs2008-19-crowd.jpg",
     step: "19",
-    label: "Thousands Gathered",
-    caption: "Thousands of devotees and onlookers have gathered at Chataradham to receive darshan after the emergence.",
+    label: "sequence2008.18.label",
+    caption: "sequence2008.18.caption",
   },
   {
     src: "bs2008-20-blessings.jpg",
     step: "20",
-    label: "Blessings Given",
-    caption: "Gurudev addresses the assembly and gives blessings.",
+    label: "sequence2008.19.label",
+    caption: "sequence2008.19.caption",
   },
   {
     src: "bs2008-21-vigil-prayers.jpg",
     step: "·",
-    label: "The Vigil — Inside",
-    caption: "Throughout the nine days, devotees gathered inside the hall; praying, chanting and meditating.",
+    label: "sequence2008.20.label",
+    caption: "sequence2008.20.caption",
   },
   {
     src: "bs2008-22-crowd-outside.jpg",
     step: "·",
-    label: "The Vigil — Outside",
-    caption: "Word spread quickly across the region. People came in continuous streams from nearby villages and towns to pay respect during the vigil.",
+    label: "sequence2008.21.label",
+    caption: "sequence2008.21.caption",
   },
   {
     src: "bs2008-23-recognition-1.jpg",
     step: "·",
-    label: "Community Recognition",
-    caption: "Following the emergence, disciples and community leaders offered formal written tributes and recognitions to Gurudev.",
+    label: "sequence2008.22.label",
+    caption: "sequence2008.22.caption",
   },
   {
     src: "bs2008-25-recognition-3.jpg",
     step: "·",
-    label: "Official Acknowledgement",
-    caption: "Local officials and public figures formally recognised the event — an extraordinary occurrence in the living tradition of Himalayan yoga.",
+    label: "sequence2008.23.label",
+    caption: "sequence2008.23.caption",
   },
 ];
 
 const RECOGNITION_BY_ELDERS_2008 = {
   src: "bs2008-24-recognition-2.jpg",
   step: "·",
-  label: "Recognition by Elders",
-  caption: "An elder dignitary presents a formal document — acknowledgement from the wider community of what they had witnessed.",
+  label: "sequence2008.24.label",
+  caption: "sequence2008.24.caption",
 };
 
 type PhotoRecord = { src: string; step: string; label: string; caption: string };
 type AdditionalPhoto = { src: string; alt?: string; step?: string; label?: string; caption?: string };
 
 function PhotoCard({ item, additionalPhotos = [] }: { item: PhotoRecord; additionalPhotos?: AdditionalPhoto[] }) {
+  const { t } = useTranslation();
   const [slide, setSlide] = useState(0);
   const photoCount = additionalPhotos.length + 1;
   const current = { ...item, ...(slide === 0 ? {} : additionalPhotos[slide - 1]) };
+  const label = t(`bhuUI.${current.label}`);
 
   return (
     <div className="group">
       <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
         <img
           src={`${b}images/${current.src}`}
-          alt={current.alt ?? current.label}
+          alt={current.alt ? t(`bhuUI.${current.alt}`) : label}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute top-3 left-3 bg-[#b8892a]/90 text-white text-xs font-['Inter'] font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
@@ -184,7 +187,7 @@ function PhotoCard({ item, additionalPhotos = [] }: { item: PhotoRecord; additio
             <button
               type="button"
               onClick={() => setSlide((s) => (s - 1 + photoCount) % photoCount)}
-              aria-label={`Previous ${item.label} photo`}
+              aria-label={t("bhuUI.previousPhoto", { label: t(`bhuUI.${item.label}`) })}
               className="rounded-full bg-white/90 p-2 text-[#2e1f0e] shadow-md hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8892a]"
             >
               <ChevronLeft size={18} />
@@ -195,7 +198,7 @@ function PhotoCard({ item, additionalPhotos = [] }: { item: PhotoRecord; additio
             <button
               type="button"
               onClick={() => setSlide((s) => (s + 1) % photoCount)}
-              aria-label={`Next ${item.label} photo`}
+              aria-label={t("bhuUI.nextPhoto", { label: t(`bhuUI.${item.label}`) })}
               className="rounded-full bg-white/90 p-2 text-[#2e1f0e] shadow-md hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8892a]"
             >
               <ChevronRight size={18} />
@@ -204,8 +207,8 @@ function PhotoCard({ item, additionalPhotos = [] }: { item: PhotoRecord; additio
         )}
       </div>
       <div className="pt-3 px-1">
-        <p className="font-['Cormorant_Garamond'] text-lg text-[#2e1f0e] font-semibold leading-snug mb-1">{current.label}</p>
-        <p className="font-['Inter'] text-sm text-[#6a5c48] leading-relaxed">{current.caption}</p>
+        <p className="font-['Cormorant_Garamond'] text-lg text-[#2e1f0e] font-semibold leading-snug mb-1">{label}</p>
+        <p className="font-['Inter'] text-sm text-[#6a5c48] leading-relaxed">{current.caption ? t(`bhuUI.${current.caption}`) : null}</p>
       </div>
     </div>
   );
@@ -216,145 +219,145 @@ const SEQUENCE_2017 = [
   {
     src: "bs2017-03-procession.jpg",
     step: "1",
-    label: "The Procession",
-    caption: "A decorated jeep garlanded with marigolds leads the ceremonial procession through the streets of Pokhara, announcing the commencement of the public samadhi.",
+    label: "sequence2017.0.label",
+    caption: "sequence2017.0.caption",
   },
   {
     src: "bs2017-04-banner-march.jpg",
     step: "2",
-    label: "Flag-Raising March",
-    caption: "Disciples march through Pokhara carrying the banner of the Dhwajarohan Mahotsav — the flag-raising festival that marks the beginning of the samadhi occasion.",
+    label: "sequence2017.1.label",
+    caption: "sequence2017.1.caption",
   },
   {
     src: "bs2017-05-press-briefing.jpg",
     step: "3",
-    label: "Press Briefing",
-    caption: "An organiser addresses journalists and cameramen in the chamber before entry, explaining the transparent nature of the public demonstration.",
+    label: "sequence2017.2.label",
+    caption: "sequence2017.2.caption",
   },
   {
     src: "bs2017-06-gurudev-greeting.jpg",
     step: "4",
-    label: "Gurudev Arrives",
-    caption: "Gurudev greets assembled disciples and dignitaries before descending into the Samadhi chamber.",
+    label: "sequence2017.3.label",
+    caption: "sequence2017.3.caption",
   },
   {
     src: "bs2017-07-conch-in-pit.jpg",
     step: "5",
-    label: "Sounding the Conch",
-    caption: "Seated in the pit, Gurudev sounds the conch — a sacred invocation before withdrawing consciousness from the outer world.",
+    label: "sequence2017.4.label",
+    caption: "sequence2017.4.caption",
   },
   {
     src: "bs2017-08-lying-in-chamber.jpg",
     step: "6",
-    label: "Into the Earth",
-    caption: "Gurudev lies in the white-lined wooden chamber.",
+    label: "sequence2017.5.label",
+    caption: "sequence2017.5.caption",
   },
   {
     src: "bs2017-09-media-witness.jpg",
     step: "7",
-    label: "Witnessed by Media",
-    caption: "TV cameras, journalists, and news media document each step of the Samadhi journey.",
+    label: "sequence2017.6.label",
+    caption: "sequence2017.6.caption",
   },
   {
     src: "bs2017-10-sealing.jpg",
     step: "8",
-    label: "The Pit Sealed",
-    caption: "The chamber is covered with a heavy plastic sheet and board. Disciples seal it carefully, watched closely by observers and media.",
+    label: "sequence2017.7.label",
+    caption: "sequence2017.7.caption",
   },
   {
     src: "bs2017-11-earth-mound.jpg",
     step: "9",
-    label: "The Mound Shaped",
-    caption: "Disciples pile and shape the earth over the sealed pit by hand — compacting the mound that will hold the barley and stand for nine days.",
+    label: "sequence2017.8.label",
+    caption: "sequence2017.8.caption",
   },
   {
     src: "bs2017-12-night-vigil.jpg",
     step: "·",
-    label: "The Vigil — Night",
-    caption: "Crowds gather through the night around the sealed samadhi chamber — families, elders, children all keeping faith together.",
+    label: "sequence2017.9.label",
+    caption: "sequence2017.9.caption",
   },
   {
     src: "bs2017-13-kirtan-vigil.jpg",
     step: "·",
-    label: "The Vigil — Kirtan",
-    caption: "Musicians play kirtan continuously throughout the vigil — harmonium, dholak, and voice filling the space with devotional sound.",
+    label: "sequence2017.10.label",
+    caption: "sequence2017.10.caption",
   },
   {
     src: "bs2017-14-kirtan-puja.jpg",
     step: "·",
-    label: "Kirtan & Puja",
-    caption: "Disciples lead kirtan and puja beneath Gurudev's portrait, maintaining the sacred atmosphere of prayer and chant through the nine days.",
+    label: "sequence2017.11.label",
+    caption: "sequence2017.11.caption",
   },
   {
     src: "bs2017-15-recitation.jpg",
     step: "·",
-    label: "Scripture Recitation",
-    caption: "Community leaders and disciples gather for Ramayana recitation.",
+    label: "sequence2017.12.label",
+    caption: "sequence2017.12.caption",
   },
   {
     src: "bs2017-16-barley-media.jpg",
     step: "10",
-    label: "The Barley Grown",
-    caption: "Journalists crowd to record the fully grown barley — a dense, luminous green carpet that has sprung from the sealed mound above Gurudev.",
+    label: "sequence2017.13.label",
+    caption: "sequence2017.13.caption",
   },
   {
     src: "bs2017-17-barley-closeup.jpg",
     step: "11",
-    label: "The Barley — Close Up",
-    caption: "A close view of the extraordinary growth: thick, vivid, radiantly alive — a living sign of the prana held within the earth.",
+    label: "sequence2017.14.label",
+    caption: "sequence2017.14.caption",
   },
   {
     src: "bs2017-18-opening-pit.jpg",
     step: "12",
-    label: "The Pit Opened",
-    caption: "Disciples carefully remove the barley, covering, and earth layer by layer — the nine-day seal is lifted with ceremony and attention.",
+    label: "sequence2017.15.label",
+    caption: "sequence2017.15.caption",
   },
   {
     src: "bs2017-19-emergence-seated.jpg",
     step: "13",
-    label: "Returning",
-    caption: "Gurudev rises to a sitting position — his hands folded, eyes still inward, easing back from Samadhi.",
+    label: "sequence2017.16.label",
+    caption: "sequence2017.16.caption",
   },
   {
     src: "bs2017-20-conch-emergence.jpg",
     step: "14",
-    label: "Conch at Emergence",
-    caption: "Gurudev sounds the conch once more upon rising — the same ritual that opened now closes the circle. A disciple behind him raises his arms in joy.",
+    label: "sequence2017.17.label",
+    caption: "sequence2017.17.caption",
   },
   {
     src: "bs2017-21-ecg-check.jpg",
     step: "15",
-    label: "Medical Verification",
-    caption: "Doctors monitor Gurudev directly after his emergence from Samadhi — recording the health data to be verified and presented to those assembled.",
+    label: "sequence2017.18.label",
+    caption: "sequence2017.18.caption",
   },
   {
     src: "bs2017-22-ecg-result.jpg",
     step: "16",
-    label: "ECG Presented",
-    caption: "A physician holds up the ECG printout for all to see — sharing that His Holiness' health is unchanged from before he was sealed underground.",
+    label: "sequence2017.19.label",
+    caption: "sequence2017.19.caption",
   },
   {
     src: "bs2017-01-emergence.jpg",
     step: "·",
-    label: "Walking Out",
-    caption: "Gurudev steps forward after emergence — tilak freshly applied, hands in namaste — welcomed by a senior swami and a pressing crowd.",
+    label: "sequence2017.20.label",
+    caption: "sequence2017.20.caption",
   },
   {
     src: "bs2017-02-darshan-crowd.jpg",
     step: "·",
-    label: "Darshan for Thousands",
-    caption: "From a decorated stage above the assembled multitude, Gurudev gives darshan to tens of thousands in Pokhara.",
+    label: "sequence2017.21.label",
+    caption: "sequence2017.21.caption",
   },
 ];
 
 const DARSHAN_2016_EXTRA_PHOTOS: AdditionalPhoto[] = [
   {
     src: "bs2016-darshan-gathering.jpg",
-    alt: "Thousands of devotees gathered for darshan in Pokhara",
+    alt: "darshanExtra0",
   },
   {
     src: "bs2016-darshan-tree-view.jpg",
-    alt: "Devotees watching the Pokhara gathering from the trees",
+    alt: "darshanExtra1",
   },
 ];
 
@@ -369,6 +372,7 @@ interface GalleryProps {
 }
 
 function GallerySection({ year, place, heading, body, previewSrcs, bgColor, children }: GalleryProps) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const rotations = [-7, 1, 9];
   const offsets = [0, 56, 112];
@@ -387,17 +391,17 @@ function GallerySection({ year, place, heading, body, previewSrcs, bgColor, chil
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-baseline gap-3 mb-1">
                 <span className="font-['Cormorant_Garamond'] text-5xl text-[#b8892a] font-light leading-none">{year}</span>
-                <span className="text-[#8a7860] font-['Inter'] text-xs uppercase tracking-[0.22em]">{place}</span>
+                <span className="text-[#8a7860] font-['Inter'] text-xs uppercase tracking-[0.22em]">{t(`bhuUI.${place}`)}</span>
               </div>
-              <h2 className="font-['Cormorant_Garamond'] text-2xl text-[#2e1f0e] font-semibold mb-3">{heading}</h2>
+              <h2 className="font-['Cormorant_Garamond'] text-2xl text-[#2e1f0e] font-semibold mb-3">{t(`bhuUI.${heading}`)}</h2>
               <div className="h-px bg-[#e8dece] mb-4 max-w-xs" />
-              <p className="font-['Inter'] text-[#5a4f40] text-sm leading-[1.85] mb-6 max-w-xl">{body}</p>
+              <p className="font-['Inter'] text-[#5a4f40] text-sm leading-[1.85] mb-6 max-w-xl">{t(`bhuUI.${body}`)}</p>
               <span className={`inline-flex items-center gap-2 text-sm font-medium px-5 py-2.5 rounded-full border transition-all duration-200
                 ${open
                   ? "bg-[#3d3020] text-white border-[#3d3020]"
                   : "bg-[#b8892a] text-white border-[#b8892a] group-hover:bg-[#9a6e1a] group-hover:border-[#9a6e1a]"
                 }`}>
-                {open ? "Close the record" : "Reveal the record"} →
+                {open ? t("bhuUI.closeRecord") : t("bhuUI.revealRecord")} →
               </span>
             </div>
             {/* Right: fanned photo preview + chevron */}
@@ -436,6 +440,7 @@ function GallerySection({ year, place, heading, body, previewSrcs, bgColor, chil
 }
 
 export default function BhuSamadhiDetail() {
+  const { t } = useTranslation();
   return (
     <>
       <Nav />
@@ -444,7 +449,7 @@ export default function BhuSamadhiDetail() {
       <section className="relative h-[70vh] min-h-[480px] overflow-hidden">
         <img
           src={`${b}images/bs2008-17-emerging.jpg`}
-          alt="Jagadguru Mahayogi Siddhababa emerging from Bhu-Samadhi"
+          alt={t("bhuUI.heroAlt")}
           className="absolute inset-0 w-full h-full object-cover"
           style={{ objectPosition: "center 25%" }}
         />
@@ -452,13 +457,13 @@ export default function BhuSamadhiDetail() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 px-6 pb-12 max-w-5xl mx-auto w-full">
           <span className="text-xs uppercase tracking-[0.3em] text-[#e8c56a] font-medium block mb-3">
-            Public Samadhis · 2008 · 2015 · 2016
+            {t("bhuUI.heroEyebrow")}
           </span>
           <h1 className="font-['Cormorant_Garamond'] text-5xl md:text-6xl font-light text-white leading-tight">
-            <em>Bhu-Samadhi</em>
+            <em>{t("bhuUI.heroTitle")}</em>
           </h1>
           <p className="font-['Cormorant_Garamond'] text-2xl md:text-3xl text-white/80 font-light mt-2 leading-snug">
-            of Jagadguru Mahayogi Siddhababa
+            {t("bhuUI.heroSubtitle")}
           </p>
         </div>
       </section>
@@ -469,27 +474,27 @@ export default function BhuSamadhiDetail() {
           <Link href="/events"
             className="inline-flex items-center gap-2 text-sm text-[#8a7860] hover:text-[#b8892a] transition-colors mb-10">
             <ArrowLeft size={14} />
-            Back to Events
+            {t("bhuUI.backEvents")}
           </Link>
 
           <div className="h-px bg-[#e8dece] mb-10" />
 
           <blockquote className="font-['Cormorant_Garamond'] text-2xl md:text-3xl text-[#b8892a] font-light italic leading-relaxed mb-10 border-l-2 border-[#b8892a]/40 pl-6">
-            "To enter the earth in full awareness and to return — this is the living proof that the yogi has become the master of life and death."
+            {t("bhuUI.introQuote")}
           </blockquote>
 
           <div className="space-y-6 font-['Inter'] text-[#4a3f32] text-base leading-[1.9]">
             <p>
-              Bhu-Samadhi, literally “Earth Samadhi,” is the most advanced yogic practice in which a realized yogi enters profound meditative absorption while remaining within a sealed underground chamber for an extended period. During Samadhi, the body enters extraordinary stillness as awareness withdraws from the external world and becomes fully absorbed in the deepest state of meditation.
+              {t("bhuUI.intro0")}
             </p>
             <p>
-              For Jagadguru Mahayogi Siddhababa, Bhu-Samadhi is not a performance. It is part of his ordinary inner life, a state he has entered since the early years of his sadhana; in which mastery of the breath, senses, mind, and inward states of consciousness forms part of the highest disciplines of yoga.
+              {t("bhuUI.intro1")}
             </p>
             <p>
-              At the sincere and repeated request of his disciples, Gurudev consented to enter Bhu-Samadhi publicly, allowing others to witness a practice that would ordinarily remain deeply personal and inward. The public observances were witnessed by devotees and members of the wider community, and media, with the process from preparation through emergence documented openly.
+              {t("bhuUI.intro2")}
             </p>
             <p>
-              For those who gathered, Bhu-Samadhi offered a rare glimpse into the depth of yogic practice and the possibilities described within the ancient spiritual traditions of the Himalayas. What had long been read in theory was now demonstrated in practice.
+              {t("bhuUI.intro3")}
             </p>
           </div>
         </div>
@@ -497,9 +502,9 @@ export default function BhuSamadhiDetail() {
 
       <GallerySection
         year="2008"
-        place="Chataradham, Nepal"
-        heading="Bhu-Samadhi at Chataradham"
-        body="In 2008, Gurudev entered Bhu-Samadhi in Nepal for nine days. This extraordinary spiritual undertaking became a powerful expression of the ancient yogic tradition, restoring practical understanding of a sacred practice rarely witnessed in modern times."
+        place="placeChataradham"
+        heading="headingChataradham"
+        body="record2008"
         previewSrcs={["bs2008-03-entering-pit.jpg", "bs2008-10-barley-grown.jpg", "bs2008-17-emerging.jpg"]}
         bgColor="bg-[#f4ede0]"
       >
@@ -508,7 +513,7 @@ export default function BhuSamadhiDetail() {
             <PhotoCard
               key={item.src}
               item={item}
-              additionalPhotos={item.label === "Community Recognition" ? [RECOGNITION_BY_ELDERS_2008] : undefined}
+              additionalPhotos={item.label === "sequence2008.22.label" ? [RECOGNITION_BY_ELDERS_2008] : undefined}
             />
           ))}
         </div>
@@ -516,25 +521,25 @@ export default function BhuSamadhiDetail() {
 
       <GallerySection
         year="2015"
-        place="Chataradham, Nepal"
-        heading="Bhu-Samadhi at Chataradham"
-        body="The 2015 Bhu-Samadhi took place during a year of great turbulence for Nepal — the same year as the devastating earthquake. Many disciples received it as an act of grace offered to the land itself. Thousands gathered to keep vigil, pray, and hold the occasion as a collective ceremony of protection and healing."
+        place="placeChataradham"
+        heading="headingChataradham"
+        body="record2015"
         previewSrcs={["bs2015-03-barley-harvest.jpg", "bs2015-02-inspection.jpg", "bs2015-01-in-chamber.jpg"]}
         bgColor="bg-[#f4ede0]"
       >
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {[
-            { src: "bs2015-01-in-chamber.jpg", label: "In the Chamber", caption: "Gurudev lies in the fabric-lined wooden chamber, draped in saffron, eyes closed — the body at complete rest, consciousness withdrawn." },
-            { src: "bs2015-02-inspection.jpg", label: "Final Moments", caption: "Devotees prepare to close the chamber, as Gurudev begins his Samadhi journey." },
-            { src: "bs2015-03-barley-harvest.jpg", label: "Removing the Barley", caption: "The lush barley grown over the sacred mound is carefully gathered before opening the chamber." },
+            { src: "bs2015-01-in-chamber.jpg", label: "sequence2015.0.label", caption: "sequence2015.0.caption" },
+            { src: "bs2015-02-inspection.jpg", label: "sequence2015.1.label", caption: "sequence2015.1.caption" },
+            { src: "bs2015-03-barley-harvest.jpg", label: "sequence2015.2.label", caption: "sequence2015.2.caption" },
           ].map((item) => (
             <div key={item.src} className="group">
               <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
-                <img src={`${b}images/${item.src}`} alt={item.label} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={`${b}images/${item.src}`} alt={t(`bhuUI.${item.label}`)} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="pt-3 px-1">
-                <p className="font-['Cormorant_Garamond'] text-lg text-[#2e1f0e] font-semibold leading-snug mb-1">{item.label}</p>
-                <p className="font-['Inter'] text-sm text-[#6a5c48] leading-relaxed">{item.caption}</p>
+                <p className="font-['Cormorant_Garamond'] text-lg text-[#2e1f0e] font-semibold leading-snug mb-1">{t(`bhuUI.${item.label}`)}</p>
+                <p className="font-['Inter'] text-sm text-[#6a5c48] leading-relaxed">{t(`bhuUI.${item.caption}`)}</p>
               </div>
             </div>
           ))}
@@ -543,9 +548,9 @@ export default function BhuSamadhiDetail() {
 
       <GallerySection
         year="2016"
-        place="Pokhara, Nepal"
-        heading="Bhu-Samadhi at Pokhara"
-        body="The public Bhu-Samadhi in Pokhara drew a large gathering. His Holiness Jagadguru Mahayogi Siddhababa demonstrated the living power of Vedic Philosophy."
+        place="placePokhara"
+        heading="headingPokhara"
+        body="record2016"
         previewSrcs={["bs2017-08-lying-in-chamber.jpg", "bs2017-17-barley-closeup.jpg", "bs2017-02-darshan-crowd.jpg"]}
         bgColor="bg-[#f4ede0]"
       >
@@ -554,7 +559,7 @@ export default function BhuSamadhiDetail() {
             <PhotoCard
               key={item.src}
               item={item}
-              additionalPhotos={item.label === "Darshan for Thousands" ? DARSHAN_2016_EXTRA_PHOTOS : undefined}
+            additionalPhotos={item.label === "sequence2017.21.label" ? DARSHAN_2016_EXTRA_PHOTOS : undefined}
             />
           ))}
         </div>
@@ -565,17 +570,17 @@ export default function BhuSamadhiDetail() {
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="h-px w-10 bg-[#b8892a]/40" />
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium">As Witnessed</p>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium">{t("bhuUI.asWitnessed")}</p>
             <div className="h-px w-10 bg-[#b8892a]/40" />
           </div>
           <h2 className="font-['Cormorant_Garamond'] text-3xl md:text-4xl font-light text-[#2e1f0e] text-center mb-8 leading-snug">
-            The Living Record
+            {t("bhuUI.livingRecord")}
           </h2>
           <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl" style={{ paddingBottom: "56.25%" }}>
             <iframe
               className="absolute inset-0 w-full h-full"
               src="https://www.youtube.com/embed/gNbOUpM3e3M"
-              title="Bhu-Samadhi of Jagadguru Mahayogi Siddhababa"
+              title={t("bhuUI.videoTitle")}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
@@ -595,7 +600,7 @@ export default function BhuSamadhiDetail() {
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <div className="w-12 h-px bg-[#b8892a]/70 mx-auto mb-8" />
           <p className="font-['Cormorant_Garamond'] text-2xl md:text-3xl text-[#f0e8d8] font-light italic leading-relaxed mb-8">
-            "What the Guru demonstrates in the pit of the earth, he demonstrates in every teaching — that you are not this body, not this breath, not this mind. You are That which remains when all these cease."
+            {t("bhuUI.closingQuote")}
           </p>
           <div className="w-12 h-px bg-[#b8892a]/70 mx-auto" />
         </div>
@@ -607,11 +612,11 @@ export default function BhuSamadhiDetail() {
           <Link href="/events#historic"
             className="inline-flex items-center gap-2 text-sm text-[#8a7860] hover:text-[#b8892a] transition-colors">
             <ArrowLeft size={14} />
-            All Historic Events
+            {t("bhuUI.allHistoricEvents")}
           </Link>
           <Link href="/events/historic/tarak-brahma-mahayagya"
             className="sm:ml-auto inline-flex items-center gap-2 text-sm text-[#8a7860] hover:text-[#b8892a] transition-colors">
-            Next: Tarak Brahma Mahayagya
+            {t("bhuUI.nextEvent")}
             <ArrowRight size={14} />
           </Link>
         </div>

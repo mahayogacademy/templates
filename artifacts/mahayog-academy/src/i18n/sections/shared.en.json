@@ -1,0 +1,80 @@
+{
+  "sharedUI": {
+    "hero": {
+      "title": "About the Academy",
+      "subtitle": "Holistic Living and Inner Awakening",
+      "explore": "Explore"
+    },
+    "foundation": {
+      "heading": "Our Foundation",
+      "description": "Mahayogi Siddhababa Spiritual Academy is a not-for-profit, volunteer-run organization based in Nepal, dedicated to advancing holistic well-being through the preservation and sharing of authentic education on yoga and meditation. Guided by the life and teachings of His Holiness Jagadguru Mahayogi Siddhababa, the Academy offers time-tested wisdom for modern seekers, grounded in Vedic Science."
+    },
+    "discover": {
+      "heading": "Discover More",
+      "cards": {
+        "meditation": {
+          "title": "Mahayog Meditation",
+          "description": "Experience the profound inner stillness through guided ancient techniques."
+        },
+        "programs": {
+          "title": "Programs and Courses",
+          "description": "Explore authentic teachings in yoga, meditation, and Vedic philosophy."
+        },
+        "guru": {
+          "title": "Enlightened Guru Siddhababa",
+          "description": "Discover the life and teachings of His Holiness Jagadguru Mahayogi Siddhababa."
+        }
+      }
+    },
+    "wellbeing": {
+      "heading": "Our Approach to Well-being",
+      "description": "The Academy approaches well-being as a comprehensive and integrated way of living, encompassing physical, mental, emotional, social, spiritual, and environmental dimensions. Through this holistic approach, the Academy supports individuals and communities in cultivating balance, resilience, and meaningful, fulfilling lives.",
+      "dimensions": {
+        "physical": "Physical",
+        "mental": "Mental",
+        "emotional": "Emotional",
+        "social": "Social",
+        "spiritual": "Spiritual",
+        "environmental": "Environmental"
+      }
+    },
+    "pillars": {
+      "heading": "Six Pillars of Service",
+      "intro": "The Academy's work is rooted in six interconnected pillars of service, which guide its programs, projects, and practices.",
+      "items": {
+        "swastha": {
+          "title": "Holistic health and well-being",
+          "description": "Cultivating vitality across all dimensions of existence."
+        },
+        "sikshya": {
+          "title": "Lifelong learning and self-development",
+          "description": "Awakening inner intelligence and seeking true knowledge."
+        },
+        "sanskar": {
+          "title": "Cultivation of character and values",
+          "description": "Refining the mind through positive impressions and habits."
+        },
+        "sadvritta": {
+          "title": "Ethical conduct",
+          "description": "Living in harmony with natural laws and universal truth."
+        },
+        "samriddhi": {
+          "title": "Collective prosperity",
+          "description": "Fostering abundance that supports the welfare of all."
+        },
+        "shanti": {
+          "title": "Peace",
+          "description": "Realizing the profound stillness at the core of our being."
+        }
+      }
+    },
+    "registerButton": {
+      "label": "Register",
+      "ariaLabel": "Go to registration form"
+    },
+    "notFound": {
+      "title": "404 Page Not Found",
+      "description": "Did you forget to add the page to the router?"
+    }
+  }
+}

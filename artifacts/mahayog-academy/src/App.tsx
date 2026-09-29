@@ -2,6 +2,7 @@ import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { useEffect, useRef } from "react";
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { ClerkProvider, useClerk } from "@clerk/react";
+import { useTranslation } from "react-i18next";
 import { publishableKeyFromHost } from "@clerk/react/internal";
 import { shadcn } from "@clerk/themes";
 import { Toaster } from "@/components/ui/toaster";
@@ -173,6 +174,7 @@ function Router() {
 
 function ClerkProviderWithRoutes() {
   const [, setLocation] = useLocation();
+  const { t } = useTranslation();
 
   return (
     <ClerkProvider
@@ -185,14 +187,14 @@ function ClerkProviderWithRoutes() {
       localization={{
         signIn: {
           start: {
-            title: "Welcome back",
-            subtitle: "Sign in to your spiritual account",
+            title: t("shellUI.signInTitle"),
+            subtitle: t("shellUI.signInSubtitle"),
           },
         },
         signUp: {
           start: {
-            title: "Join the Academy",
-            subtitle: "Create your free account to begin",
+            title: t("shellUI.signUpTitle"),
+            subtitle: t("shellUI.signUpSubtitle"),
           },
         },
       }}

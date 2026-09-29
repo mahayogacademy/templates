@@ -1,4 +1,7 @@
 import type { ArticleBlock } from "./articles";
+import type { LanguageCode } from "@/i18n";
+import hiTranslations from "./newsTranslations.hi.json";
+import neTranslations from "./newsTranslations.ne.json";
 
 const b = import.meta.env.BASE_URL;
 
@@ -13,6 +16,29 @@ export interface NewsArticle {
   thumbnail: string;
   content: ArticleBlock[];
 }
+
+type LocalizedBlock = {
+  type: ArticleBlock["type"];
+  text?: string;
+  items?: string[];
+  alt?: string;
+  caption?: string;
+  src?: string;
+};
+type NewsTranslation = {
+  title: string;
+  subtitle?: string;
+  excerpt: string;
+  date: string;
+  source: string;
+  tags: string[];
+  content: LocalizedBlock[];
+};
+
+const NEWS_TRANSLATIONS: Partial<Record<LanguageCode, Record<string, NewsTranslation>>> = {
+  hi: hiTranslations as unknown as Record<string, NewsTranslation>,
+  ne: neTranslations as unknown as Record<string, NewsTranslation>,
+};
 
 const NEWS_ARTICLES: NewsArticle[] = [
   {
@@ -176,6 +202,30 @@ const NEWS_ARTICLES: NewsArticle[] = [
 
 export function getNewsArticleById(id: string): NewsArticle | undefined {
   return NEWS_ARTICLES.find(a => a.id === id);
+}
+
+function localizeArticle(article: NewsArticle, language: LanguageCode): NewsArticle {
+  if (language === "en") return article;
+  const translation = NEWS_TRANSLATIONS[language]?.[article.id];
+  if (!translation) return article;
+  return {
+    ...article,
+    ...translation,
+    content: article.content.map((block, index) => {
+      const localized = translation.content[index];
+      if (!localized || localized.type !== block.type) return block;
+      return { ...block, ...localized } as ArticleBlock;
+    }),
+  };
+}
+
+export function getLocalizedNewsArticleById(id: string, language: LanguageCode): NewsArticle | undefined {
+  const article = getNewsArticleById(id);
+  return article ? localizeArticle(article, language) : undefined;
+}
+
+export function getLocalizedNewsArticles(language: LanguageCode): NewsArticle[] {
+  return NEWS_ARTICLES.map(article => localizeArticle(article, language));
 }
 
 export { NEWS_ARTICLES };

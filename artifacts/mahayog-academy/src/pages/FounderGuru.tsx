@@ -234,12 +234,12 @@ export default function FounderGuru() {
                     {JAGADGURU_SLIDES.map((slide, i) => (
                       <img key={i} src={`${b}images/${slide.src}`} alt="" className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500" style={{ opacity: jagadguruSlide === i ? 1 : 0, objectPosition: slide.objectPosition ?? "center" }} />
                     ))}
-                    <button onClick={() => setJagadguruSlide(i => (i - 1 + JAGADGURU_SLIDES.length) % JAGADGURU_SLIDES.length)} className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center" aria-label="Previous"><ChevronLeft className="w-4 h-4 text-white" strokeWidth={1.5} /></button>
-                    <button onClick={() => setJagadguruSlide(i => (i + 1) % JAGADGURU_SLIDES.length)} className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center" aria-label="Next"><ChevronRight className="w-4 h-4 text-white" strokeWidth={1.5} /></button>
+                    <button onClick={() => setJagadguruSlide(i => (i - 1 + JAGADGURU_SLIDES.length) % JAGADGURU_SLIDES.length)} className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center" aria-label={t("miscUI.carousel.previous")}><ChevronLeft className="w-4 h-4 text-white" strokeWidth={1.5} /></button>
+                    <button onClick={() => setJagadguruSlide(i => (i + 1) % JAGADGURU_SLIDES.length)} className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center" aria-label={t("miscUI.carousel.next")}><ChevronRight className="w-4 h-4 text-white" strokeWidth={1.5} /></button>
                   </div>
                   <div className="flex justify-center gap-2 py-3 bg-white border-t border-[#e8dece]">
                     {JAGADGURU_SLIDES.map((_, i) => (
-                      <button key={i} onClick={() => setJagadguruSlide(i)} className={`w-1.5 h-1.5 rounded-full transition-colors ${jagadguruSlide === i ? "bg-[#b8892a]" : "bg-[#d9cfc4]"}`} aria-label={`Slide ${i + 1}`} />
+                      <button key={i} onClick={() => setJagadguruSlide(i)} className={`w-1.5 h-1.5 rounded-full transition-colors ${jagadguruSlide === i ? "bg-[#b8892a]" : "bg-[#d9cfc4]"}`} aria-label={t("miscUI.carousel.slide", { number: i + 1 })} />
                     ))}
                   </div>
                 </div>

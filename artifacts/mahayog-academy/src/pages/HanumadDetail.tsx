@@ -1,37 +1,39 @@
 import Nav from "@/components/Nav";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const b = import.meta.env.BASE_URL;
 
 
 const CEREMONY_GALLERY = [
-  { src: "hanumad-siddhababa-throne.jpg", alt: "Jagadguru Mahayogi Siddhababa seated on the ceremonial throne during the Mahayagya" },
-  { src: "hanumad-crowd-satsang.jpg", alt: "Thousands of devotees with hands raised in blessing during the Hanumad Mahayagya satsang" },
-  { src: "hanumad-puja-outdoor.jpg", alt: "Siddhababa performing puja at the outdoor ceremony ground with Ram Darbar backdrop" },
-  { src: "hanumad-crowd-hanuman.jpg", alt: "Massive gathering at night with the 80-foot Hanuman statue lit above the crowd" },
-  { src: "hanumad-venue-aerial.jpg", alt: "Aerial view of the ceremony ground at Barahakshetra, with saffron banners and the golden Hanuman statue" },
-  { src: "hanumad-mandap-night.jpg", alt: "The illuminated yagya mandap at night, with golden lights outlining the sacred pavilion" },
-  { src: "hanumad-devotees-yellow.jpg", alt: "Group of women devotees in yellow and white assembled on the ceremony stage" },
-  { src: "hanumad-aarati-night.jpg", alt: "Women devotees performing aarati with oil lamps at the night ceremony" },
-  { src: "hanumad-satsang-stage.jpg", alt: "Siddhababa on stage with a large Ram-Hanuman painting, devotees filling the satsang hall" },
-  { src: "hanumad-satsang-women.jpg", alt: "Women devotees assembled in the satsang hall" },
-  { src: "hanumad-girls-dance.jpg", alt: "Young girls in traditional costume performing a devotional dance during the Mahayagya" },
-  { src: "hanumad-cultural-performers.jpg", alt: "Cultural performers in traditional Nepali and classical costume assembled at the ceremony" },
-  { src: "hanumad-siddhababa-havan.jpg", alt: "Jagadguru Mahayogi Siddhababa at the sacred havan fire" },
-  { src: "hanumad-havan-night.jpg", alt: "Rows of sacred fire at the Kotihom, with devotees gathered around the night havan" },
+  { src: "hanumad-siddhababa-throne.jpg", key: "gallery.ceremony0" },
+  { src: "hanumad-crowd-satsang.jpg", key: "gallery.ceremony1" },
+  { src: "hanumad-puja-outdoor.jpg", key: "gallery.ceremony2" },
+  { src: "hanumad-crowd-hanuman.jpg", key: "gallery.ceremony3" },
+  { src: "hanumad-venue-aerial.jpg", key: "gallery.ceremony4" },
+  { src: "hanumad-mandap-night.jpg", key: "gallery.ceremony5" },
+  { src: "hanumad-devotees-yellow.jpg", key: "gallery.ceremony6" },
+  { src: "hanumad-aarati-night.jpg", key: "gallery.ceremony7" },
+  { src: "hanumad-satsang-stage.jpg", key: "gallery.ceremony8" },
+  { src: "hanumad-satsang-women.jpg", key: "gallery.ceremony9" },
+  { src: "hanumad-girls-dance.jpg", key: "gallery.ceremony10" },
+  { src: "hanumad-cultural-performers.jpg", key: "gallery.ceremony11" },
+  { src: "hanumad-siddhababa-havan.jpg", key: "gallery.ceremony12" },
+  { src: "hanumad-havan-night.jpg", key: "gallery.ceremony13" },
 ];
 
 const SAINTS_GALLERY = [
-  { src: "hanumad-two-saints.jpg", alt: "Jagadguru Mahayogi Siddhababa and Shree Bageshwardham Sarkar arriving together" },
-  { src: "hanumad-bageshwar-arrival.jpg", alt: "Siddhababa greeting Bageshwar Dham Sarkar with flower garlands on arrival" },
-  { src: "hanumad-blessing.jpg", alt: "Siddhababa placing a garland of blessing on Bageshwar Dham Sarkar on stage" },
-  { src: "hanumad-puja-lingam.jpg", alt: "Both saints performing puja together at the sacred Shiva lingam" },
-  { src: "hanumad-saints-river.jpg", alt: "Siddhababa and Bageshwar Dham Sarkar in meditation by the rocky Kaushiki riverbank" },
-  { src: "hanumad-world-record.jpg", alt: "World Book of Records Certificate of Excellence awarded to Jagadguru Mahayogi Siddhababa" },
+  { src: "hanumad-two-saints.jpg", key: "gallery.saints0" },
+  { src: "hanumad-bageshwar-arrival.jpg", key: "gallery.saints1" },
+  { src: "hanumad-blessing.jpg", key: "gallery.saints2" },
+  { src: "hanumad-puja-lingam.jpg", key: "gallery.saints3" },
+  { src: "hanumad-saints-river.jpg", key: "gallery.saints4" },
+  { src: "hanumad-world-record.jpg", key: "gallery.saints5" },
 ];
 
 export default function HanumadDetail() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-[#faf9f6] font-['Inter']">
       <Nav />
@@ -41,7 +43,7 @@ export default function HanumadDetail() {
         <div className="absolute inset-0">
           <img
             src={`${b}images/hanumad-satsang-tent.jpg`}
-            alt="Thousands of devotees filling the satsang tent at the Sankat Mochan Shree Hanumad Mahayagya, Barahakshetra"
+            alt={t("eventBUI.hanumad.heroAlt")}
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a0803]/80 via-[#2c1205]/50 to-[#faf9f6]" />
@@ -54,12 +56,12 @@ export default function HanumadDetail() {
             </svg>
             <div className="h-px w-10 bg-[#e8c56a]/60" />
           </div>
-          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Barahakshetra, Nepal · April 2024</p>
+          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventBUI.hanumad.heroDate")}</p>
           <h1 className="font-['Cormorant_Garamond'] text-4xl md:text-6xl font-light text-white leading-tight">
-            Sankat Mochan<br />Shree Hanumad Mahayagya
+            {t("eventBUI.hanumad.title")}
           </h1>
           <p className="text-[#f0e4c8] text-base tracking-widest uppercase font-light mt-4">
-            The Remover of All Obstacles: Kotihom
+            {t("eventBUI.hanumad.subtitle")}
           </p>
         </div>
       </section>
@@ -69,7 +71,7 @@ export default function HanumadDetail() {
         <div className="max-w-5xl mx-auto px-6 py-4">
           <Link href="/events" className="inline-flex items-center gap-2 text-sm text-[#b8892a] hover:text-[#9a6f1e] transition-colors font-medium">
             <ArrowLeft size={15} />
-            Back to Events
+            {t("eventBUI.common.backEvents")}
           </Link>
         </div>
       </div>
@@ -78,10 +80,10 @@ export default function HanumadDetail() {
       <section className="bg-[#1a0c03] py-10 px-6">
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
-            { value: "31", label: "Days of sacred programme" },
-            { value: "Kotihom", label: "1 crore Hanuman mantra ahutis" },
-            { value: "April 17–23", label: "Core Mahayagya" },
-            { value: "Barahakshetra", label: "Sacred riverbank, Nepal" },
+            { value: "31", label: t("eventBUI.hanumad.stat0") },
+            { value: "Kotihom", label: t("eventBUI.hanumad.stat1") },
+            { value: t("eventBUI.hanumad.statDate"), label: t("eventBUI.hanumad.stat2") },
+            { value: "Barahakshetra", label: t("eventBUI.hanumad.stat3") },
           ].map(({ value, label }) => (
             <div key={label}>
               <p className="font-['Cormorant_Garamond'] text-3xl md:text-4xl text-[#e8c56a] font-light">{value}</p>
@@ -95,25 +97,25 @@ export default function HanumadDetail() {
       <section className="py-20 px-6 bg-[#faf9f6]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">The Occasion</p>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventBUI.hanumad.occasion")}</p>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto" />
           </div>
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                In April 2024, the joyous occasions of Shri Ram Navami and Hanuman Jayanti (the appearance days of Bhagwan Shri Ram and Shri Hanuman Ji) fell in the same sacred month. By the grace of Jagadguru Mahayogi Siddhababa, this rare confluence became the occasion for one of the most extraordinary religious gatherings in Nepal's modern history.
+                {t("eventBUI.hanumad.context0")}
               </p>
               <p>
-                The Sankat Mochan Shree Hanumad Mahayagya (Kotihom) was convened at the sacred grounds of Shree Ram Tarak Brahma Peeth in Barahakshetra, the Prachin Haridwar of Nepal. On the banks of the divine Kaushiki river, the site is home to an 80-foot golden Hanuman statue, the tallest of its kind in the country.
+                {t("eventBUI.hanumad.context1")}
               </p>
               <p>
-                The thirty-one-day programme drew hundreds of thousands of devotees from across Nepal, India, and the world for Ram Katha, Hanuman Katha, the Kotihom ceremony, Sant Samagam, and guided Mahayog Meditation.
+                {t("eventBUI.hanumad.context2")}
               </p>
             </div>
             <div className="rounded-2xl overflow-hidden shadow-2xl">
               <img
                 src={`${b}images/hanumad-venue-aerial.jpg`}
-                alt="Aerial view of the Hanumad Mahayagya venue at Barahakshetra"
+                alt={t("eventBUI.hanumad.venueAlt")}
                 className="w-full object-cover"
               />
             </div>
@@ -125,34 +127,34 @@ export default function HanumadDetail() {
       <section className="py-20 px-6 bg-[#f4ede0]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">The Ceremony</p>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">What is the Kotihom?</h2>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventBUI.hanumad.ceremony")}</p>
+            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">{t("eventBUI.hanumad.whatKotihom")}</h2>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
           </div>
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                <em>Kotihom</em> means the offering of one crore (ten million) fire oblations, known as <em>ahutis</em>, into the sacred flame, each accompanied by the recitation of the Hanuman mantra. It is among the most demanding and powerful of all Vedic fire ceremonies: requiring continuous, disciplined, multi-day performance.
+                {t("eventBUI.hanumad.kotihom0")}
               </p>
               <p>
-                Combined with the continuous recitation of the Hanuman Sahasranama, Hanuman Chalisa, Sundarkanda, and Hanumanashtak, the ceremony generates a field of extraordinary sacred energy, invoking Shri Hanuman's qualities of strength, protection, devotion, and the dissolution of all obstacles.
+                {t("eventBUI.hanumad.kotihom1")}
               </p>
               <p>
-                <em>Sankat Mochan</em> ("the one who removes all calamity") is one of Hanuman Ji's most beloved names. The ceremony was offered for the welfare of all living beings: for healing, for protection from suffering, for liberation, and for the upliftment of humanity.
+                {t("eventBUI.hanumad.kotihom2")}
               </p>
             </div>
             <div className="space-y-4">
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
-                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">1 Crore Ahutis</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">Ten million fire offerings with the Hanuman mantra, performed continuously from 6 AM to noon each day across seven days, with additional Sundarkanda, Chalisa, and Sahasranama recitations.</p>
+                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">{t("eventBUI.hanumad.fact0Title")}</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">{t("eventBUI.hanumad.fact0")}</p>
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
-                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Sacred Ground</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">The Varaha Purana states that twelve thousand years of penance at other pilgrimage sites is equalled by a single continuous twenty-four-hour penance at Shree Ram Tarak Brahma Peeth, Barahakshetra.</p>
+                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">{t("eventBUI.hanumad.fact1Title")}</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">{t("eventBUI.hanumad.fact1")}</p>
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
-                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Kaushiki River</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">The ceremony was held on the banks of the sacred Kaushiki river, where the sage Vishwamitra and countless Siddhas performed their austerities. This land is considered Prachin (Ancient) Haridwar.</p>
+                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">{t("eventBUI.hanumad.fact2Title")}</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">{t("eventBUI.hanumad.fact2")}</p>
               </div>
             </div>
           </div>
@@ -163,28 +165,28 @@ export default function HanumadDetail() {
       <section className="py-20 px-6 bg-[#faf9f6]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Programme</p>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">April 9 – May 9, 2024</h2>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventBUI.hanumad.programme")}</p>
+            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">{t("eventBUI.hanumad.programmeDate")}</h2>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {/* Phase 1 */}
             <div className="bg-[#f4ede0] rounded-2xl border border-[#e8dece] overflow-hidden">
               <div className="bg-[#2c1a08] px-5 py-4">
-                <p className="text-[#e8c56a] text-sm uppercase tracking-[0.25em] font-medium">Opening · April 9–16</p>
-                <p className="font-['Cormorant_Garamond'] text-xl text-white font-light mt-0.5">The Invitation</p>
+                <p className="text-[#e8c56a] text-sm uppercase tracking-[0.25em] font-medium">{t("eventBUI.hanumad.phase0Date")}</p>
+                <p className="font-['Cormorant_Garamond'] text-xl text-white font-light mt-0.5">{t("eventBUI.hanumad.phase0Title")}</p>
               </div>
               <div className="px-5 py-5 space-y-4">
                 <div>
-                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 9</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Kalas Yatra: Holy Procession</p>
-                  <p className="text-[#6a5c48] text-xs mt-0.5 leading-relaxed">Opening procession consecrating the sacred ground · 7:30 AM</p>
+                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">{t("eventBUI.hanumad.date0")}</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">{t("eventBUI.hanumad.item0Title")}</p>
+                  <p className="text-[#6a5c48] text-xs mt-0.5 leading-relaxed">{t("eventBUI.hanumad.item0Desc")}</p>
                 </div>
                 <div className="w-full h-px bg-[#e8dece]" />
                 <div>
-                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 9–16</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Shri Ram Katha</p>
-                  <p className="text-[#6a5c48] text-xs mt-0.5 leading-relaxed">Eight days of Ram's story by Shree Chandrakala Sakhi · 3–6 PM daily</p>
+                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">{t("eventBUI.hanumad.date1")}</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">{t("eventBUI.hanumad.item1Title")}</p>
+                  <p className="text-[#6a5c48] text-xs mt-0.5 leading-relaxed">{t("eventBUI.hanumad.item1Desc")}</p>
                 </div>
               </div>
             </div>
@@ -192,34 +194,34 @@ export default function HanumadDetail() {
             {/* Phase 2: highlight */}
             <div className="bg-[#f4ede0] rounded-2xl border-2 border-[#b8892a] overflow-hidden">
               <div className="bg-[#2c1a08] px-5 py-4">
-                <p className="text-[#e8c56a] text-sm uppercase tracking-[0.25em] font-medium">Core Ceremony · April 17–23</p>
-                <p className="font-['Cormorant_Garamond'] text-xl text-white font-semibold mt-0.5">The Mahayagya</p>
+                <p className="text-[#e8c56a] text-sm uppercase tracking-[0.25em] font-medium">{t("eventBUI.hanumad.phase1Date")}</p>
+                <p className="font-['Cormorant_Garamond'] text-xl text-white font-semibold mt-0.5">{t("eventBUI.hanumad.phase1Title")}</p>
               </div>
               <div className="px-5 py-5 space-y-4">
                 <div>
-                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 17</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Arrival of Bageshwardham Sarkar · Ram Navami · Temple Foundation Stone</p>
-                  <p className="text-[#6a5c48] text-xs mt-0.5">Maha-Aarati at 12 PM</p>
+                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">{t("eventBUI.hanumad.date2")}</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">{t("eventBUI.hanumad.item2Title")}</p>
+                  <p className="text-[#6a5c48] text-xs mt-0.5">{t("eventBUI.hanumad.item2Desc")}</p>
                 </div>
                 <div className="w-full h-px bg-[#e8dece]" />
                 <div>
-                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 17–23 · 6 AM–12 PM</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Kotihom: 1 Crore Hanuman Mantra Ahutis</p>
+                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">{t("eventBUI.hanumad.date3")}</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">{t("eventBUI.hanumad.item3Title")}</p>
                 </div>
                 <div className="w-full h-px bg-[#e8dece]" />
                 <div>
-                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 17–21 · 2–6 PM</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Hanuman Katha by Bageshwardham Sarkar</p>
+                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">{t("eventBUI.hanumad.date4")}</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">{t("eventBUI.hanumad.item4Title")}</p>
                 </div>
                 <div className="w-full h-px bg-[#e8dece]" />
                 <div>
-                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 19 · 1 PM</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Divine Darshan: Congregation of Saints</p>
+                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">{t("eventBUI.hanumad.date5")}</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">{t("eventBUI.hanumad.item5Title")}</p>
                 </div>
                 <div className="w-full h-px bg-[#e8dece]" />
                 <div>
-                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 23 · 12 PM</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Purnahuti: Final Offerings · Hanuman Jayanti · Maha-Aarati</p>
+                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">{t("eventBUI.hanumad.date6")}</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">{t("eventBUI.hanumad.item6Title")}</p>
                 </div>
               </div>
             </div>
@@ -227,20 +229,20 @@ export default function HanumadDetail() {
             {/* Phase 3 */}
             <div className="bg-[#f4ede0] rounded-2xl border border-[#e8dece] overflow-hidden">
               <div className="bg-[#2c1a08] px-5 py-4">
-                <p className="text-[#e8c56a] text-sm uppercase tracking-[0.25em] font-medium">Closing · April 24–May 9</p>
-                <p className="font-['Cormorant_Garamond'] text-xl text-white font-light mt-0.5">The Integration</p>
+                <p className="text-[#e8c56a] text-sm uppercase tracking-[0.25em] font-medium">{t("eventBUI.hanumad.phase2Date")}</p>
+                <p className="font-['Cormorant_Garamond'] text-xl text-white font-light mt-0.5">{t("eventBUI.hanumad.phase2Title")}</p>
               </div>
               <div className="px-5 py-5 space-y-4">
                 <div>
-                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 24</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Phulpati Bisarjan & Farewell</p>
-                  <p className="text-[#6a5c48] text-xs mt-0.5 leading-relaxed">Ceremonial immersion of sacred flowers, closing rites</p>
+                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">{t("eventBUI.hanumad.date7")}</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">{t("eventBUI.hanumad.item7Title")}</p>
+                  <p className="text-[#6a5c48] text-xs mt-0.5 leading-relaxed">{t("eventBUI.hanumad.item7Desc")}</p>
                 </div>
                 <div className="w-full h-px bg-[#e8dece]" />
                 <div>
-                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">April 25–May 9</p>
-                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">Guided Mahayog Meditation</p>
-                  <p className="text-[#6a5c48] text-xs mt-0.5 leading-relaxed">Extended meditation retreat under Gurudev's personal instructions · Daily</p>
+                  <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold">{t("eventBUI.hanumad.date8")}</p>
+                  <p className="text-[#2c1a08] text-sm font-medium mt-0.5">{t("eventBUI.hanumad.item8Title")}</p>
+                  <p className="text-[#6a5c48] text-xs mt-0.5 leading-relaxed">{t("eventBUI.hanumad.item8Desc")}</p>
                 </div>
               </div>
             </div>
@@ -252,19 +254,22 @@ export default function HanumadDetail() {
       <section className="py-20 px-6 bg-[#f4ede0]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">A Historic Meeting</p>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">Two Great Saints</h2>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventBUI.hanumad.meetingEyebrow")}</p>
+            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">{t("eventBUI.hanumad.meetingTitle")}</h2>
             <p className="text-[#6a5c48] text-base mt-4 max-w-2xl mx-auto leading-relaxed">
-              A special highlight of the Mahayagya was the gracious presence of <strong>Shree Bageshwardham Sarkar</strong> (Shree Shree Dhirendra Krishna Shastriji), the beloved saint of Hanuman Ji, widely revered across India. His joining with <strong>Jagadguru Mahayogi Siddhababa</strong> in this sacred ceremony was described as an extraordinarily rare blessing: two great saints together for the welfare of all.
+              {t("eventBUI.hanumad.meetingDescription", {
+                name: t("eventBUI.common.bageshwarName"),
+                guru: t("eventBUI.common.guruName"),
+              })}
             </p>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SAINTS_GALLERY.map(({ src, alt }) => (
+            {SAINTS_GALLERY.map(({ src, key }) => (
               <div key={src} className="rounded-2xl overflow-hidden shadow-lg group aspect-[4/3]">
                 <img
                   src={`${b}images/${src}`}
-                  alt={alt}
+                  alt={t(`eventBUI.hanumad.gallery.${key}`)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -272,9 +277,9 @@ export default function HanumadDetail() {
           </div>
           {/* World Book of Records callout */}
           <div className="mt-10 bg-[#6b3a00] rounded-2xl p-8 text-center border-2 border-[#b8892a]/50">
-            <p className="text-[#e8c56a] text-sm uppercase tracking-[0.3em] font-medium mb-2">World Book of Records</p>
+            <p className="text-[#e8c56a] text-sm uppercase tracking-[0.3em] font-medium mb-2">{t("eventBUI.hanumad.recordsTitle")}</p>
             <p className="font-['Cormorant_Garamond'] text-2xl text-white font-light leading-snug">
-              The Sankat Mochan Shree Hanumad Mahayagya received a World Book of Records Certificate of Excellence, awarded to Jagadguru Mahayogi Siddhababa during the ceremony.
+              {t("eventBUI.hanumad.recordsDescription")}
             </p>
           </div>
         </div>
@@ -284,31 +289,31 @@ export default function HanumadDetail() {
       <section className="py-20 px-6 bg-[#faf9f6]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Gallery</p>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">From the Mahayagya</h2>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventBUI.hanumad.galleryEyebrow")}</p>
+            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">{t("eventBUI.hanumad.galleryTitle")}</h2>
             <p className="text-[#6a5c48] text-base mt-4 max-w-xl mx-auto leading-relaxed">
-              Photographs from the thirty-one days of ceremony at Barahakshetra, April–May 2024.
+              {t("eventBUI.hanumad.galleryDescription")}
             </p>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
           </div>
           {/* Featured row */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-            {CEREMONY_GALLERY.slice(0, 2).map(({ src, alt }) => (
+            {CEREMONY_GALLERY.slice(0, 2).map(({ src, key }) => (
               <div key={src} className="rounded-2xl overflow-hidden shadow-lg group aspect-[4/3]">
                 <img
                   src={`${b}images/${src}`}
-                  alt={alt}
+                  alt={t(`eventBUI.hanumad.gallery.${key}`)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
             ))}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {CEREMONY_GALLERY.slice(2).map(({ src, alt }) => (
+            {CEREMONY_GALLERY.slice(2).map(({ src, key }) => (
               <div key={src} className="rounded-2xl overflow-hidden shadow-lg group aspect-[4/3]">
                 <img
                   src={`${b}images/${src}`}
-                  alt={alt}
+                  alt={t(`eventBUI.hanumad.gallery.${key}`)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -320,16 +325,16 @@ export default function HanumadDetail() {
       {/* ── BENEFITS CALLOUT ── */}
       <section className="py-20 px-6 bg-[#f4ede0]">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-6">By the Grace of Shri Hanuman Ji</p>
-          <h2 className="font-['Cormorant_Garamond'] text-3xl text-[#2c1a08] font-light mb-10">The Blessings of the Mahayagya</h2>
+          <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-6">{t("eventBUI.hanumad.blessingsEyebrow")}</p>
+          <h2 className="font-['Cormorant_Garamond'] text-3xl text-[#2c1a08] font-light mb-10">{t("eventBUI.hanumad.blessingsTitle")}</h2>
           <div className="grid sm:grid-cols-2 gap-4 text-left">
             {[
-              "An increase in sattvic qualities: clarity, peace, and the joy of inner freedom",
-              "Protection from the negative forces of circumstance, negativity, and harm",
-              "Relief from planetary difficulties, with the Hanuman mantra regarded as the supreme remedy",
-              "The fruit of days spent in the current of sacred intention and the Guru's grace",
-              "Participation in a collective offering for the welfare of all humanity",
-              "The rare blessing of Sant Samagam: the gathering of two great saints",
+              t("eventBUI.hanumad.benefit0"),
+              t("eventBUI.hanumad.benefit1"),
+              t("eventBUI.hanumad.benefit2"),
+              t("eventBUI.hanumad.benefit3"),
+              t("eventBUI.hanumad.benefit4"),
+              t("eventBUI.hanumad.benefit5"),
             ].map((benefit) => (
               <div key={benefit} className="flex gap-3 items-start bg-[#faf9f6] rounded-xl p-4 border border-[#e8dece]">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#b8892a] mt-2 flex-shrink-0" />
@@ -356,11 +361,9 @@ export default function HanumadDetail() {
             <path d="M12 2C12 2 15 9 22 12C22 12 15 15 12 22C12 22 9 15 2 12C2 12 9 9 12 2Z" stroke="#e8c56a" strokeWidth="1.2" fill="none"/>
           </svg>
           <blockquote className="font-['Cormorant_Garamond'] text-3xl md:text-4xl text-white font-light italic leading-snug mb-6">
-            "I take refuge in Hanuman, swift as the mind, equal in speed to the wind,<br className="hidden md:block" />
-            master of the senses, foremost among the wise,<br className="hidden md:block" />
-            son of the wind god, messenger of Sri Rama."
+            <span className="whitespace-pre-line">{t("eventBUI.hanumad.quote")}</span>
           </blockquote>
-          <p className="text-[#e8c56a] text-sm tracking-widest uppercase">Manojavam Shloka</p>
+          <p className="text-[#e8c56a] text-sm tracking-widest uppercase">{t("eventBUI.hanumad.quoteSource")}</p>
         </div>
       </section>
 
@@ -370,11 +373,11 @@ export default function HanumadDetail() {
           <Link href="/events#historic"
             className="inline-flex items-center gap-2 text-sm text-[#8a7860] hover:text-[#b8892a] transition-colors">
             <ArrowLeft size={14} />
-            All Historic Events
+            {t("eventBUI.common.historicEvents")}
           </Link>
           <Link href="/contact"
             className="sm:ml-auto text-sm bg-[#b8892a] hover:bg-[#9a6e1a] text-white px-5 py-2.5 rounded-full transition-colors">
-            Contact the Academy
+            {t("eventBUI.common.contactAcademy")}
           </Link>
         </div>
       </section>

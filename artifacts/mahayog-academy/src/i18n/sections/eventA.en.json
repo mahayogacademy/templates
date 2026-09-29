@@ -1,0 +1,77 @@
+{
+  "eventAUI": {
+    "common": {
+      "backToEvents": "Back to Events",
+      "allHistoricEvents": "All Historic Events",
+      "siddhababa": "Jagadguru Mahayogi Siddhababa"
+    },
+    "atirudri": {
+      "alt": {
+        "templeKathmandu": "Pashupatinath Temple, Kathmandu",
+        "shivalingam": "The sacred Shiva lingam adorned with marigolds and naga cobra at the Atirudra Mahayagya",
+        "bagmatiTemple": "Pashupatinath Temple on the Bagmati River, Kathmandu",
+        "puja": "Devotees performing puja in the Pashupatinath courtyard",
+        "aarti": "Evening aarti on the Bagmati River ghats"
+      },
+      "heroLocation": "Pashupatinath, Kathmandu · July 2022",
+      "title": "Atirudra Mahayagya",
+      "subtitle": "The Ultimate Destroyer of Sorrow at Pashupatinath",
+      "stats": {
+        "days": "Days of Ceremony",
+        "cycles": "Rudri Hymn Cycles",
+        "year": "2022",
+        "dateRange": "18–26 July",
+        "first": "First Ever",
+        "site": "at Pashupatinath"
+      },
+      "context": {
+        "eyebrow": "The Context",
+        "title": "A World in Rudrakop",
+        "p1": "The Vedic tradition describes the universe as threefold: Sattvic, Rajasic, and Tamasic. When the Tamasic quality becomes disturbed through collective human violence, greed, spiritual neglect, and the accumulation of negative karma, harmful vibrations pervade the atmosphere, the waters, and the earth itself. The rishi-munis called this state Rudrakop, the arousal of Rudra's wrath.",
+        "p2": "The consequences of Rudrakop manifest across every dimension of existence: as mental afflictions (grief, hatred, fear, jealousy, ego, and anger) and as physical catastrophe: pandemics, earthquakes, floods, wars, poverty, and global instability. In 2022, the world was experiencing all of these simultaneously: the wounds of the COVID pandemic, devastating conflicts, and an accelerating breakdown of natural and social order.",
+        "p3": "The ancient rishis also preserved the remedy: the worship of Lord Rudra. Performing sacred abhishekam of the Shiva lingam according to Vedic ordinance draws the Tamasic vibrations that pervade the atmosphere and counterbalances them, causing positive vibrations to prevail across the universe. Among all forms of Shiva worship, the most powerful is the Atirudra Mahayagya.",
+        "quote": "As our rishi-munis realised: when Tamasic nature is disturbed, only Rudra can restore balance, for Rudra is the Tamasic form of supreme consciousness itself, the force that dissolves what must be dissolved and purifies what must be purified."
+      },
+      "definition": {
+        "eyebrow": "The Highest Shiva Worship",
+        "title": "What is Atirudra?",
+        "p1": "Ati means ultimate or supreme. Rudra means the destroyer of sorrow. Atirudra is therefore the ultimate destroyer of sorrow, the highest and most powerful form of collective worship that can be offered to Lord Shiva within the Vedic tradition.",
+        "p2": "At the heart of the Atirudra is the Abhisheka, the continuous ceremonial pouring of sacred substances over the Shiva lingam while trained Vedic pandits recite the Shri Rudraprashanam without interruption. Each complete cycle of the Rudraprashanam is called one Rudram. The Atirudra Mahayagya involves 14,641 recitations of the Rudram, a number that is 11 raised to the power of 4, held in the Vedic tradition as supremely auspicious.",
+        "p3": "This ceremony brings about soul welfare for all participants, works toward the ending of global crises, and generates a field of sacred energy that enhances compassion and builds a sense of universal kinship across all human beings."
+      },
+      "site": {
+        "eyebrow": "The Sacred Site",
+        "title": "Pashupatinath Temple, Kathmandu",
+        "p1": "Pashupatinath (Lord Shiva in his form as the Protector of All Living Beings) is one of the most sacred Hindu temples on earth. Situated in Kathmandu on the banks of the holy Bagmati River, the temple is considered the protector of the universe and the guardian deity of Nepal. It is a UNESCO World Heritage Site and draws millions of pilgrims each year.",
+        "p2": "The Atirudra Mahayagya of 2022 was conducted for the first time in Pashupatinath Temple premises, based on available historical records; making the event a landmark moment not only for Nepal but for the entire Vedic world. Under the leadership of His Holiness Jagadguru Mahayogi Siddhababa, the nine-day ceremony unfolded within the sanctified precincts of this ancient temple from July 18 to July 26, 2022."
+      },
+      "program": {
+        "eyebrow": "The Nine-Day Programme",
+        "title": "What Took Place",
+        "description": "Each of the nine days from 8 AM to 4 PM included a continuous interlocking programme of sacred ritual, recitation, and ceremony.",
+        "items": [
+          { "title": "Kalas Yatra", "desc": "The sacred procession of ceremonial water vessels, a purifying rite that opens the nine-day ceremony and consecrates the ground." },
+          { "title": "Vastu Pujan", "desc": "Worship of the divine presence in the space itself, sanctifying the Pashupatinath premises for the full duration of the Mahayagya." },
+          { "title": "Sri Rudraprashanam", "desc": "Continuous recitation of the Rudraprashanam (the supreme Vedic hymn to Lord Shiva) by a team of trained Vedic pandits throughout all nine days." },
+          { "title": "Non-Stop Rudrabhisheka", "desc": "Unbroken sacred abhishekam of the Shiva lingam with panchamrit, sacred waters, and Vedic offerings across all the divine madhabs of the temple." },
+          { "title": "Shiva Mantra Chanting", "desc": "Collective chanting of the most powerful Vedic mantras to Lord Shiva, generating an unbroken field of sacred sound across the nine days." },
+          { "title": "Satsang & Darshan of Saints", "desc": "Rare opportunity for darshan of and satsang with assembled sages, saints, and Mahayogi Siddhababa himself (transmissions not ordinarily available)." },
+          { "title": "Prasadam & Panchamrit", "desc": "Daily distribution of sanctified food offerings and the five sacred substances (milk, curd, honey, ghee, and sugar) blessed through the ceremony." }
+        ]
+      },
+      "gallery": {
+        "eyebrow": "From the Ceremony",
+        "title": "Nine Days at Pashupatinath",
+        "description": "Photographs from the Atirudra Mahayagya, July 18–26, 2022.",
+        "alt": [
+          "Hundreds of devotees gathered under the ceremony tent at Pashupatinath",
+          "Participants with copper vessels assembled for the Rudrabhisheka",
+          "Vedic pandits and students in continuous recitation of the Rudraprashanam",
+          "Women devotees in saffron sarees, vessels ready for ceremonial offerings"
+        ]
+      },
+      "quote": "\"Through the power of Rudra worship performed with precision, devotion, and collective intention, the Tamasic forces that cloud the world can be dissolved. What remains is the luminous Sattvic quality: compassion, unity, and the recognition that all beings belong to one family.\"",
+      "next": "Next: Ramarchan Mahayagya"
+    }
+  }
+}

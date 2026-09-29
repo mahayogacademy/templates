@@ -1,6 +1,7 @@
 import { Link, useParams } from "wouter";
 import Nav from "@/components/Nav";
 import { ArrowLeft } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const b = import.meta.env.BASE_URL;
 
@@ -81,6 +82,8 @@ const EVENTS = [
 ];
 
 export default function HistoricEventDetail() {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language === "hi" ? "hi-IN" : i18n.language === "ne" ? "ne-NP" : "en";
   const params = useParams<{ slug: string }>();
   const event = EVENTS.find(e => e.slug === params.slug);
 
@@ -90,8 +93,8 @@ export default function HistoricEventDetail() {
         <Nav />
         <div className="min-h-screen flex items-center justify-center bg-[#faf9f6]">
           <div className="text-center">
-            <p className="text-[#6a5c48] mb-4">Event not found.</p>
-            <Link href="/events" className="text-[#b8892a] underline">Back to Events</Link>
+            <p className="text-[#6a5c48] mb-4">{t("eventsUI.detail.notFound")}</p>
+            <Link href="/events" className="text-[#b8892a] underline">{t("eventsUI.detail.back")}</Link>
           </div>
         </div>
       </>
@@ -106,7 +109,7 @@ export default function HistoricEventDetail() {
       <section className="relative h-[55vh] min-h-[360px] overflow-hidden">
         <img
           src={`${b}images/${event.img}`}
-          alt={event.titleHtml.replace(/<[^>]+>/g, "")}
+          alt={t(`eventsUI.historic.${event.slug}.titleHtml`).replace(/<[^>]+>/g, "")}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         {event.overlayImg && (
@@ -119,10 +122,10 @@ export default function HistoricEventDetail() {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20" />
         <div className="absolute bottom-0 left-0 right-0 px-6 pb-10 max-w-4xl mx-auto w-full">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#e8c56a] font-medium">{event.year}</span>
+          <span className="text-xs uppercase tracking-[0.25em] text-[#e8c56a] font-medium">{event.year.replace(/\d+/g, digits => new Intl.NumberFormat(locale).format(Number(digits)))}</span>
           <h1
             className="font-['Cormorant_Garamond'] text-4xl md:text-5xl font-light text-white leading-snug mt-2"
-            dangerouslySetInnerHTML={{ __html: event.titleHtml }}
+            dangerouslySetInnerHTML={{ __html: t(`eventsUI.historic.${event.slug}.titleHtml`) }}
           />
         </div>
       </section>
@@ -135,7 +138,7 @@ export default function HistoricEventDetail() {
           <Link href="/events"
             className="inline-flex items-center gap-2 text-sm text-[#8a7860] hover:text-[#b8892a] transition-colors mb-10">
             <ArrowLeft size={14} />
-            Back to Events
+            {t("eventsUI.detail.back")}
           </Link>
 
           {/* Divider */}
@@ -143,7 +146,7 @@ export default function HistoricEventDetail() {
 
           {/* Body paragraphs */}
           <div className="space-y-6">
-            {event.body.map((para, i) => (
+            {(t(`eventsUI.historic.${event.slug}.body`, { returnObjects: true }) as string[]).map((para, i) => (
               <p key={i} className="font-['Inter'] text-[#4a3f32] text-base leading-[1.9]">
                 {para}
               </p>
@@ -159,11 +162,11 @@ export default function HistoricEventDetail() {
           <Link href="/events#historic"
             className="inline-flex items-center gap-2 text-sm text-[#8a7860] hover:text-[#b8892a] transition-colors">
             <ArrowLeft size={14} />
-            All Historic Events
+            {t("eventsUI.detail.allHistoric")}
           </Link>
           <Link href="/contact"
             className="sm:ml-auto text-sm bg-[#b8892a] hover:bg-[#9a6e1a] text-white px-5 py-2.5 rounded-full transition-colors">
-            Contact the Academy
+            {t("eventsUI.detail.contact")}
           </Link>
         </div>
       </section>

@@ -1,0 +1,13 @@
+{
+  "shellUI": {
+    "brandName": "Mahayogi Siddhababa",
+    "brandType": "Spiritual Academy",
+    "logoAlt": "Mahayogi Siddhababa Spiritual Academy logo",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "signInTitle": "Welcome back",
+    "signInSubtitle": "Sign in to your spiritual account",
+    "signUpTitle": "Join the Academy",
+    "signUpSubtitle": "Create your free account to begin"
+  }
+}

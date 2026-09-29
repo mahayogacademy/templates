@@ -327,7 +327,7 @@ export default function Home() {
                 <Link key={path.href} href={path.href}>
                   <div className="snap-start shrink-0 w-[82vw] group cursor-pointer bg-white rounded-2xl overflow-hidden border border-[#e8dece] flex flex-col">
                     <div className="relative h-48 overflow-hidden">
-                      <img src={path.img} alt={label} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" style={path.mobilePos ? { objectPosition: path.mobilePos } : undefined} />
+                      <img src={path.img} alt={label} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" style={"mobilePos" in path ? { objectPosition: path.mobilePos } : undefined} />
                       <div className={`absolute inset-0 ${path.overlay}`} />
                     </div>
                     <div className="p-5 flex flex-col flex-1">

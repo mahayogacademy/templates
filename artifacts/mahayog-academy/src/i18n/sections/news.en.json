@@ -1,0 +1,11 @@
+{
+  "newsUI": {
+    "news": "News",
+    "notFound": "Article not found",
+    "backToTeachings": "Back to Teachings",
+    "originallyReportedIn": "Originally reported in",
+    "previous": "Previous",
+    "next": "Next",
+    "allTeachingsAndUpdates": "All Teachings & Updates"
+  }
+}

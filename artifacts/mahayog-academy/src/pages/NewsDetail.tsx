@@ -1,8 +1,17 @@
 import { Link, useParams } from "wouter";
+import { useTranslation } from "react-i18next";
 import Nav from "@/components/Nav";
 import { ArrowLeft, ArrowRight, Newspaper } from "lucide-react";
-import { getNewsArticleById, NEWS_ARTICLES, type NewsArticle } from "@/data/newsArticles";
+import { getLocalizedNewsArticleById, getLocalizedNewsArticles } from "@/data/newsArticles";
 import type { ArticleBlock } from "@/data/articles";
+import i18n, { type LanguageCode } from "@/i18n";
+import newsEn from "@/i18n/sections/news.en.json";
+import newsHi from "@/i18n/sections/news.hi.json";
+import newsNe from "@/i18n/sections/news.ne.json";
+
+i18n.addResourceBundle("en", "translation", newsEn, true, true);
+i18n.addResourceBundle("hi", "translation", newsHi, true, true);
+i18n.addResourceBundle("ne", "translation", newsNe, true, true);
 
 function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
@@ -63,20 +72,25 @@ function Block({ block }: { block: ArticleBlock }) {
 
 export default function NewsDetail() {
   const { id } = useParams<{ id: string }>();
-  const article = getNewsArticleById(id ?? "");
+  const { t, i18n: activeI18n } = useTranslation();
+  const language = (["en", "hi", "ne"].includes(activeI18n.language.slice(0, 2))
+    ? activeI18n.language.slice(0, 2)
+    : "en") as LanguageCode;
+  const article = getLocalizedNewsArticleById(id ?? "", language);
+  const articles = getLocalizedNewsArticles(language);
 
-  const currentIndex = NEWS_ARTICLES.findIndex(a => a.id === id);
-  const prev = currentIndex > 0 ? NEWS_ARTICLES[currentIndex - 1] : null;
-  const next = currentIndex < NEWS_ARTICLES.length - 1 ? NEWS_ARTICLES[currentIndex + 1] : null;
+  const currentIndex = articles.findIndex(a => a.id === id);
+  const prev = currentIndex > 0 ? articles[currentIndex - 1] : null;
+  const next = currentIndex >= 0 && currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
 
   if (!article) {
     return (
       <div className="min-h-screen bg-[#faf9f6] font-['Inter']">
         <Nav />
         <div className="max-w-2xl mx-auto px-6 py-32 text-center">
-          <p className="font-['Cormorant_Garamond'] text-3xl text-[#9a8070] font-light mb-4">Article not found</p>
+          <p className="font-['Cormorant_Garamond'] text-3xl text-[#9a8070] font-light mb-4">{t("newsUI.notFound")}</p>
           <Link href="/teachings">
-            <span className="text-[#b8892a] text-sm hover:underline cursor-pointer">← Back to Teachings</span>
+            <span className="text-[#b8892a] text-sm hover:underline cursor-pointer">← {t("newsUI.backToTeachings")}</span>
           </Link>
         </div>
       </div>
@@ -98,7 +112,7 @@ export default function NewsDetail() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a0803]/70 via-[#1a0803]/55 to-[#faf9f6]" />
           <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
             <span className="inline-flex items-center gap-1.5 bg-[#4a7a5a]/90 text-white text-sm uppercase tracking-[0.2em] px-3 py-1.5 rounded-full mb-4">
-              <Newspaper size={10} /> News
+              <Newspaper size={10} /> {t("newsUI.news")}
             </span>
             <h1 className="font-['Cormorant_Garamond'] text-4xl md:text-5xl text-white font-light max-w-3xl leading-tight mb-2">
               {article.title}
@@ -114,7 +128,7 @@ export default function NewsDetail() {
       <div className="max-w-3xl mx-auto px-6 pt-8 flex items-center justify-between">
         <Link href="/teachings">
           <span className="inline-flex items-center gap-1.5 text-[#b8892a] text-xs hover:underline cursor-pointer">
-            <ArrowLeft size={13} /> Back to Teachings
+            <ArrowLeft size={13} /> {t("newsUI.backToTeachings")}
           </span>
         </Link>
         <div className="flex items-center gap-3">
@@ -132,7 +146,7 @@ export default function NewsDetail() {
         <div className="bg-[#f5ece0] border border-[#e2d0b8] rounded-xl px-5 py-3 flex items-center gap-3">
           <Newspaper size={14} className="text-[#b8892a] shrink-0" />
           <p className="text-xs text-[#6a5040]">
-            Originally reported in <span className="font-semibold text-[#4a3728]">{article.source}</span> · {article.date}
+            {t("newsUI.originallyReportedIn")} <span className="font-semibold text-[#4a3728]">{article.source}</span> · {article.date}
           </p>
         </div>
       </div>
@@ -163,7 +177,7 @@ export default function NewsDetail() {
           {prev ? (
             <Link href={`/news/${prev.id}`}>
               <span className="flex flex-col gap-1 bg-white border border-[#e8dece] rounded-2xl p-5 hover:shadow-md transition-shadow cursor-pointer">
-                <span className="text-[#9a8070] text-xs flex items-center gap-1"><ArrowLeft size={12} /> Previous</span>
+                <span className="text-[#9a8070] text-xs flex items-center gap-1"><ArrowLeft size={12} /> {t("newsUI.previous")}</span>
                 <span className="font-['Cormorant_Garamond'] text-[#2c1a08] text-lg font-medium leading-snug">{prev.title}</span>
               </span>
             </Link>
@@ -171,7 +185,7 @@ export default function NewsDetail() {
           {next ? (
             <Link href={`/news/${next.id}`}>
               <span className="flex flex-col gap-1 bg-white border border-[#e8dece] rounded-2xl p-5 hover:shadow-md transition-shadow cursor-pointer text-right">
-                <span className="text-[#9a8070] text-xs flex items-center gap-1 justify-end">Next <ArrowRight size={12} /></span>
+                <span className="text-[#9a8070] text-xs flex items-center gap-1 justify-end">{t("newsUI.next")} <ArrowRight size={12} /></span>
                 <span className="font-['Cormorant_Garamond'] text-[#2c1a08] text-lg font-medium leading-snug">{next.title}</span>
               </span>
             </Link>
@@ -181,7 +195,7 @@ export default function NewsDetail() {
         <div className="mt-8 text-center">
           <Link href="/teachings">
             <span className="inline-flex items-center gap-2 border border-[#b8892a]/40 text-[#b8892a] hover:bg-[#b8892a]/5 text-sm px-6 py-2.5 rounded-full transition-colors cursor-pointer">
-              <ArrowLeft size={13} /> All Teachings & Updates
+              <ArrowLeft size={13} /> {t("newsUI.allTeachingsAndUpdates")}
             </span>
           </Link>
         </div>

@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 export default function HeroSection() {
+  const { t } = useTranslation();
   const scrollToNext = () => {
     const nextSection = document.getElementById("foundation");
     if (nextSection) {
@@ -32,7 +34,7 @@ export default function HeroSection() {
         >
           <div className="w-12 h-1 bg-primary/40 mx-auto mb-8 rounded-full"></div>
           <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-medium tracking-tight text-foreground mb-6" data-testid="hero-heading">
-            About the Academy
+            {t("sharedUI.hero.title")}
           </h1>
         </motion.div>
 
@@ -43,7 +45,7 @@ export default function HeroSection() {
           className="text-xl md:text-2xl text-muted-foreground font-light mb-12"
           data-testid="hero-subheading"
         >
-          Holistic Living and Inner Awakening
+          {t("sharedUI.hero.subtitle")}
         </motion.p>
 
         <motion.div
@@ -58,7 +60,7 @@ export default function HeroSection() {
             className="rounded-full px-8 py-6 text-lg border-primary/20 hover:bg-primary/5 hover:text-primary transition-all duration-300 font-serif"
             data-testid="button-explore"
           >
-            Explore <ArrowDown className="ml-2 h-5 w-5" />
+            {t("sharedUI.hero.explore")} <ArrowDown className="ml-2 h-5 w-5" />
           </Button>
         </motion.div>
       </div>

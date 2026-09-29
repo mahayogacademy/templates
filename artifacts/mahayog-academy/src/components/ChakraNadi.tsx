@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const CHAKRA_Y = [460, 390, 320, 250, 180, 110, 40];
 const CX = 100;
@@ -50,8 +51,13 @@ const SNAKE_CY     = CHAKRA_Y[0] + 48;
 const snakePath    = kundaliniSpiralPath(CX, SNAKE_CY);
 
 export default function ChakraNadi() {
+  const { t } = useTranslation();
   const [hovered, setHovered] = useState<number | null>(null);
   const active = hovered !== null ? chakras[hovered] : null;
+  const chakraLabels = t("miscUI.chakra.labels", { returnObjects: true }) as string[];
+  const chakraElements = t("miscUI.chakra.elements", { returnObjects: true }) as string[];
+  const chakraQualities = t("miscUI.chakra.qualities", { returnObjects: true }) as string[];
+  const nadiLegend = t("miscUI.chakra.nadiLegend", { returnObjects: true }) as { name: string; sub: string; desc: string }[];
 
   return (
     <section id="inner-cosmos" className="py-24 px-6 relative overflow-hidden" style={{ background: "#f6f0e8" }}>
@@ -90,14 +96,14 @@ export default function ChakraNadi() {
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-4 mb-5">
             <div className="h-px w-10 bg-[#b8892a]/40" />
-            <span className="uppercase tracking-[0.3em] text-xs text-[#b8892a] font-medium">The Inner Cosmos</span>
+            <span className="uppercase tracking-[0.3em] text-xs text-[#b8892a] font-medium">{t("miscUI.chakra.eyebrow")}</span>
             <div className="h-px w-10 bg-[#b8892a]/40" />
           </div>
           <h2 className="font-['Cormorant_Garamond'] text-4xl md:text-5xl font-light text-[#2e2820] leading-tight mb-3">
-            The Sacred Architecture Within
+            {t("miscUI.chakra.heading")}
           </h2>
           <p className="text-sm text-[#6a6058] tracking-[0.04em]">
-            Seven Energy Centers &nbsp;·&nbsp; 72,000 Energy Channels &nbsp;·&nbsp; One Awakening
+            {t("miscUI.chakra.subtitle")}
           </p>
         </div>
 
@@ -126,7 +132,7 @@ export default function ChakraNadi() {
                       }} />
                     <div>
                       <p className="font-['Cormorant_Garamond'] text-2xl text-[#2e2820] leading-tight">{active.name}</p>
-                      <p className="uppercase tracking-[0.2em] text-[10px] text-[#9a8070] font-medium">{active.english}</p>
+                      <p className="uppercase tracking-[0.2em] text-[10px] text-[#9a8070] font-medium">{chakraLabels[hovered!]}</p>
                     </div>
                   </div>
                   <p className="font-['Cormorant_Garamond'] text-2xl leading-tight" style={{ color: active.color }}>
@@ -134,20 +140,20 @@ export default function ChakraNadi() {
                   </p>
                 </div>
                 <div className="h-px mb-5" style={{ background: `${active.color}25` }} />
-                <p className="uppercase tracking-[0.22em] text-[10px] text-[#9a8070] font-medium mb-1">Element</p>
-                <p className="font-['Cormorant_Garamond'] text-2xl text-[#2e2820] mb-5 leading-tight">{active.element}</p>
-                <p className="uppercase tracking-[0.22em] text-[10px] text-[#9a8070] font-medium mb-1">Qualities</p>
-                <p className="font-['Cormorant_Garamond'] text-2xl text-[#2e2820] leading-snug">{active.quality}</p>
+                <p className="uppercase tracking-[0.22em] text-[10px] text-[#9a8070] font-medium mb-1">{t("miscUI.chakra.element")}</p>
+                <p className="font-['Cormorant_Garamond'] text-2xl text-[#2e2820] mb-5 leading-tight">{chakraElements[hovered!]}</p>
+                <p className="uppercase tracking-[0.22em] text-[10px] text-[#9a8070] font-medium mb-1">{t("miscUI.chakra.qualitiesLabel")}</p>
+                <p className="font-['Cormorant_Garamond'] text-2xl text-[#2e2820] leading-snug">{chakraQualities[hovered!]}</p>
               </div>
             ) : (
               <div className="w-full">
-                <p className="uppercase tracking-[0.3em] text-xs text-[#b8892a] font-medium mb-5">Explore</p>
+                <p className="uppercase tracking-[0.3em] text-xs text-[#b8892a] font-medium mb-5">{t("miscUI.chakra.explore")}</p>
                 <p className="font-['Cormorant_Garamond'] italic text-3xl text-[#3d3020] leading-relaxed mb-5">
-                  Hover over a chakra orb to reveal its sacred details.
+                  {t("miscUI.chakra.explorePrompt")}
                 </p>
                 <div className="h-px w-9 bg-[#b8892a]/40 mb-5" />
                 <p className="text-base text-[#5a5248] leading-loose">
-                  Each energy centre governs a different dimension of our physical, emotional, and spiritual experience. Through Mahayog, all seven are awakened and illuminated.
+                  {t("miscUI.chakra.exploreDescription")}
                 </p>
               </div>
             )}
@@ -249,7 +255,7 @@ export default function ChakraNadi() {
                     <text x={CX + 34} y={cy + 11} fontSize={9}
                       fill={isHov ? c.color : "#9a8070"}
                       fontFamily="'Inter', sans-serif" letterSpacing="0.14em">
-                      {c.english.toUpperCase()}
+                      {chakraLabels[i].toUpperCase()}
                     </text>
                   </g>
                 );
@@ -260,13 +266,13 @@ export default function ChakraNadi() {
           {/* RIGHT — nadi legend */}
           <div style={{ width: 200, flexShrink: 0 }}>
             {[
-              { stroke: "2px solid #74b9ff",  name: "Ida Nadi",     sub: "Lunar · Left",      desc: "Cooling, feminine force — governs the mind, emotions, and inner stillness." },
-              { stroke: "2px dashed #c8a96e", name: "Sushumna",     sub: "Central · Supreme", desc: "The path of Kundalini's ascent — channel of liberation and divine union." },
-              { stroke: "2px solid #fdcb6e",  name: "Pingala Nadi", sub: "Solar · Right",     desc: "Warming, masculine force — governs vitality, action, and transformation." },
-            ].map(n => (
+              { stroke: "2px solid #74b9ff", legend: nadiLegend[0] },
+              { stroke: "2px dashed #c8a96e", legend: nadiLegend[1] },
+              { stroke: "2px solid #fdcb6e", legend: nadiLegend[2] },
+            ].map(({ stroke, legend: n }) => (
               <div key={n.name} className="mb-6 pt-4 border-t border-[#b8892a]/20">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <div style={{ width: 24, height: 0, border: n.stroke, borderTopWidth: 2, flexShrink: 0 }} />
+                   <div style={{ width: 24, height: 0, border: stroke, borderTopWidth: 2, flexShrink: 0 }} />
                   <p className="font-['Cormorant_Garamond'] text-lg text-[#2e2820] leading-none">{n.name}</p>
                 </div>
                 <p className="uppercase tracking-[0.18em] text-[10px] text-[#b8892a] font-medium mb-1.5">{n.sub}</p>
@@ -296,7 +302,7 @@ export default function ChakraNadi() {
                     }} />
                   <div>
                     <p className="font-['Cormorant_Garamond'] text-xl text-[#2e2820] leading-tight">{c.name}</p>
-                    <p className="uppercase tracking-[0.18em] text-[10px] text-[#9a8070] font-medium">{c.english}</p>
+                    <p className="uppercase tracking-[0.18em] text-[10px] text-[#9a8070] font-medium">{chakraLabels[i]}</p>
                   </div>
                 </div>
                 <p className="font-['Cormorant_Garamond'] text-xl leading-tight" style={{ color: c.color }}>{c.sanskrit}</p>
@@ -304,12 +310,12 @@ export default function ChakraNadi() {
               {hovered === i && (
                 <div className="mt-4 pt-4 space-y-3" style={{ borderTop: `1px solid ${c.color}25` }}>
                   <div>
-                    <p className="uppercase tracking-[0.22em] text-[10px] text-[#9a8070] font-medium mb-1">Element</p>
-                    <p className="font-['Cormorant_Garamond'] text-xl text-[#2e2820]">{c.element}</p>
+                    <p className="uppercase tracking-[0.22em] text-[10px] text-[#9a8070] font-medium mb-1">{t("miscUI.chakra.element")}</p>
+                    <p className="font-['Cormorant_Garamond'] text-xl text-[#2e2820]">{chakraElements[i]}</p>
                   </div>
                   <div>
-                    <p className="uppercase tracking-[0.22em] text-[10px] text-[#9a8070] font-medium mb-1">Qualities</p>
-                    <p className="font-['Cormorant_Garamond'] text-xl text-[#2e2820]">{c.quality}</p>
+                    <p className="uppercase tracking-[0.22em] text-[10px] text-[#9a8070] font-medium mb-1">{t("miscUI.chakra.qualitiesLabel")}</p>
+                    <p className="font-['Cormorant_Garamond'] text-xl text-[#2e2820]">{chakraQualities[i]}</p>
                   </div>
                 </div>
               )}
@@ -325,8 +331,8 @@ export default function ChakraNadi() {
             <div className="h-px w-12 bg-[#b8892a]/30" />
           </div>
           <p className="text-sm text-[#5a5248] leading-loose tracking-wide">
-            Through Shaktipat initiation, Kundalini rises through the Sushumna,<br className="hidden md:block" />
-            purifying all 72,000 nadis and illuminating each energy centre.
+            {t("miscUI.chakra.bottomLineLead")}<br className="hidden md:block" />
+            {t("miscUI.chakra.bottomLineContinuation")}
           </p>
         </div>
 

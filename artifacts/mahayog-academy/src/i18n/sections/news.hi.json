@@ -1,0 +1,11 @@
+{
+  "newsUI": {
+    "news": "समाचार",
+    "notFound": "लेख नहीं मिला",
+    "backToTeachings": "शिक्षाओं पर वापस जाएँ",
+    "originallyReportedIn": "मूल समाचार प्रकाशित हुआ था:",
+    "previous": "पिछला",
+    "next": "अगला",
+    "allTeachingsAndUpdates": "सभी शिक्षाएँ और अपडेट"
+  }
+}

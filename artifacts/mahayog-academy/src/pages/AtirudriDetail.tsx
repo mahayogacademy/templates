@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const b = import.meta.env.BASE_URL;
 
@@ -22,6 +23,7 @@ const GALLERY = [
 ];
 
 export default function AtirudriDetail() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-[#faf9f6] font-['Inter']">
       <Nav />
@@ -31,7 +33,7 @@ export default function AtirudriDetail() {
         <div className="absolute inset-0">
           <img
             src={`${b}images/atirudri-hero.png`}
-            alt="Pashupatinath Temple, Kathmandu"
+            alt={t("eventAUI.atirudri.alt.templeKathmandu")}
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a0f05]/70 via-[#2c1a08]/40 to-[#faf9f6]" />
@@ -44,12 +46,12 @@ export default function AtirudriDetail() {
             </svg>
             <div className="h-px w-10 bg-[#e8c56a]/60" />
           </div>
-          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Pashupatinath, Kathmandu · July 2022</p>
+          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventAUI.atirudri.heroLocation")}</p>
           <h1 className="font-['Cormorant_Garamond'] text-5xl md:text-6xl font-light text-white leading-tight">
-            Atirudra Mahayagya
+            {t("eventAUI.atirudri.title")}
           </h1>
           <p className="text-[#f0e4c8] text-base tracking-widest uppercase font-light mt-4">
-            The Ultimate Destroyer of Sorrow at Pashupatinath
+            {t("eventAUI.atirudri.subtitle")}
           </p>
         </div>
       </section>
@@ -60,7 +62,7 @@ export default function AtirudriDetail() {
           <Link href="/events">
             <span className="inline-flex items-center gap-2 text-sm text-[#7a6e5a] hover:text-[#b8892a] transition-colors cursor-pointer font-medium">
               <ArrowLeft size={15} />
-              Back to Events
+              {t("eventAUI.common.backToEvents")}
             </span>
           </Link>
         </div>
@@ -70,10 +72,10 @@ export default function AtirudriDetail() {
       <section className="bg-[#1a0c03] py-10 px-6">
         <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { value: "9", label: "Days of Ceremony" },
-            { value: "14,641", label: "Rudri Hymn Cycles" },
-            { value: "18–26 July", label: "2022" },
-            { value: "First Ever", label: "at Pashupatinath" },
+            { value: "9", label: t("eventAUI.atirudri.stats.days") },
+            { value: "14,641", label: t("eventAUI.atirudri.stats.cycles") },
+            { value: t("eventAUI.atirudri.stats.dateRange"), label: t("eventAUI.atirudri.stats.year") },
+            { value: t("eventAUI.atirudri.stats.first"), label: t("eventAUI.atirudri.stats.site") },
           ].map(({ value, label }) => (
             <div key={label}>
               <p className="font-['Cormorant_Garamond'] text-3xl md:text-4xl text-[#e8c56a] font-light whitespace-nowrap">{value}</p>
@@ -88,24 +90,24 @@ export default function AtirudriDetail() {
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px flex-1 bg-[#e8dece]" />
-            <p className="text-xs uppercase tracking-[0.3em] text-[#b8892a] font-medium whitespace-nowrap">The Context</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-[#b8892a] font-medium whitespace-nowrap">{t("eventAUI.atirudri.context.eyebrow")}</p>
             <div className="h-px flex-1 bg-[#e8dece]" />
           </div>
           <h2 className="font-['Cormorant_Garamond'] text-3xl md:text-4xl font-light text-[#2c1a08] leading-snug mb-8 text-center">
-            A World in Rudrakop
+            {t("eventAUI.atirudri.context.title")}
           </h2>
           <div className="space-y-5 text-[#4a3f32] text-base leading-[1.9]">
             <p>
-              The Vedic tradition describes the universe as threefold: Sattvic, Rajasic, and Tamasic. When the Tamasic quality becomes disturbed through collective human violence, greed, spiritual neglect, and the accumulation of negative karma, harmful vibrations pervade the atmosphere, the waters, and the earth itself. The rishi-munis called this state <em>Rudrakop</em>, the arousal of Rudra's wrath.
+              {t("eventAUI.atirudri.context.p1")}
             </p>
             <p>
-              The consequences of Rudrakop manifest across every dimension of existence: as mental afflictions (grief, hatred, fear, jealousy, ego, and anger) and as physical catastrophe: pandemics, earthquakes, floods, wars, poverty, and global instability. In 2022, the world was experiencing all of these simultaneously: the wounds of the COVID pandemic, devastating conflicts, and an accelerating breakdown of natural and social order.
+              {t("eventAUI.atirudri.context.p2")}
             </p>
             <p>
-              The ancient rishis also preserved the remedy: the worship of Lord Rudra. Performing sacred abhishekam of the Shiva lingam according to Vedic ordinance draws the Tamasic vibrations that pervade the atmosphere and counterbalances them, causing positive vibrations to prevail across the universe. Among all forms of Shiva worship, the most powerful is the Atirudra Mahayagya.
+              {t("eventAUI.atirudri.context.p3")}
             </p>
             <p className="text-[#6a5c48] italic border-l-2 border-[#b8892a]/40 pl-4">
-              As our rishi-munis realised: when Tamasic nature is disturbed, only Rudra can restore balance, for Rudra is the Tamasic form of supreme consciousness itself, the force that dissolves what must be dissolved and purifies what must be purified.
+              {t("eventAUI.atirudri.context.quote")}
             </p>
           </div>
         </div>
@@ -116,26 +118,26 @@ export default function AtirudriDetail() {
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-[#b8892a] font-medium mb-4">The Highest Shiva Worship</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-[#b8892a] font-medium mb-4">{t("eventAUI.atirudri.definition.eyebrow")}</p>
               <h2 className="font-['Cormorant_Garamond'] text-3xl md:text-4xl font-light text-[#2c1a08] leading-snug mb-6">
-                What is <em>Atirudra</em>?
+                {t("eventAUI.atirudri.definition.title")}
               </h2>
               <div className="space-y-4 text-[#4a3f32] text-base leading-[1.9]">
                 <p>
-                  <em>Ati</em> means ultimate or supreme. <em>Rudra</em> means the destroyer of sorrow. Atirudra is therefore the ultimate destroyer of sorrow, the highest and most powerful form of collective worship that can be offered to Lord Shiva within the Vedic tradition.
+                  {t("eventAUI.atirudri.definition.p1")}
                 </p>
                 <p>
-                  At the heart of the Atirudra is the <em>Abhisheka</em>, the continuous ceremonial pouring of sacred substances over the Shiva lingam while trained Vedic pandits recite the <em>Shri Rudraprashanam</em> without interruption. Each complete cycle of the Rudraprashanam is called one Rudram. The Atirudra Mahayagya involves 14,641 recitations of the Rudram, a number that is 11 raised to the power of 4, held in the Vedic tradition as supremely auspicious.
+                  {t("eventAUI.atirudri.definition.p2")}
                 </p>
                 <p>
-                  This ceremony brings about soul welfare for all participants, works toward the ending of global crises, and generates a field of sacred energy that enhances compassion and builds a sense of universal kinship across all human beings.
+                  {t("eventAUI.atirudri.definition.p3")}
                 </p>
               </div>
             </div>
             <div className="rounded-2xl overflow-hidden shadow-2xl">
               <img
                 src={`${b}images/atirudri-shivalingam.jpg`}
-                alt="The sacred Shiva lingam adorned with marigolds and naga cobra at the Atirudra Mahayagya"
+                alt={t("eventAUI.atirudri.alt.shivalingam")}
                 className="w-full object-cover"
               />
             </div>
@@ -151,7 +153,7 @@ export default function AtirudriDetail() {
               <div className="rounded-2xl overflow-hidden shadow-xl aspect-video">
                 <img
                   src={`${b}images/atirudri-hero.png`}
-                  alt="Pashupatinath Temple on the Bagmati River, Kathmandu"
+                  alt={t("eventAUI.atirudri.alt.bagmatiTemple")}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -159,30 +161,30 @@ export default function AtirudriDetail() {
                 <div className="rounded-2xl overflow-hidden shadow-lg aspect-[4/3]">
                   <img
                     src={`${b}images/atirudri-pashupati-2.png`}
-                    alt="Devotees performing puja in the Pashupatinath courtyard"
+                    alt={t("eventAUI.atirudri.alt.puja")}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   />
                 </div>
                 <div className="rounded-2xl overflow-hidden shadow-lg aspect-[4/3]">
                   <img
                     src={`${b}images/atirudri-pashupati-3.png`}
-                    alt="Evening aarti on the Bagmati River ghats"
+                    alt={t("eventAUI.atirudri.alt.aarti")}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   />
                 </div>
               </div>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-[#b8892a] font-medium mb-4">The Sacred Site</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-[#b8892a] font-medium mb-4">{t("eventAUI.atirudri.site.eyebrow")}</p>
               <h2 className="font-['Cormorant_Garamond'] text-3xl md:text-4xl font-light text-[#2c1a08] leading-snug mb-6">
-                Pashupatinath Temple, Kathmandu
+                {t("eventAUI.atirudri.site.title")}
               </h2>
               <div className="space-y-4 text-[#4a3f32] text-base leading-[1.9]">
                 <p>
-                  Pashupatinath (Lord Shiva in his form as the Protector of All Living Beings) is one of the most sacred Hindu temples on earth. Situated in Kathmandu on the banks of the holy Bagmati River, the temple is considered the protector of the universe and the guardian deity of Nepal. It is a UNESCO World Heritage Site and draws millions of pilgrims each year.
+                  {t("eventAUI.atirudri.site.p1")}
                 </p>
                 <p>
-                  The Atirudra Mahayagya of 2022 was conducted for the first time in Pashupatinath Temple premises, based on available historical records; making the event a landmark moment not only for Nepal but for the entire Vedic world. Under the leadership of His Holiness Jagadguru Mahayogi Siddhababa, the nine-day ceremony unfolded within the sanctified precincts of this ancient temple from July 18 to July 26, 2022.
+                  {t("eventAUI.atirudri.site.p2")}
                 </p>
               </div>
             </div>
@@ -194,12 +196,12 @@ export default function AtirudriDetail() {
       <section className="bg-[#f4ede0] py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <p className="text-xs uppercase tracking-[0.3em] text-[#b8892a] font-medium mb-3">The Nine-Day Programme</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-[#b8892a] font-medium mb-3">{t("eventAUI.atirudri.program.eyebrow")}</p>
             <h2 className="font-['Cormorant_Garamond'] text-3xl md:text-4xl font-light text-[#2c1a08] leading-snug">
-              What Took Place
+              {t("eventAUI.atirudri.program.title")}
             </h2>
             <p className="text-[#6a5c48] text-base mt-4 max-w-xl mx-auto leading-relaxed">
-              Each of the nine days from 8 AM to 4 PM included a continuous interlocking programme of sacred ritual, recitation, and ceremony.
+              {t("eventAUI.atirudri.program.description")}
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -209,8 +211,8 @@ export default function AtirudriDetail() {
                   <span className="font-['Cormorant_Garamond'] text-sm text-[#b8892a] font-semibold">{i + 1}</span>
                 </div>
                 <div>
-                  <h3 className="font-['Cormorant_Garamond'] text-lg text-[#2c1a08] font-light mb-2 leading-snug">{title}</h3>
-                  <p className="text-[#6a5c48] text-sm leading-relaxed">{desc}</p>
+                  <h3 className="font-['Cormorant_Garamond'] text-lg text-[#2c1a08] font-light mb-2 leading-snug">{t(`eventAUI.atirudri.program.items.${i}.title`)}</h3>
+                  <p className="text-[#6a5c48] text-sm leading-relaxed">{t(`eventAUI.atirudri.program.items.${i}.desc`)}</p>
                 </div>
               </div>
             ))}
@@ -222,20 +224,20 @@ export default function AtirudriDetail() {
       <section className="bg-[#faf9f6] py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <p className="text-xs uppercase tracking-[0.3em] text-[#b8892a] font-medium mb-3">From the Ceremony</p>
+            <p className="text-xs uppercase tracking-[0.3em] text-[#b8892a] font-medium mb-3">{t("eventAUI.atirudri.gallery.eyebrow")}</p>
             <h2 className="font-['Cormorant_Garamond'] text-3xl md:text-4xl font-light text-[#2c1a08] leading-snug">
-              Nine Days at Pashupatinath
+              {t("eventAUI.atirudri.gallery.title")}
             </h2>
             <p className="text-[#6a5c48] text-base mt-4 max-w-xl mx-auto leading-relaxed">
-              Photographs from the Atirudra Mahayagya, July 18–26, 2022.
+              {t("eventAUI.atirudri.gallery.description")}
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {GALLERY.map(({ src, alt }) => (
+            {GALLERY.map(({ src }, i) => (
               <div key={src} className="rounded-2xl overflow-hidden shadow-lg group aspect-[4/3]">
                 <img
                   src={`${b}images/${src}`}
-                  alt={alt}
+                  alt={t(`eventAUI.atirudri.gallery.alt.${i}`)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -256,9 +258,9 @@ export default function AtirudriDetail() {
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <div className="w-12 h-px bg-[#b8892a]/70 mx-auto mb-8" />
           <p className="font-['Cormorant_Garamond'] text-2xl md:text-3xl text-[#f0e8d8] font-light italic leading-relaxed mb-8">
-            "Through the power of Rudra worship performed with precision, devotion, and collective intention, the Tamasic forces that cloud the world can be dissolved. What remains is the luminous Sattvic quality: compassion, unity, and the recognition that all beings belong to one family."
+            {t("eventAUI.atirudri.quote")}
           </p>
-          <p className="text-xs uppercase tracking-[0.3em] text-[#e8c56a] font-medium mb-8">Jagadguru Mahayogi Siddhababa</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-[#e8c56a] font-medium mb-8">{t("eventAUI.common.siddhababa")}</p>
           <div className="w-12 h-px bg-[#b8892a]/70 mx-auto" />
         </div>
       </section>
@@ -269,11 +271,11 @@ export default function AtirudriDetail() {
           <Link href="/events#historic"
             className="inline-flex items-center gap-2 text-sm text-[#8a7860] hover:text-[#b8892a] transition-colors">
             <ArrowLeft size={14} />
-            All Historic Events
+            {t("eventAUI.common.allHistoricEvents")}
           </Link>
           <Link href="/events/historic/ramarchan-mahayagya"
             className="sm:ml-auto inline-flex items-center gap-2 text-sm text-[#8a7860] hover:text-[#b8892a] transition-colors">
-            Next: Ramarchan Mahayagya
+            {t("eventAUI.atirudri.next")}
             <ArrowRight size={14} />
           </Link>
         </div>

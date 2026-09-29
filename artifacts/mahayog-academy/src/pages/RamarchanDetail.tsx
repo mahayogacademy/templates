@@ -1,23 +1,25 @@
 import Nav from "@/components/Nav";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const b = import.meta.env.BASE_URL;
 
 const PLAYLISTS = [
   {
     id: "PLVoaXKRxO25o_ttbnjnFnxUmuXJ6QB350",
-    title: "108 Ramarchan Mahayagya: Ceremony Recordings",
-    desc: "Full recordings from the ceremony days: Ram Naam Sankirtan, Ramcharitmanas Path, and the sacred fire offerings.",
+    titleKey: "playlist0Title",
+    descKey: "playlist0Desc",
   },
   {
     id: "PLVoaXKRxO25p2flnb8Hql_iGwfEv7eFBk",
-    title: "Satsang & Teachings: Shri Ram Series",
-    desc: "Teachings and discourses by Jagadguru Mahayogi Siddhababa on the life and dharma of Bhagwan Shri Ram, offered during the Mahayagya.",
+    titleKey: "playlist1Title",
+    descKey: "playlist1Desc",
   },
 ];
 
 export default function RamarchanDetail() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-[#faf9f6] font-['Inter']">
       <Nav />
@@ -27,7 +29,7 @@ export default function RamarchanDetail() {
         <div className="absolute inset-0">
           <img
             src={`${b}images/ramarchan-mahayagya.jpg`}
-            alt="108 Ramarchan Mahayagya, collective offering to Bhagwan Shri Ram"
+            alt={t("eventBUI.ramarchan.heroAlt")}
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a0803]/75 via-[#2c1205]/45 to-[#faf9f6]" />
@@ -40,12 +42,12 @@ export default function RamarchanDetail() {
             </svg>
             <div className="h-px w-10 bg-[#e8c56a]/60" />
           </div>
-          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Nepal · 2023</p>
+          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventBUI.ramarchan.heroDate")}</p>
           <h1 className="font-['Cormorant_Garamond'] text-5xl md:text-6xl font-light text-white leading-tight">
-            108 Ramarchan Mahayagya
+            {t("eventBUI.ramarchan.title")}
           </h1>
           <p className="text-[#f0e4c8] text-base tracking-widest uppercase font-light mt-4">
-            The Complete Worship of Lord Ram
+            {t("eventBUI.ramarchan.subtitle")}
           </p>
         </div>
       </section>
@@ -55,7 +57,7 @@ export default function RamarchanDetail() {
         <div className="max-w-5xl mx-auto px-6 py-4">
           <Link href="/events" className="inline-flex items-center gap-2 text-sm text-[#b8892a] hover:text-[#9a6f1e] transition-colors font-medium">
             <ArrowLeft size={15} />
-            Back to Events
+            {t("eventBUI.common.backEvents")}
           </Link>
         </div>
       </div>
@@ -64,10 +66,10 @@ export default function RamarchanDetail() {
       <section className="bg-[#1a0c03] py-10 px-6">
         <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
-            { value: "108", label: "Complete Ramarchans" },
-            { value: "Full Day", label: "for each Ramarchan" },
-            { value: "2023", label: "Year of the Mahayagya" },
-            { value: "Chaturmas", label: "season of the Mahayagya" },
+            { value: "108", label: t("eventBUI.ramarchan.stat0") },
+            { value: t("eventBUI.ramarchan.fullDay"), label: t("eventBUI.ramarchan.stat1") },
+            { value: "2023", label: t("eventBUI.ramarchan.stat2") },
+            { value: "Chaturmas", label: t("eventBUI.ramarchan.stat3") },
           ].map(({ value, label }) => (
             <div key={label}>
               <p className="font-['Cormorant_Garamond'] text-3xl md:text-4xl text-[#e8c56a] font-light">{value}</p>
@@ -81,26 +83,26 @@ export default function RamarchanDetail() {
       <section className="py-20 px-6 bg-[#faf9f6]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">The Context</p>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventBUI.ramarchan.contextEyebrow")}</p>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto" />
           </div>
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                During Chaturmas in 2023, Jagadguru Mahayogi Siddhababa convened the 108 Ramarchan Mahayagya, a collective offering of 108 complete, full-day Ramarchan ceremonies to Bhagwan Shri Ram and Sita Mata.
+                {t("eventBUI.ramarchan.context0")}
               </p>
               <p>
-                <em>Ramarchan</em> is a complete Vedic worship that honours the wider divine family before culminating in the invocation of Shri Sita Ram. Each ceremony unfolds over a full day through mantra, offerings, prayer, and the sharing of prasad. Completing 108 such ceremonies during Chaturmas was an act of collective devotion for the welfare of all beings.
+                {t("eventBUI.ramarchan.context1")}
               </p>
               <p>
-                The ceremony drew Vedic scholars, devoted seekers, and community members from across Nepal, India, and the Academy's international centres, united in a single current of bhakti, offering all to the Maryada Purushottam, the Supreme Ideal of Dharma.
+                {t("eventBUI.ramarchan.context2")}
               </p>
             </div>
             <div className="bg-[#f4ede0] rounded-2xl p-8 border border-[#e8dece]">
               <p className="font-['Cormorant_Garamond'] text-2xl text-[#5c3d1e] italic leading-snug mb-4">
-                "Bhagwan Shri Ram is not merely a historical figure; he is the living ideal of the fully human and the fully divine, the one whose name alone is liberation."
+                {t("eventBUI.ramarchan.contextQuote")}
               </p>
-              <p className="text-[#9a8f84] text-sm">Jagadguru Mahayogi Siddhababa</p>
+              <p className="text-[#9a8f84] text-sm">{t("eventBUI.common.guruName")}</p>
             </div>
           </div>
         </div>
@@ -110,37 +112,37 @@ export default function RamarchanDetail() {
       <section className="py-20 px-6 bg-[#f4ede0]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">The Practice</p>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">What is Ramarchan?</h2>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventBUI.ramarchan.practiceEyebrow")}</p>
+            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">{t("eventBUI.ramarchan.whatRamarchan")}</h2>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
           </div>
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div className="space-y-5 text-[#4a3f35] text-base leading-relaxed">
               <p>
-                <em>Archan</em> (from the Sanskrit <em>arc</em>, meaning "to praise" or "to honour") is worship through offerings and the recitation of divine names. In Ramarchan, worship begins by honouring the guardians of the directions, sages, Vastu deities, planets, celestial beings, and the 33 koti devatas, before culminating in the invocation of Shri Sita Ram.
+                {t("eventBUI.ramarchan.practice0")}
               </p>
               <p>
-                A complete Ramarchan takes a full day. Mantra, flower offerings, sanctified materials, and the participation of devotees bring the worship together. Offerings made first to Shri Sita Ram and then to Hanuman Ji become Mahaprasad, shared generously with all.
+                {t("eventBUI.ramarchan.practice1")}
               </p>
               <p>
-                The tradition tells of Parvati asking Shiva for a path that serves the welfare of the world; Shiva reveals Ramarchan as a practice of devotion and compassion. Another account tells of Brahma receiving guidance to perform Ramarchan before beginning creation.
+                {t("eventBUI.ramarchan.practice2")}
               </p>
               <p>
-                Performed for <em>lok kalyan</em>, the welfare of all beings, Ramarchan is a prayer for peace, the removal of obstacles, and inner transformation. The spiritual merit of one Ramarchan is traditionally regarded as equivalent to that of more than 1,000 Ashwamedha Yagyas.
+                {t("eventBUI.ramarchan.practice3")}
               </p>
             </div>
             <div className="space-y-4">
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
-                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Worship</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">The divine family of creation is honoured first, with the ceremony culminating in worship of Shri Sita Ram.</p>
+                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">{t("eventBUI.ramarchan.fact0Title")}</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">{t("eventBUI.ramarchan.fact0")}</p>
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
-                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Number</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">108 is a sacred number in Vedic practice, familiar from the beads of a mala. This Mahayagya brought together 108 full-day Ramarchans during Chaturmas.</p>
+                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">{t("eventBUI.ramarchan.fact1Title")}</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">{t("eventBUI.ramarchan.fact1")}</p>
               </div>
               <div className="bg-[#faf9f6] rounded-xl border border-[#e8dece] p-5">
-                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">The Prasad</p>
-                <p className="text-[#3a2f28] text-sm leading-relaxed">Sharing prasad with all is a central tenet of Ramarchan. After offerings are made to Shri Sita Ram and Hanuman Ji, the Mahaprasad is distributed generously to everyone.</p>
+                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-semibold mb-1">{t("eventBUI.ramarchan.fact2Title")}</p>
+                <p className="text-[#3a2f28] text-sm leading-relaxed">{t("eventBUI.ramarchan.fact2")}</p>
               </div>
             </div>
           </div>
@@ -151,31 +153,31 @@ export default function RamarchanDetail() {
       <section className="py-20 px-6 bg-[#faf9f6] border-t-4 border-[#d6b77a]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Watch</p>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">Ceremony Recordings</h2>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("eventBUI.ramarchan.watch")}</p>
+            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">{t("eventBUI.ramarchan.recordingsTitle")}</h2>
             <p className="text-[#6a5c48] text-base mt-4 max-w-xl mx-auto leading-relaxed">
-              The complete ceremony recordings and teachings from the 108 Ramarchan Mahayagya, available on the Himalayan Siddha Mahayog YouTube channel.
+              {t("eventBUI.ramarchan.recordingsDescription")}
             </p>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
           </div>
           <div className="space-y-12">
-            {PLAYLISTS.map(({ id, title, desc }) => (
+            {PLAYLISTS.map(({ id, titleKey, descKey }) => (
               <div key={id}>
                 <div className="mb-4">
-                  <h3 className="font-['Cormorant_Garamond'] text-2xl text-[#2c1a08] font-light">{title}</h3>
-                  <p className="text-[#6a5c48] text-sm mt-1 leading-relaxed">{desc}</p>
+                  <h3 className="font-['Cormorant_Garamond'] text-2xl text-[#2c1a08] font-light">{t(`eventBUI.ramarchan.${titleKey}`)}</h3>
+                  <p className="text-[#6a5c48] text-sm mt-1 leading-relaxed">{t(`eventBUI.ramarchan.${descKey}`)}</p>
                 </div>
                 <div className="rounded-2xl overflow-hidden shadow-xl border border-[#e8dece] aspect-video w-full">
                   <iframe
                     src={`https://www.youtube.com/embed/videoseries?list=${id}`}
-                    title={title}
+                    title={t(`eventBUI.ramarchan.${titleKey}`)}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                     className="w-full h-full"
                   />
                 </div>
                 <p className="text-[#9a8f84] text-xs mt-2 text-right uppercase tracking-[0.15em]">
-                  Himalayan Siddha Mahayog · YouTube Channel
+                  {t("eventBUI.ramarchan.youtubeChannel")}
                 </p>
               </div>
             ))}
@@ -199,9 +201,9 @@ export default function RamarchanDetail() {
             <path d="M12 2C12 2 15 9 22 12C22 12 15 15 12 22C12 22 9 15 2 12C2 12 9 9 12 2Z" stroke="#e8c56a" strokeWidth="1.2" fill="none"/>
           </svg>
           <blockquote className="font-['Cormorant_Garamond'] text-3xl md:text-4xl text-white font-light italic leading-snug mb-6">
-            "Those who participated in the 108 Ramarchan Mahayagya carried home not merely memories, but a tangible shift in their inner state, the fruit of days spent in the current of sacred intention, mantra, and the Guru's grace."
+            {t("eventBUI.ramarchan.closingQuote")}
           </blockquote>
-          <p className="text-[#e8c56a] text-sm tracking-widest uppercase">Mahayogi Siddhababa Spiritual Academy</p>
+          <p className="text-[#e8c56a] text-sm tracking-widest uppercase">{t("eventBUI.ramarchan.quoteSource")}</p>
         </div>
       </section>
 
@@ -211,11 +213,11 @@ export default function RamarchanDetail() {
           <Link href="/events#historic"
             className="inline-flex items-center gap-2 text-sm text-[#8a7860] hover:text-[#b8892a] transition-colors">
             <ArrowLeft size={14} />
-            All Historic Events
+            {t("eventBUI.common.historicEvents")}
           </Link>
           <Link href="/events/historic/hanumad-mahayagya"
             className="sm:ml-auto inline-flex items-center gap-2 text-sm text-[#8a7860] hover:text-[#b8892a] transition-colors">
-            Next: Hanumad Mahayagya
+            {t("eventBUI.ramarchan.next")}
             <ArrowRight size={14} />
           </Link>
         </div>

@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { useTranslation } from "react-i18next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { ArrowRight, Mic, Users, Building2, Leaf, Globe, Clock } from "lucide-react";
@@ -6,67 +7,29 @@ import { ArrowRight, Mic, Users, Building2, Leaf, Globe, Clock } from "lucide-re
 const b = import.meta.env.BASE_URL;
 
 const FORMATS = [
-  {
-    icon: Mic,
-    title: "Keynote Talk",
-    duration: "45 – 90 min",
-    desc: "An inspiring address on Vedic wisdom, consciousness, or the science of inner well-being — ideal for conferences, retreats, and large gatherings.",
-  },
-  {
-    icon: Users,
-    title: "Half-Day Workshop",
-    duration: "3 – 4 hours",
-    desc: "An immersive, participatory session combining teaching, guided meditation, and Q&A — suited to yoga studios, wellness centres, and spiritual communities.",
-  },
-  {
-    icon: Globe,
-    title: "Online Session",
-    duration: "Flexible",
-    desc: "Bring the wisdom of the Himalayan tradition to your global audience via Zoom — accessible from anywhere in the world, for groups of any size.",
-  },
-  {
-    icon: Building2,
-    title: "Workplace Programme",
-    duration: "Half or full day",
-    desc: "A tailor-made programme for corporate teams — addressing stress, leadership, focus, and the deeper dimensions of meaningful work.",
-  },
-  {
-    icon: Leaf,
-    title: "Retreat Module",
-    duration: "1 – 3 days",
-    desc: "A dedicated module woven into an existing retreat — deepening the inner dimension of any wellness or spiritual programme.",
-  },
-  {
-    icon: Clock,
-    title: "Ongoing Series",
-    duration: "Weekly / Monthly",
-    desc: "A structured series of sessions over several weeks or months — ideal for communities seeking sustained growth and deepening practice.",
-  },
+  { icon: Mic, key: "keynote" },
+  { icon: Users, key: "workshop" },
+  { icon: Globe, key: "online" },
+  { icon: Building2, key: "workplace" },
+  { icon: Leaf, key: "retreat" },
+  { icon: Clock, key: "series" },
 ];
 
 const TOPICS = [
-  { title: "Himalayan Siddha Mahayog Meditation", tag: "Signature" },
-  { title: "Vedic Philosophy & the Nature of the Self", tag: "" },
-  { title: "Stress, the Mind & the Science of Inner Peace", tag: "Corporate" },
-  { title: "Kundalini, Prana & the Subtle Body", tag: "" },
-  { title: "Dharma — Living with Purpose & Integrity", tag: "" },
-  { title: "Ayurveda & Vedic Approaches to Wellbeing", tag: "" },
-  { title: "Death, Consciousness & the Vedic View of Life", tag: "" },
-  { title: "Guru, Grace & the Path of Spiritual Surrender", tag: "" },
+  { key: "meditation", tag: "signature" },
+  { key: "self", tag: "" },
+  { key: "stress", tag: "corporate" },
+  { key: "kundalini", tag: "" },
+  { key: "dharma", tag: "" },
+  { key: "ayurveda", tag: "" },
+  { key: "death", tag: "" },
+  { key: "guru", tag: "" },
 ];
 
-const WHO = [
-  "Yoga studios & wellness centres",
-  "Universities & educational institutions",
-  "Corporations & professional organisations",
-  "Spiritual communities & meditation groups",
-  "Retreat centres & festival organisers",
-  "Hospitals & healthcare providers",
-  "Faith communities & interfaith forums",
-  "Online platforms & global audiences",
-];
+const WHO = ["yoga", "universities", "corporations", "spiritual", "retreats", "healthcare", "faith", "online"];
 
 export default function CustomTalks() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-[#faf9f6] font-['Inter']">
       <Nav />
@@ -76,7 +39,7 @@ export default function CustomTalks() {
         <div className="absolute inset-0">
           <img
             src={`${b}images/custom-talks-hero.png`}
-            alt="Spiritual talk at Mahayogi Siddhababa Spiritual Academy with audience"
+            alt={t("supportUI.customTalks.images.hero")}
             className="w-full h-full object-cover object-bottom"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a0803]/90 via-[#2c1205]/65 to-[#faf9f6]" />
@@ -89,17 +52,17 @@ export default function CustomTalks() {
             </svg>
             <div className="h-px w-10 bg-[#e8c56a]/60" />
           </div>
-          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Mahayogi Siddhababa Spiritual Academy</p>
+          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("supportUI.customTalks.brand")}</p>
           <h1 className="font-['Cormorant_Garamond'] text-4xl md:text-6xl font-light text-white leading-tight">
-            Custom Talks &amp;<br /><span className="text-[#e8c56a]">Workshops</span>
+            {t("supportUI.customTalks.hero.title")}<br /><span className="text-[#e8c56a]">{t("supportUI.customTalks.hero.emphasis")}</span>
           </h1>
           <p className="text-white text-sm tracking-widest uppercase font-light mt-4">
-            Bringing Vedic Wisdom to Your Community
+            {t("supportUI.customTalks.hero.subtitle")}
           </p>
           <div className="flex items-center justify-center gap-4 mt-8 flex-wrap">
             <Link href="/contact">
               <span className="inline-flex items-center gap-2 bg-[#b8892a] hover:bg-[#9d7422] text-white text-sm px-7 py-3 rounded-full tracking-wider transition-colors duration-200 cursor-pointer">
-                Enquire Now <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                {t("supportUI.customTalks.enquire")} <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </span>
             </Link>
           </div>
@@ -110,33 +73,33 @@ export default function CustomTalks() {
       <section className="py-20 px-6 bg-[#faf9f6]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">About This Offering</p>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("supportUI.customTalks.about.kicker")}</p>
             <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light leading-snug">
-              Ancient Wisdom for the Modern World
+              {t("supportUI.customTalks.about.title")}
             </h2>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
           </div>
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-5 text-[#4a3728] text-base leading-relaxed">
               <p>
-                Jagadguru Mahayogi Siddhababa and the Academy's senior teachers are available to bring the depth of the Vedic tradition to your organisation, community, or event — through talks, workshops, and immersive programmes tailored to your needs.
+                {t("supportUI.customTalks.about.paragraphOne")}
               </p>
               <p>
-                Whether you are seeking an inspiring keynote, a transformative meditation workshop, or a sustained series on Vedic philosophy, we offer a thoughtful, authentic experience drawn from a living lineage of Himalayan wisdom.
+                {t("supportUI.customTalks.about.paragraphTwo")}
               </p>
               <p>
-                Each programme is designed in close consultation with you — honouring the unique context, audience, and intention of your gathering.
+                {t("supportUI.customTalks.about.paragraphThree")}
               </p>
               <Link href="/contact">
                 <span className="inline-flex items-center gap-2 border border-[#b8892a]/40 text-[#b8892a] hover:bg-[#b8892a]/8 text-sm font-medium px-6 py-3 rounded-full transition-colors cursor-pointer mt-2">
-                  Discuss Your Programme <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                  {t("supportUI.customTalks.about.button")} <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                 </span>
               </Link>
             </div>
             <div className="rounded-3xl overflow-hidden shadow-md border border-[#e8dece]">
               <img
                 src={`${b}images/custom-talks-workshop.png`}
-                alt="Intimate meditation workshop with a small group"
+                alt={t("supportUI.customTalks.images.workshop")}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -148,28 +111,28 @@ export default function CustomTalks() {
       <section className="py-20 px-6 bg-[#f4ede0]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Subject Areas</p>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">Topics We Offer</h2>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("supportUI.customTalks.topics.kicker")}</p>
+            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">{t("supportUI.customTalks.topics.title")}</h2>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
             <p className="text-[#6a5c48] text-base mt-4 max-w-xl mx-auto">
-              All topics can be adapted in depth, language, and format for your specific audience — from complete beginners to experienced practitioners.
+              {t("supportUI.customTalks.topics.intro")}
             </p>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
-            {TOPICS.map(({ title, tag }) => (
-              <div key={title} className="flex items-center gap-3 bg-white rounded-2xl px-6 py-4 border border-[#e8dece] shadow-sm">
+            {TOPICS.map(({ key, tag }) => (
+              <div key={key} className="flex items-center gap-3 bg-white rounded-2xl px-6 py-4 border border-[#e8dece] shadow-sm">
                 <div className="w-2 h-2 rounded-full bg-[#b8892a] flex-shrink-0" />
-                <p className="text-[#2c1a08] text-base font-medium flex-1">{title}</p>
+                <p className="text-[#2c1a08] text-base font-medium flex-1">{t(`supportUI.customTalks.topics.items.${key}`)}</p>
                 {tag && (
                   <span className="text-sm uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-[#b8892a]/10 text-[#b8892a] font-medium flex-shrink-0">
-                    {tag}
+                    {t(`supportUI.customTalks.topics.tags.${tag}`)}
                   </span>
                 )}
               </div>
             ))}
           </div>
           <p className="text-center text-[#9a8070] text-base mt-8 italic">
-            Don't see your topic? Reach out — we are happy to develop bespoke content.
+            {t("supportUI.customTalks.topics.outro")}
           </p>
         </div>
       </section>
@@ -178,19 +141,19 @@ export default function CustomTalks() {
       <section className="py-20 px-6 bg-[#faf9f6]">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">How We Work</p>
-            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">Programme Formats</h2>
+            <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("supportUI.customTalks.formats.kicker")}</p>
+            <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light">{t("supportUI.customTalks.formats.title")}</h2>
             <div className="w-12 h-px bg-[#b8892a]/40 mx-auto mt-4" />
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FORMATS.map(({ icon: Icon, title, duration, desc }) => (
-              <div key={title} className="bg-white rounded-2xl p-6 border border-[#e8dece] shadow-sm hover:shadow-md transition-shadow">
+            {FORMATS.map(({ icon: Icon, key }) => (
+              <div key={key} className="bg-white rounded-2xl p-6 border border-[#e8dece] shadow-sm hover:shadow-md transition-shadow">
                 <div className="w-10 h-10 rounded-full bg-[#b8892a]/10 flex items-center justify-center mb-4">
                   <Icon size={18} className="text-[#b8892a]" />
                 </div>
-                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-medium mb-1">{duration}</p>
-                <h3 className="font-['Cormorant_Garamond'] text-xl text-[#2c1a08] font-medium mb-3">{title}</h3>
-                <p className="text-[#6a5c48] text-base leading-relaxed">{desc}</p>
+                <p className="text-[#b8892a] text-sm uppercase tracking-[0.2em] font-medium mb-1">{t(`supportUI.customTalks.formats.items.${key}.duration`)}</p>
+                <h3 className="font-['Cormorant_Garamond'] text-xl text-[#2c1a08] font-medium mb-3">{t(`supportUI.customTalks.formats.items.${key}.title`)}</h3>
+                <p className="text-[#6a5c48] text-base leading-relaxed">{t(`supportUI.customTalks.formats.items.${key}.description`)}</p>
               </div>
             ))}
           </div>
@@ -211,9 +174,9 @@ export default function CustomTalks() {
             <path d="M12 2C12 2 15 9 22 12C22 12 15 15 12 22C12 22 9 15 2 12C2 12 9 9 12 2Z" stroke="#e8c56a" strokeWidth="1.2" fill="none"/>
           </svg>
           <p className="font-['Cormorant_Garamond'] text-2xl md:text-3xl text-white font-light italic leading-snug mb-4">
-            "Wisdom shared is wisdom multiplied. When one lamp lights another, neither loses its flame."
+            {t("supportUI.customTalks.quote")}
           </p>
-          <p className="text-[#e8c56a] text-xs tracking-widest uppercase">— Jagadguru Mahayogi Siddhababa</p>
+          <p className="text-[#e8c56a] text-xs tracking-widest uppercase">{t("supportUI.customTalks.quoteAttribution")}</p>
         </div>
       </section>
 
@@ -224,20 +187,20 @@ export default function CustomTalks() {
             <div className="rounded-3xl overflow-hidden shadow-md border border-[#e8dece]">
               <img
                 src={`${b}images/custom-talks-community.jpg`}
-                alt="Large group meditation session with the Mahayogi Siddhababa community"
+                alt={t("supportUI.customTalks.images.community")}
                 className="w-full h-full object-cover"
               />
             </div>
             <div>
-              <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Who This Is For</p>
+              <p className="text-[#b8892a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("supportUI.customTalks.audience.kicker")}</p>
               <h2 className="font-['Cormorant_Garamond'] text-4xl text-[#2c1a08] font-light mb-6 leading-snug">
-                We Work With All Communities
+                {t("supportUI.customTalks.audience.title")}
               </h2>
               <div className="space-y-3">
                 {WHO.map((item) => (
                   <div key={item} className="flex items-center gap-3 bg-white rounded-xl px-5 py-3 border border-[#e8dece]">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#b8892a] flex-shrink-0" />
-                    <p className="text-[#4a3728] text-base">{item}</p>
+                    <p className="text-[#4a3728] text-base">{t(`supportUI.customTalks.audience.items.${item}`)}</p>
                   </div>
                 ))}
               </div>
@@ -249,22 +212,22 @@ export default function CustomTalks() {
       {/* ── ENQUIRE CTA ── */}
       <section className="py-20 px-6 bg-[#1e1208]">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-3">Get in Touch</p>
+          <p className="text-[#e8c56a] text-xs uppercase tracking-[0.3em] font-medium mb-3">{t("supportUI.customTalks.cta.kicker")}</p>
           <h2 className="font-['Cormorant_Garamond'] text-4xl text-white font-light mb-5">
-            Ready to Bring This to Your Community?
+            {t("supportUI.customTalks.cta.title")}
           </h2>
           <p className="text-[#c4b49a] text-base leading-relaxed max-w-xl mx-auto mb-10">
-            Write to us with a brief description of your organisation, the size and nature of your audience, and what you are hoping to offer them. We will be in touch to explore the possibilities together.
+            {t("supportUI.customTalks.cta.description")}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/contact">
               <span className="inline-flex items-center gap-2 bg-[#b8892a] hover:bg-[#9d7422] text-white text-sm px-8 py-3.5 rounded-full tracking-wider transition-colors duration-200 cursor-pointer shadow-md">
-                Send an Enquiry <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                {t("supportUI.customTalks.cta.send")} <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </span>
             </Link>
             <Link href="/founder-guru">
               <span className="inline-flex items-center gap-2 border border-[#b8892a]/40 text-[#e8c56a] hover:bg-[#b8892a]/10 text-sm px-8 py-3.5 rounded-full tracking-wider transition-colors duration-200 cursor-pointer">
-                About the Teacher
+                {t("supportUI.customTalks.cta.teacher")}
               </span>
             </Link>
           </div>

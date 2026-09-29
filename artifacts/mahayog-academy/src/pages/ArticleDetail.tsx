@@ -1,7 +1,8 @@
 import { Link, useParams } from "wouter";
+import { useTranslation } from "react-i18next";
 import Nav from "@/components/Nav";
 import { ArrowLeft, ArrowRight, Tag } from "lucide-react";
-import { getArticleById, ARTICLES, type ArticleBlock } from "@/data/articles";
+import { getLocalizedArticles, getLocalizedArticleById, type ArticleBlock } from "@/data/articles";
 
 function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
@@ -62,20 +63,23 @@ function Block({ block }: { block: ArticleBlock }) {
 
 export default function ArticleDetail() {
   const { id } = useParams<{ id: string }>();
-  const article = getArticleById(id ?? "");
+  const { t, i18n } = useTranslation();
+  const language = (i18n.resolvedLanguage ?? i18n.language).split("-")[0] as "en" | "hi" | "ne";
+  const articles = getLocalizedArticles(language);
+  const article = getLocalizedArticleById(id ?? "", language);
 
-  const currentIndex = ARTICLES.findIndex(a => a.id === id);
-  const prev = currentIndex > 0 ? ARTICLES[currentIndex - 1] : null;
-  const next = currentIndex < ARTICLES.length - 1 ? ARTICLES[currentIndex + 1] : null;
+  const currentIndex = articles.findIndex(a => a.id === id);
+  const prev = currentIndex > 0 ? articles[currentIndex - 1] : null;
+  const next = currentIndex >= 0 && currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
 
   if (!article) {
     return (
       <div className="min-h-screen bg-[#faf9f6] font-['Inter']">
         <Nav />
         <div className="max-w-2xl mx-auto px-6 py-32 text-center">
-          <p className="font-['Cormorant_Garamond'] text-3xl text-[#9a8070] font-light mb-4">Article not found</p>
+          <p className="font-['Cormorant_Garamond'] text-3xl text-[#9a8070] font-light mb-4">{t("teachingsUI.article.notFound")}</p>
           <Link href="/teachings">
-            <span className="text-[#b8892a] text-sm hover:underline cursor-pointer">← Back to Teachings</span>
+            <span className="text-[#b8892a] text-sm hover:underline cursor-pointer">{t("teachingsUI.article.backToTeachings")}</span>
           </Link>
         </div>
       </div>
@@ -130,7 +134,7 @@ export default function ArticleDetail() {
       <div className="max-w-3xl mx-auto px-6 pt-8">
         <Link href="/teachings">
           <span className="inline-flex items-center gap-1.5 text-[#b8892a] text-xs hover:underline cursor-pointer">
-            <ArrowLeft size={13} /> Back to Teachings
+            <ArrowLeft size={13} /> {t("teachingsUI.article.backToTeachings")}
           </span>
         </Link>
       </div>
@@ -161,7 +165,7 @@ export default function ArticleDetail() {
           {prev ? (
             <Link href={`/teachings/${prev.id}`}>
               <span className="flex flex-col gap-1 bg-white border border-[#e8dece] rounded-2xl p-5 hover:shadow-md transition-shadow cursor-pointer">
-                <span className="text-[#9a8070] text-xs flex items-center gap-1"><ArrowLeft size={12} /> Previous</span>
+                <span className="text-[#9a8070] text-xs flex items-center gap-1"><ArrowLeft size={12} /> {t("teachingsUI.article.previous")}</span>
                 <span className="font-['Cormorant_Garamond'] text-[#2c1a08] text-lg font-medium leading-snug">{prev.title}</span>
               </span>
             </Link>
@@ -169,7 +173,7 @@ export default function ArticleDetail() {
           {next ? (
             <Link href={`/teachings/${next.id}`}>
               <span className="flex flex-col gap-1 bg-white border border-[#e8dece] rounded-2xl p-5 hover:shadow-md transition-shadow cursor-pointer text-right">
-                <span className="text-[#9a8070] text-xs flex items-center gap-1 justify-end">Next <ArrowRight size={12} /></span>
+                <span className="text-[#9a8070] text-xs flex items-center gap-1 justify-end">{t("teachingsUI.article.next")} <ArrowRight size={12} /></span>
                 <span className="font-['Cormorant_Garamond'] text-[#2c1a08] text-lg font-medium leading-snug">{next.title}</span>
               </span>
             </Link>
@@ -179,7 +183,7 @@ export default function ArticleDetail() {
         <div className="mt-8 text-center">
           <Link href="/teachings">
             <span className="inline-flex items-center gap-2 border border-[#b8892a]/40 text-[#b8892a] hover:bg-[#b8892a]/5 text-sm px-6 py-2.5 rounded-full transition-colors cursor-pointer">
-              <ArrowLeft size={13} /> All Teachings & Updates
+              <ArrowLeft size={13} /> {t("teachingsUI.article.allTeachings")}
             </span>
           </Link>
         </div>

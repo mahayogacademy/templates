@@ -1,42 +1,44 @@
 import { motion } from "framer-motion";
 import { Sun, BookOpen, HeartHandshake, ShieldCheck, Sprout, Wind } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function SixPillars() {
+  const { t } = useTranslation();
   const pillars = [
     {
       sanskrit: "Swastha",
-      english: "Holistic health and well-being",
-      description: "Cultivating vitality across all dimensions of existence.",
+      english: t("sharedUI.pillars.items.swastha.title"),
+      description: t("sharedUI.pillars.items.swastha.description"),
       icon: Sun
     },
     {
       sanskrit: "Sikshya",
-      english: "Lifelong learning and self-development",
-      description: "Awakening inner intelligence and seeking true knowledge.",
+      english: t("sharedUI.pillars.items.sikshya.title"),
+      description: t("sharedUI.pillars.items.sikshya.description"),
       icon: BookOpen
     },
     {
       sanskrit: "Sanskar",
-      english: "Cultivation of character and values",
-      description: "Refining the mind through positive impressions and habits.",
+      english: t("sharedUI.pillars.items.sanskar.title"),
+      description: t("sharedUI.pillars.items.sanskar.description"),
       icon: HeartHandshake
     },
     {
       sanskrit: "Sadvritta",
-      english: "Ethical conduct",
-      description: "Living in harmony with natural laws and universal truth.",
+      english: t("sharedUI.pillars.items.sadvritta.title"),
+      description: t("sharedUI.pillars.items.sadvritta.description"),
       icon: ShieldCheck
     },
     {
       sanskrit: "Samriddhi",
-      english: "Collective prosperity",
-      description: "Fostering abundance that supports the welfare of all.",
+      english: t("sharedUI.pillars.items.samriddhi.title"),
+      description: t("sharedUI.pillars.items.samriddhi.description"),
       icon: Sprout
     },
     {
       sanskrit: "Shanti",
-      english: "Peace",
-      description: "Realizing the profound stillness at the core of our being.",
+      english: t("sharedUI.pillars.items.shanti.title"),
+      description: t("sharedUI.pillars.items.shanti.description"),
       icon: Wind
     }
   ];
@@ -53,7 +55,7 @@ export default function SixPillars() {
 
   const item = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
   };
 
   return (
@@ -67,10 +69,10 @@ export default function SixPillars() {
           className="text-center mb-16 md:mb-24 max-w-3xl mx-auto"
         >
           <h2 className="font-serif text-3xl md:text-5xl font-medium text-foreground mb-6" data-testid="section-heading-pillars">
-            Six Pillars of Service
+            {t("sharedUI.pillars.heading")}
           </h2>
           <p className="text-lg text-muted-foreground" data-testid="text-pillars-intro">
-            The Academy's work is rooted in six interconnected pillars of service, which guide its programs, projects, and practices.
+            {t("sharedUI.pillars.intro")}
           </p>
         </motion.div>
 

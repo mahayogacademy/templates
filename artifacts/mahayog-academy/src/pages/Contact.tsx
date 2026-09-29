@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CentersAndAshrams from "@/components/CentersAndAshrams";
@@ -7,17 +8,18 @@ import { ArrowRight, MapPin, Mail, Phone, Clock, CheckCircle } from "lucide-reac
 const b = import.meta.env.BASE_URL;
 
 const PURPOSES = [
-  "Plan a Visit to the Ashram",
-  "Enrol in a Course or Programme",
-  "Volunteer Enquiry",
-  "Meditation Guidance",
-  "Retreat Information",
-  "Talks & Workshops",
-  "Media & Press",
-  "General Enquiry",
+  { value: "Plan a Visit to the Ashram", key: "visit" },
+  { value: "Enrol in a Course or Programme", key: "course" },
+  { value: "Volunteer Enquiry", key: "volunteer" },
+  { value: "Meditation Guidance", key: "meditation" },
+  { value: "Retreat Information", key: "retreat" },
+  { value: "Talks & Workshops", key: "talks" },
+  { value: "Media & Press", key: "media" },
+  { value: "General Enquiry", key: "general" },
 ];
 
 export default function Contact() {
+  const { t } = useTranslation();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -29,12 +31,12 @@ export default function Contact() {
 
   function validate() {
     const e: Record<string, string> = {};
-    if (!form.name.trim()) e.name = "Please enter your name.";
+    if (!form.name.trim()) e.name = t("contactUI.contact.form.errors.name");
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      e.email = "Please enter a valid email address.";
-    if (!form.purpose) e.purpose = "Please select a purpose.";
+      e.email = t("contactUI.contact.form.errors.email");
+    if (!form.purpose) e.purpose = t("contactUI.contact.form.errors.purpose");
     if (!form.message.trim() || form.message.trim().length < 10)
-      e.message = "Please write a short message (at least 10 characters).";
+      e.message = t("contactUI.contact.form.errors.message");
     return e;
   }
 
@@ -73,10 +75,10 @@ export default function Contact() {
             <div className="h-px w-10 bg-[#e8c56a]/80" />
           </div>
           <h1 className="font-['Cormorant_Garamond'] text-5xl md:text-6xl font-light text-white mb-4 leading-tight">
-            Get in Touch
+            {t("contactUI.contact.hero.title")}
           </h1>
           <p className="text-[#f0e4c8] text-base tracking-widest uppercase font-light">
-            We Welcome All Seekers
+            {t("contactUI.contact.hero.subtitle")}
           </p>
         </div>
       </section>
@@ -88,12 +90,12 @@ export default function Contact() {
           {/* LEFT, Info */}
           <div className="md:col-span-2 space-y-8">
             <div>
-              <span className="uppercase tracking-[0.25em] text-sm text-[#b8892a] font-medium">Reach Out</span>
+              <span className="uppercase tracking-[0.25em] text-sm text-[#b8892a] font-medium">{t("contactUI.contact.intro.eyebrow")}</span>
               <h2 className="font-['Cormorant_Garamond'] text-3xl font-light text-[#3d3830] mt-2 mb-4 leading-snug">
-                How Can We Help?
+                {t("contactUI.contact.intro.title")}
               </h2>
               <p className="text-base leading-relaxed text-[#5a5248]">
-                Whether you are planning a visit, exploring our programmes, or simply seeking guidance on the spiritual path, we would be glad to hear from you. Our team, a dedicated group of volunteers, will respond as soon as they can.
+                {t("contactUI.contact.intro.description")}
               </p>
             </div>
 
@@ -105,7 +107,7 @@ export default function Contact() {
                   <MapPin className="w-4 h-4 text-white" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-sm uppercase tracking-widest text-[#b8892a] font-medium mb-1">Address</p>
+                  <p className="text-sm uppercase tracking-widest text-[#b8892a] font-medium mb-1">{t("contactUI.contact.details.address")}</p>
                   <p className="text-base text-[#5a5248] leading-relaxed">
                     Shree Ram Tarak Brahma Peeth<br />
                     Chataradham, Barahachetra<br />
@@ -119,7 +121,7 @@ export default function Contact() {
                   <Mail className="w-4 h-4 text-white" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-sm uppercase tracking-widest text-[#b8892a] font-medium mb-1">Email</p>
+                  <p className="text-sm uppercase tracking-widest text-[#b8892a] font-medium mb-1">{t("contactUI.contact.details.email")}</p>
                   <a href="mailto:info@siddhamahayog.org" className="text-base text-[#5a5248] hover:text-[#b8892a] transition-colors">
                     info@siddhamahayog.org
                   </a>
@@ -131,7 +133,7 @@ export default function Contact() {
                   <Phone className="w-4 h-4 text-white" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-sm uppercase tracking-widests text-[#b8892a] font-medium mb-1">Phone</p>
+                  <p className="text-sm uppercase tracking-widests text-[#b8892a] font-medium mb-1">{t("contactUI.contact.details.phone")}</p>
                   <div className="space-y-1">
                     <a href="tel:+9779851126710" className="block text-base text-[#5a5248] hover:text-[#b8892a] transition-colors">+977 985-1126710</a>
                     <a href="tel:+9779767393900" className="block text-base text-[#5a5248] hover:text-[#b8892a] transition-colors">+977 976-7393900</a>
@@ -144,9 +146,9 @@ export default function Contact() {
                   <Clock className="w-4 h-4 text-white" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <p className="text-sm uppercase tracking-widest text-[#b8892a] font-medium mb-1">Response Time</p>
+                  <p className="text-sm uppercase tracking-widest text-[#b8892a] font-medium mb-1">{t("contactUI.contact.details.responseTitle")}</p>
                   <p className="text-base text-[#5a5248]">
-                    We aim to respond within 3–5 working days. As a volunteer-run organization, we appreciate your patience.
+                    {t("contactUI.contact.details.responseDescription")}
                   </p>
                 </div>
               </div>
@@ -162,16 +164,16 @@ export default function Contact() {
                   <CheckCircle className="w-7 h-7 text-[#b8892a]" strokeWidth={1.5} />
                 </div>
                 <h3 className="font-['Cormorant_Garamond'] text-3xl font-light text-[#3d3830] mb-3">
-                  Thank You, {form.name.split(" ")[0]}
+                  {t("contactUI.contact.success.title", { name: form.name.split(" ")[0] })}
                 </h3>
                 <p className="text-base text-[#5a5248] leading-relaxed max-w-sm">
-                  Your message has been received. A member of our team will be in touch with you soon. We appreciate your interest in the Academy.
+                  {t("contactUI.contact.success.description")}
                 </p>
                 <button
                   onClick={() => { setSubmitted(false); setForm({ name: "", email: "", purpose: "", message: "" }); }}
                   className="mt-8 text-base text-[#b8892a] hover:text-[#9d7422] transition-colors underline underline-offset-4"
                 >
-                  Send another message
+                  {t("contactUI.contact.success.sendAnother")}
                 </button>
               </div>
             ) : (
@@ -184,13 +186,13 @@ export default function Contact() {
                   {/* Name */}
                   <div>
                     <label className="block text-sm uppercase tracking-widest text-[#7a7068] font-medium mb-2">
-                      Full Name <span className="text-[#b8892a]">*</span>
+                      {t("contactUI.contact.form.name")} <span className="text-[#b8892a]">*</span>
                     </label>
                     <input
                       type="text"
                       value={form.name}
                       onChange={(e) => handleChange("name", e.target.value)}
-                      placeholder="Your name"
+                      placeholder={t("contactUI.contact.form.namePlaceholder")}
                       className={`w-full px-4 py-3 text-base rounded-xl border bg-[#faf9f6] text-[#3d3830] placeholder-[#b8ad9e] outline-none transition-colors duration-200 focus:border-[#b8892a] focus:bg-white ${errors.name ? "border-red-300" : "border-[#e8dece]"}`}
                     />
                     {errors.name && <p className="mt-1.5 text-sm text-red-500">{errors.name}</p>}
@@ -199,13 +201,13 @@ export default function Contact() {
                   {/* Email */}
                   <div>
                     <label className="block text-sm uppercase tracking-widest text-[#7a7068] font-medium mb-2">
-                      Email Address <span className="text-[#b8892a]">*</span>
+                      {t("contactUI.contact.form.email")} <span className="text-[#b8892a]">*</span>
                     </label>
                     <input
                       type="email"
                       value={form.email}
                       onChange={(e) => handleChange("email", e.target.value)}
-                      placeholder="you@email.com"
+                      placeholder={t("contactUI.contact.form.emailPlaceholder")}
                       className={`w-full px-4 py-3 text-base rounded-xl border bg-[#faf9f6] text-[#3d3830] placeholder-[#b8ad9e] outline-none transition-colors duration-200 focus:border-[#b8892a] focus:bg-white ${errors.email ? "border-red-300" : "border-[#e8dece]"}`}
                     />
                     {errors.email && <p className="mt-1.5 text-sm text-red-500">{errors.email}</p>}
@@ -215,7 +217,7 @@ export default function Contact() {
                 {/* Purpose */}
                 <div>
                   <label className="block text-sm uppercase tracking-widest text-[#7a7068] font-medium mb-2">
-                    Purpose of Enquiry <span className="text-[#b8892a]">*</span>
+                    {t("contactUI.contact.form.purpose")} <span className="text-[#b8892a]">*</span>
                   </label>
                   <select
                     value={form.purpose}
@@ -223,9 +225,9 @@ export default function Contact() {
                     className={`w-full px-4 py-3 text-base rounded-xl border bg-[#faf9f6] text-[#3d3830] outline-none transition-colors duration-200 focus:border-[#b8892a] focus:bg-white appearance-none cursor-pointer ${!form.purpose ? "text-[#b8ad9e]" : ""} ${errors.purpose ? "border-red-300" : "border-[#e8dece]"}`}
                     style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b8892a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: "no-repeat", backgroundPosition: "right 16px center" }}
                   >
-                    <option value="" disabled>Select a purpose…</option>
-                    {PURPOSES.map((p) => (
-                      <option key={p} value={p}>{p}</option>
+                    <option value="" disabled>{t("contactUI.contact.form.purposePlaceholder")}</option>
+                    {PURPOSES.map(({ value, key }) => (
+                      <option key={value} value={value}>{t(`contactUI.contact.form.purposes.${key}`)}</option>
                     ))}
                   </select>
                   {errors.purpose && <p className="mt-1.5 text-sm text-red-500">{errors.purpose}</p>}
@@ -234,13 +236,13 @@ export default function Contact() {
                 {/* Message */}
                 <div>
                   <label className="block text-sm uppercase tracking-widest text-[#7a7068] font-medium mb-2">
-                    Your Message <span className="text-[#b8892a]">*</span>
+                    {t("contactUI.contact.form.message")} <span className="text-[#b8892a]">*</span>
                   </label>
                   <textarea
                     value={form.message}
                     onChange={(e) => handleChange("message", e.target.value)}
                     rows={6}
-                    placeholder="Share what brings you here, we would love to hear from you…"
+                    placeholder={t("contactUI.contact.form.messagePlaceholder")}
                     className={`w-full px-4 py-3 text-base rounded-xl border bg-[#faf9f6] text-[#3d3830] placeholder-[#b8ad9e] outline-none transition-colors duration-200 focus:border-[#b8892a] focus:bg-white resize-none ${errors.message ? "border-red-300" : "border-[#e8dece]"}`}
                   />
                   {errors.message && <p className="mt-1.5 text-sm text-red-500">{errors.message}</p>}
@@ -248,13 +250,13 @@ export default function Contact() {
 
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pt-2">
                   <p className="text-sm text-[#9a8f84] leading-relaxed md:max-w-xs">
-                    All fields marked <span className="text-[#b8892a]">*</span> are required. Your details are kept private.
+                    {t("contactUI.contact.form.privacyBefore")} <span className="text-[#b8892a]">*</span> {t("contactUI.contact.form.privacyAfter")}
                   </p>
                   <button
                     type="submit"
                     className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#b8892a] hover:bg-[#9d7422] text-white text-base px-7 py-3 rounded-full tracking-wider transition-colors duration-200"
                   >
-                    Send Message
+                    {t("contactUI.contact.form.submit")}
                     <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                   </button>
                 </div>

@@ -1,0 +1,161 @@
+{
+  "contactUI": {
+    "contact": {
+      "hero": {
+        "title": "Get in Touch",
+        "subtitle": "We Welcome All Seekers"
+      },
+      "intro": {
+        "eyebrow": "Reach Out",
+        "title": "How Can We Help?",
+        "description": "Whether you are planning a visit, exploring our programmes, or simply seeking guidance on the spiritual path, we would be glad to hear from you. Our team, a dedicated group of volunteers, will respond as soon as they can."
+      },
+      "details": {
+        "address": "Address",
+        "email": "Email",
+        "phone": "Phone",
+        "responseTitle": "Response Time",
+        "responseDescription": "We aim to respond within 3–5 working days. As a volunteer-run organization, we appreciate your patience."
+      },
+      "success": {
+        "title": "Thank You, {{name}}",
+        "description": "Your message has been received. A member of our team will be in touch with you soon. We appreciate your interest in the Academy.",
+        "sendAnother": "Send another message"
+      },
+      "form": {
+        "name": "Full Name",
+        "namePlaceholder": "Your name",
+        "email": "Email Address",
+        "emailPlaceholder": "you@email.com",
+        "purpose": "Purpose of Enquiry",
+        "purposePlaceholder": "Select a purpose…",
+        "purposes": {
+          "visit": "Plan a Visit to the Ashram",
+          "course": "Enrol in a Course or Programme",
+          "volunteer": "Volunteer Enquiry",
+          "meditation": "Meditation Guidance",
+          "retreat": "Retreat Information",
+          "talks": "Talks & Workshops",
+          "media": "Media & Press",
+          "general": "General Enquiry"
+        },
+        "message": "Your Message",
+        "messagePlaceholder": "Share what brings you here, we would love to hear from you…",
+        "privacyBefore": "All fields marked",
+        "privacyAfter": "are required. Your details are kept private.",
+        "submit": "Send Message",
+        "errors": {
+          "name": "Please enter your name.",
+          "email": "Please enter a valid email address.",
+          "purpose": "Please select a purpose.",
+          "message": "Please write a short message (at least 10 characters)."
+        }
+      }
+    },
+    "guru": {
+      "hero": {
+        "title": "Guru Darshan",
+        "subtitle": "The Grace of the Guru's Presence"
+      },
+      "imageAlt": {
+        "hero": "His Holiness Jagadguru Mahayogi Siddhababa giving darshan in nature",
+        "portrait": "His Holiness Jagadguru Mahayogi Siddhababa",
+        "blessing": "His Holiness offering blessings",
+        "congregation": "Seekers gathered in darshan with His Holiness"
+      },
+      "intro": {
+        "eyebrow": "What is Darshan?",
+        "title": "Experience the presence and blessings of His Holiness",
+        "paragraph1": "In the Vedic and yogic traditions, darshan, from the Sanskrit dṛś, meaning “to see”, refers to the sacred experience of beholding a realized master. Yet darshan is not mere sight. It is a living transmission: an encounter in which the seeker, by virtue of proximity and receptivity, may receive the grace and inner influence of the Guru.",
+        "paragraph2": "Jagadguru Mahayogi Siddhababa is recognized as a Shaktipat Acharya, one who can awaken the dormant spiritual energy within a sincere seeker through glance, intention, or presence alone. His darshan is therefore considered a living opportunity for inner transformation.",
+        "paragraph3": "Seekers from across the world come to receive his presence: in person at the ashram, through online satsangs, and during sacred events. All are welcome."
+      },
+      "quote": {
+        "guru": "“The Guru does not give you something from outside. He reveals what is already present within you, the infinite light that has always been your true nature.”",
+        "attribution": "— Jagadguru Mahayogi Siddhababa"
+      },
+      "waysEyebrow": "How to Receive",
+      "waysTitle": "Two Pathways to Darshan",
+      "ways": [
+        {
+          "title": "Online Satsang",
+          "sub": "Live via Zoom · Global Access",
+          "desc": "His Holiness extends his grace through live online satsangs: teachings, meditation guidance, and the experience of his presence, accessible from anywhere in the world.",
+          "detail": "Open to registered program participants.",
+          "cta": "Register for a Programme"
+        },
+        {
+          "title": "Sacred Events & Festivals",
+          "sub": "Yagyas, Celebrations & Special Gatherings",
+          "desc": "During festivals, Yagyas, and special gatherings, His Holiness holds extended darshan for all present, occasions considered especially auspicious for receiving blessings.",
+          "detail": "Contact us to stay informed of upcoming occasions.",
+          "cta": "Contact Us"
+        }
+      ],
+      "imageQuote": "“Seek the Guru not with the eyes, but with an open and sincere heart.”",
+      "near": {
+        "eyebrow": "His Presence Is Near",
+        "title": "Darshan Beyond Distance",
+        "description": "Wherever you are, when you sincerely invite His Holiness's energy into your heart, he will come and give you darshan. His presence is not limited by physical distance. In stillness and devotion, you can open yourself to the grace of the Guru."
+      },
+      "preparing": {
+        "eyebrow": "Before You Arrive",
+        "title": "Preparing to Receive",
+        "description": "Darshan is most deeply received when the seeker arrives in a spirit of openness and quiet. A few simple preparations can help you make the most of the encounter."
+      },
+      "etiquette": [
+        {
+          "title": "Arrive in stillness",
+          "desc": "Take a few quiet breaths before entering the darshan space. Come with an open and receptive heart."
+        },
+        {
+          "title": "Bring a question or intention",
+          "desc": "If you wish to receive personal guidance, reflecting on your question beforehand helps the exchange go deeper."
+        },
+        {
+          "title": "Receive without agenda",
+          "desc": "Darshan is not always verbal. Sometimes the greatest transmission comes in silence. Trust what arises."
+        },
+        {
+          "title": "Dress respectfully",
+          "desc": "Modest, clean attire is appreciated, covering the shoulders and knees as a mark of reverence."
+        },
+        {
+          "title": "Silence your devices",
+          "desc": "Switch your phone to silent. The darshan space is held as sacred ground."
+        }
+      ],
+      "grace": {
+        "eyebrow": "A Note on Grace",
+        "description": "Darshan is ultimately an act of grace, it is not something that can be forced or engineered. Come as you are. The sincerity of your presence matters far more than outward formality. His Holiness welcomes all seekers with love and compassion."
+      },
+      "faqEyebrow": "Common Questions",
+      "faqTitle": "Frequently Asked",
+      "faqs": [
+        {
+          "q": "Do I need to be a registered student to attend darshan?",
+          "a": "No registration is required to attend in-person darshan, when available, sincere seekers of any background are welcome.\n\nFor online darshan and satsang, registration in one of the Academy's programmes is generally required."
+        },
+        {
+          "q": "Can I request a personal audience with His Holiness?",
+          "a": "To request a personal audience, please reach out through the Contact page with a brief note about your spiritual background and what you seek. The Academy team will connect with you.\n\nOpportunities for personal audiences are granted at His Holiness's discretion."
+        },
+        {
+          "q": "Is there a fee for darshan?",
+          "a": "No fee is charged for darshan. This is in keeping with the tradition that the grace of the Guru is not a commodity. Offerings of any kind are entirely voluntary and received in the spirit of gratitude."
+        },
+        {
+          "q": "What language does His Holiness teach in?",
+          "a": "His Holiness primarily teaches in Nepali and Hindi. English interpretation or translation support is available for international seekers in many settings. Please indicate your language needs when registering or contacting us."
+        }
+      ],
+      "cta": {
+        "title": "Seek the Guru's Guidance",
+        "description": "Whether you are a long-time practitioner or taking your first step on the spiritual path, His Holiness welcomes all who come with sincerity.",
+        "request": "Request Darshan",
+        "join": "Join a Programme",
+        "note": "Open to all seekers · No prior experience required"
+      }
+    }
+  }
+}

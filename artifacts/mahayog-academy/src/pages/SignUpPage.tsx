@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Eye, EyeOff } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const b = import.meta.env.BASE_URL;
 
 export default function SignUpPage() {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -19,7 +21,7 @@ export default function SignUpPage() {
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M10 12L6 8l4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
-          Back to site
+          {t("authUI.signUp.backToSite")}
         </span>
       </Link>
 
@@ -53,15 +55,15 @@ export default function SignUpPage() {
             <span className="flex items-center gap-3 cursor-pointer mb-8 group">
               <img
                 src={`${b}images/logo.png`}
-                alt="Mahayogi Siddhababa Spiritual Academy"
+                alt={t("authUI.enrolment.logoAlt")}
                 className="w-12 h-12 rounded-full object-cover"
               />
               <span style={{ lineHeight: 1.15 }}>
                 <span className="block group-hover:text-[#7a5518] transition-colors" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.15rem", fontWeight: 500, color: "#2c1a08", letterSpacing: "0.03em" }}>
-                  Mahayogi Siddhababa
+                  {t("authUI.signUp.brandName")}
                 </span>
                 <span className="block" style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.62rem", fontWeight: 600, color: "#b8892a", letterSpacing: "0.16em", textTransform: "uppercase", marginTop: "3px" }}>
-                  Spiritual Academy
+                  {t("authUI.signUp.spiritualAcademy")}
                 </span>
               </span>
             </span>
@@ -73,10 +75,10 @@ export default function SignUpPage() {
               className="text-4xl font-semibold"
               style={{ fontFamily: "'Cormorant Garamond', serif", color: "#2c1a08" }}
             >
-              Join the Academy
+              {t("authUI.signUp.joinAcademy")}
             </h1>
             <p className="mt-1.5 text-base" style={{ color: "#7a6252", fontFamily: "'Inter', sans-serif" }}>
-              Begin your journey of inner awakening
+              {t("authUI.signUp.innerAwakening")}
             </p>
           </div>
 
@@ -94,13 +96,13 @@ export default function SignUpPage() {
               <path d="M3.96409 10.71C3.78409 10.17 3.68182 9.5932 3.68182 9C3.68182 8.4068 3.78409 7.83 3.96409 7.29V4.9582H0.957275C0.347727 6.1732 0 7.5477 0 9C0 10.4523 0.347727 11.8268 0.957275 13.0418L3.96409 10.71Z" fill="#FBBC05"/>
               <path d="M9 3.5795C10.3214 3.5795 11.5077 4.0336 12.4405 4.9255L15.0218 2.3441C13.4632 0.8918 11.4259 0 9 0C5.48182 0 2.43818 2.0168 0.957275 4.9582L3.96409 7.29C4.67182 5.1627 6.65591 3.5795 9 3.5795Z" fill="#EA4335"/>
             </svg>
-            Continue with Google
+            {t("authUI.signUp.continueGoogle")}
           </button>
 
           {/* Divider */}
           <div className="flex items-center gap-3 mb-5">
             <div className="flex-1 h-px" style={{ background: "#e8dece" }} />
-            <span className="text-sm tracking-widest" style={{ color: "#b0a090", fontFamily: "'Inter', sans-serif" }}>or</span>
+            <span className="text-sm tracking-widest" style={{ color: "#b0a090", fontFamily: "'Inter', sans-serif" }}>{t("authUI.signUp.or")}</span>
             <div className="flex-1 h-px" style={{ background: "#e8dece" }} />
           </div>
 
@@ -109,7 +111,7 @@ export default function SignUpPage() {
             <div className="flex gap-4">
               <div className="flex-1">
                 <label className="block text-sm font-medium mb-2 tracking-wide" style={{ color: "#5a5248", fontFamily: "'Inter', sans-serif" }}>
-                  First name
+                  {t("authUI.signUp.firstName")}
                 </label>
                 <input
                   type="text"
@@ -123,7 +125,7 @@ export default function SignUpPage() {
               </div>
               <div className="flex-1">
                 <label className="block text-sm font-medium mb-2 tracking-wide" style={{ color: "#5a5248", fontFamily: "'Inter', sans-serif" }}>
-                  Last name
+                  {t("authUI.signUp.lastName")}
                 </label>
                 <input
                   type="text"
@@ -139,7 +141,7 @@ export default function SignUpPage() {
 
             <div>
               <label className="block text-sm font-medium mb-2 tracking-wide" style={{ color: "#5a5248", fontFamily: "'Inter', sans-serif" }}>
-                Email address
+                {t("authUI.signUp.emailAddress")}
               </label>
               <input
                 type="email"
@@ -154,12 +156,13 @@ export default function SignUpPage() {
 
             <div>
               <label className="block text-sm font-medium mb-2 tracking-wide" style={{ color: "#5a5248", fontFamily: "'Inter', sans-serif" }}>
-                Password
+                {t("authUI.signUp.password")}
               </label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
-                  placeholder="Minimum 8 characters"
+                  aria-label={t("authUI.signUp.password")}
+                  placeholder={t("authUI.signUp.minimumPassword")}
                   autoComplete="new-password"
                   className="w-full px-4 py-3.5 pr-12 rounded-xl text-base border outline-none transition-all"
                   style={{ background: "#faf9f6", border: "1px solid #d4c4b0", color: "#2c1a08", fontFamily: "'Inter', sans-serif" }}
@@ -169,6 +172,7 @@ export default function SignUpPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label={t(showPassword ? "authUI.signUp.hidePassword" : "authUI.signUp.showPassword")}
                   className="absolute right-4 top-1/2 -translate-y-1/2"
                   style={{ color: "#9a8070" }}
                 >
@@ -186,23 +190,23 @@ export default function SignUpPage() {
             onMouseOver={(e) => { e.currentTarget.style.background = "#9d7422"; e.currentTarget.style.boxShadow = "0 6px 20px rgba(184,137,42,0.45)"; }}
             onMouseOut={(e) => { e.currentTarget.style.background = "#b8892a"; e.currentTarget.style.boxShadow = "0 4px 14px rgba(184,137,42,0.35)"; }}
           >
-            Create Account
+            {t("authUI.signUp.createAccount")}
           </button>
 
           {/* Terms */}
           <p className="mt-4 text-center text-sm leading-relaxed" style={{ color: "#9a8070", fontFamily: "'Inter', sans-serif" }}>
-            By creating an account you agree to our{" "}
-            <span className="underline cursor-pointer" style={{ color: "#b8892a" }}>Terms</span>
+            {t("authUI.signUp.termsIntro")}{" "}
+            <span className="underline cursor-pointer" style={{ color: "#b8892a" }}>{t("authUI.signUp.terms")}</span>
             {" & "}
-            <span className="underline cursor-pointer" style={{ color: "#b8892a" }}>Privacy Policy</span>
+            <span className="underline cursor-pointer" style={{ color: "#b8892a" }}>{t("authUI.signUp.privacyPolicy")}</span>
           </p>
 
           {/* Footer */}
           <p className="mt-5 text-center text-base" style={{ color: "#7a6252", fontFamily: "'Inter', sans-serif" }}>
-            Already have an account?{" "}
+            {t("authUI.signUp.alreadyAccount")}{" "}
             <Link href="/sign-in">
               <span className="font-medium cursor-pointer" style={{ color: "#b8892a" }}>
-                Sign in
+                {t("authUI.signUp.signIn")}
               </span>
             </Link>
           </p>
@@ -212,7 +216,7 @@ export default function SignUpPage() {
       {/* Bottom attribution */}
       <div className="absolute bottom-6 left-0 right-0 text-center z-10">
         <p className="text-xs tracking-widest uppercase" style={{ color: "rgba(255,240,210,0.5)", fontFamily: "'Inter', sans-serif" }}>
-          Mahayogi Siddhababa Spiritual Academy · Nepal
+          {t("authUI.signUp.attribution")}
         </p>
       </div>
 

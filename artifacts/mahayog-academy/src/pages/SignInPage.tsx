@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Eye, EyeOff, Mail, Phone } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const b = import.meta.env.BASE_URL;
 
@@ -45,6 +46,7 @@ function detectNepal(): boolean {
 }
 
 export default function SignInPage() {
+  const { t } = useTranslation();
   const isNepal = detectNepal();
   const [tab, setTab] = useState<"email" | "phone">(isNepal ? "phone" : "email");
   const [showPassword, setShowPassword] = useState(false);
@@ -62,7 +64,7 @@ export default function SignInPage() {
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M10 12L6 8l4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
-          Back to site
+          {t("authUI.signIn.backToSite")}
         </span>
       </Link>
 
@@ -96,15 +98,15 @@ export default function SignInPage() {
             <span className="flex items-center gap-3 cursor-pointer mb-8 group">
               <img
                 src={`${b}images/logo.png`}
-                alt="Mahayogi Siddhababa Spiritual Academy"
+                alt={t("authUI.enrolment.logoAlt")}
                 className="w-12 h-12 rounded-full object-cover"
               />
               <span style={{ lineHeight: 1.15 }}>
                 <span className="block group-hover:text-[#7a5518] transition-colors" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.15rem", fontWeight: 500, color: "#2c1a08", letterSpacing: "0.03em" }}>
-                  Mahayogi Siddhababa
+                  {t("authUI.signIn.brandName")}
                 </span>
                 <span className="block" style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.62rem", fontWeight: 600, color: "#b8892a", letterSpacing: "0.16em", textTransform: "uppercase", marginTop: "3px" }}>
-                  Spiritual Academy
+                  {t("authUI.signIn.spiritualAcademy")}
                 </span>
               </span>
             </span>
@@ -116,10 +118,10 @@ export default function SignInPage() {
               className="text-4xl font-semibold"
               style={{ fontFamily: "'Cormorant Garamond', serif", color: "#2c1a08" }}
             >
-              Welcome back
+              {t("authUI.signIn.welcomeBack")}
             </h1>
             <p className="mt-1.5 text-base" style={{ color: "#7a6252", fontFamily: "'Inter', sans-serif" }}>
-              Sign in to continue your journey
+              {t("authUI.signIn.continueJourney")}
             </p>
           </div>
 
@@ -137,13 +139,13 @@ export default function SignInPage() {
               <path d="M3.96409 10.71C3.78409 10.17 3.68182 9.5932 3.68182 9C3.68182 8.4068 3.78409 7.83 3.96409 7.29V4.9582H0.957275C0.347727 6.1732 0 7.5477 0 9C0 10.4523 0.347727 11.8268 0.957275 13.0418L3.96409 10.71Z" fill="#FBBC05"/>
               <path d="M9 3.5795C10.3214 3.5795 11.5077 4.0336 12.4405 4.9255L15.0218 2.3441C13.4632 0.8918 11.4259 0 9 0C5.48182 0 2.43818 2.0168 0.957275 4.9582L3.96409 7.29C4.67182 5.1627 6.65591 3.5795 9 3.5795Z" fill="#EA4335"/>
             </svg>
-            Continue with Google
+            {t("authUI.signIn.continueGoogle")}
           </button>
 
           {/* Divider */}
           <div className="flex items-center gap-3 mb-5">
             <div className="flex-1 h-px" style={{ background: "#e8dece" }} />
-            <span className="text-sm tracking-widest" style={{ color: "#b0a090", fontFamily: "'Inter', sans-serif" }}>or</span>
+            <span className="text-sm tracking-widest" style={{ color: "#b0a090", fontFamily: "'Inter', sans-serif" }}>{t("authUI.signIn.or")}</span>
             <div className="flex-1 h-px" style={{ background: "#e8dece" }} />
           </div>
 
@@ -163,7 +165,7 @@ export default function SignInPage() {
               }}
             >
               <Mail size={15} strokeWidth={1.8} />
-              Email
+              {t("authUI.signIn.emailTab")}
             </button>
             <button
               type="button"
@@ -176,7 +178,7 @@ export default function SignInPage() {
               }}
             >
               <Phone size={15} strokeWidth={1.8} />
-              Phone number
+              {t("authUI.signIn.phoneTab")}
             </button>
           </div>
 
@@ -185,7 +187,7 @@ export default function SignInPage() {
             <div className="flex flex-col gap-5">
               <div>
                 <label className="block text-sm font-medium mb-2 tracking-wide" style={{ color: "#5a5248", fontFamily: "'Inter', sans-serif" }}>
-                  Email address
+                  {t("authUI.signIn.emailAddress")}
                 </label>
                 <input
                   type="email"
@@ -200,15 +202,16 @@ export default function SignInPage() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-sm font-medium tracking-wide" style={{ color: "#5a5248", fontFamily: "'Inter', sans-serif" }}>
-                    Password
+                    {t("authUI.signIn.password")}
                   </label>
                   <button type="button" className="text-sm" style={{ color: "#b8892a", fontFamily: "'Inter', sans-serif" }}>
-                    Forgot password?
+                    {t("authUI.signIn.forgotPassword")}
                   </button>
                 </div>
                 <div className="relative">
                   <input
                     type={showPassword ? "text" : "password"}
+                    aria-label={t("authUI.signIn.password")}
                     placeholder="••••••••"
                     autoComplete="current-password"
                     className="w-full px-4 py-3.5 pr-12 rounded-xl text-base border outline-none transition-all"
@@ -219,6 +222,7 @@ export default function SignInPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
+                    aria-label={t(showPassword ? "authUI.signIn.hidePassword" : "authUI.signIn.showPassword")}
                     className="absolute right-4 top-1/2 -translate-y-1/2"
                     style={{ color: "#9a8070" }}
                   >
@@ -234,7 +238,7 @@ export default function SignInPage() {
             <div className="flex flex-col gap-5">
               <div>
                 <label className="block text-sm font-medium mb-2 tracking-wide" style={{ color: "#5a5248", fontFamily: "'Inter', sans-serif" }}>
-                  Phone number
+                  {t("authUI.signIn.phoneNumber")}
                 </label>
                 <div className="flex gap-2">
                   {/* Country code */}
@@ -277,7 +281,7 @@ export default function SignInPage() {
               >
                 <span className="text-lg mt-0.5">📱</span>
                 <p className="text-sm leading-relaxed" style={{ color: "#7a5c28", fontFamily: "'Inter', sans-serif" }}>
-                  We'll send a one-time verification code to this number. Standard SMS rates may apply.
+                  {t("authUI.signIn.otpHint")}
                 </p>
               </div>
             </div>
@@ -291,15 +295,15 @@ export default function SignInPage() {
             onMouseOver={(e) => { e.currentTarget.style.background = "#9d7422"; e.currentTarget.style.boxShadow = "0 6px 20px rgba(184,137,42,0.45)"; }}
             onMouseOut={(e) => { e.currentTarget.style.background = "#b8892a"; e.currentTarget.style.boxShadow = "0 4px 14px rgba(184,137,42,0.35)"; }}
           >
-            {tab === "phone" ? "Send Verification Code" : "Sign In"}
+            {t(tab === "phone" ? "authUI.signIn.sendCode" : "authUI.signIn.signIn")}
           </button>
 
           {/* Footer */}
           <p className="mt-7 text-center text-base" style={{ color: "#7a6252", fontFamily: "'Inter', sans-serif" }}>
-            New to the Academy?{" "}
+            {t("authUI.signIn.newToAcademy")}{" "}
             <Link href="/sign-up">
               <span className="font-medium cursor-pointer" style={{ color: "#b8892a" }}>
-                Create an account
+                {t("authUI.signIn.createAccount")}
               </span>
             </Link>
           </p>
@@ -309,7 +313,7 @@ export default function SignInPage() {
       {/* Bottom attribution */}
       <div className="absolute bottom-6 left-0 right-0 text-center z-10">
         <p className="text-xs tracking-widest uppercase" style={{ color: "rgba(255,240,210,0.5)", fontFamily: "'Inter', sans-serif" }}>
-          Mahayogi Siddhababa Spiritual Academy · Nepal
+          {t("authUI.signIn.attribution")}
         </p>
       </div>
 

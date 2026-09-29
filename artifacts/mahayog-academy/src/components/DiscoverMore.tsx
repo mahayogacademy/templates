@@ -1,23 +1,28 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Compass, GraduationCap, UserCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function DiscoverMore() {
+  const { t } = useTranslation();
   const cards = [
     {
-      title: "Mahayog Meditation",
-      description: "Experience the profound inner stillness through guided ancient techniques.",
+      id: "meditation",
+      title: t("sharedUI.discover.cards.meditation.title"),
+      description: t("sharedUI.discover.cards.meditation.description"),
       icon: Compass,
       link: "/meditation"
     },
     {
-      title: "Programs and Courses",
-      description: "Explore authentic teachings in yoga, meditation, and Vedic philosophy.",
+      id: "programs",
+      title: t("sharedUI.discover.cards.programs.title"),
+      description: t("sharedUI.discover.cards.programs.description"),
       icon: GraduationCap,
       link: "#"
     },
     {
-      title: "Enlightened Guru Siddhababa",
-      description: "Discover the life and teachings of His Holiness Jagadguru Mahayogi Siddhababa.",
+      id: "guru",
+      title: t("sharedUI.discover.cards.guru.title"),
+      description: t("sharedUI.discover.cards.guru.description"),
       icon: UserCircle,
       link: "#"
     }
@@ -34,7 +39,7 @@ export default function DiscoverMore() {
           className="text-center mb-16"
         >
           <h2 className="font-serif text-3xl md:text-5xl font-medium text-foreground mb-8" data-testid="section-heading-discover">
-            Discover More
+            {t("sharedUI.discover.heading")}
           </h2>
           <div className="w-16 h-px bg-primary mx-auto"></div>
         </motion.div>
@@ -43,7 +48,7 @@ export default function DiscoverMore() {
           {cards.map((card, index) => (
             <motion.a
               href={card.link}
-              key={card.title}
+              key={card.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
