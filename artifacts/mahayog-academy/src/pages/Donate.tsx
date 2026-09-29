@@ -35,7 +35,7 @@ const projects = [
     img: "pillar-residential-boys.jpg",
     imagePosition: "center",
     description:
-      "Support Jagadguru Ramanandacharya Gurukul at Chataradham, Barahakshetra, Nepal. This residential school blends Vedic values, Sanskrit, and meditation with a modern curriculum for Grades 6–12.",
+      "Support the residential Gurukul at Chataradham, Nepal, blending modern education with Vedic values, Sanskrit, and meditation.",
   },
 ];
 
