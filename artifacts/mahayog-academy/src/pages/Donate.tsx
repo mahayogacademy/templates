@@ -14,12 +14,12 @@ const bankDetails = {
 
 const projects = [
   {
-    name: "108 Hanuman Temple",
-    sub: "Sacred Construction",
+    name: "108 Hanuman Temples",
+    sub: "National Mission · Nepal",
     img: "hanuman-temple-portrait.png",
     imagePosition: "50% 30%",
     description:
-      "Support the construction, carving, and consecration of a temple dedicated to Lord Hanuman at the ashram.",
+      "Support the sacred vow to establish 108 Hanuman temples across Nepal—places of worship and community centres for meditation, education, and cultural revival, built with local communities.",
   },
   {
     name: "Ram Mandir",
@@ -27,7 +27,7 @@ const projects = [
     img: "ram-mandir-1.jpg",
     imagePosition: "center",
     description:
-      "Help build the planned nine-storey Ram Mandir at Chatara Dham in Sunsari, Nepal. Inspired by the Sri Yantra, it is envisioned as a sacred replica of Dev Sabha, with Lord Ram and Maa Sita at its centre.",
+      "Help build the planned 9-storey Ram Mandir at Chatara Dham in Sunsari, Nepal. It is envisioned as a sacred replica of Dev Sabha, with Lord Ram and Maa Sita at its centre.",
   },
   {
     name: "Gurukul",
@@ -35,7 +35,7 @@ const projects = [
     img: "pillar-residential-boys.jpg",
     imagePosition: "center",
     description:
-      "Gifts help provide teachers, learning materials, and food for children studying Sanskrit, dharma, and inner discipline.",
+      "Support Jagadguru Ramanandacharya Gurukul at Chataradham, Barahakshetra, Nepal—a residential school blending Vedic values, Sanskrit, and meditation with a modern curriculum for Grades 6–12.",
   },
 ];
 
