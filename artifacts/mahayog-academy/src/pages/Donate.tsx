@@ -16,21 +16,24 @@ const projects = [
   {
     name: "108 Hanuman Temple",
     sub: "Sacred Construction",
-    img: "project-hanuman-temple.png",
+    img: "hanuman-temple-portrait.png",
+    imagePosition: "50% 30%",
     description:
       "Support the construction, carving, and consecration of a temple dedicated to Lord Hanuman at the ashram.",
   },
   {
     name: "Ram Mandir",
     sub: "Temple of Lord Rāma",
-    img: "project-ram-mandir.png",
+    img: "ram-mandir-1.jpg",
+    imagePosition: "center",
     description:
       "Help build and maintain a dedicated place of worship and pilgrimage for Lord Rāma.",
   },
   {
     name: "Gurukul",
     sub: "Vedic Education",
-    img: "project-gurukul.png",
+    img: "pillar-residential-boys.jpg",
+    imagePosition: "center",
     description:
       "Gifts help provide teachers, learning materials, and food for children studying Sanskrit, dharma, and inner discipline.",
   },
@@ -47,6 +50,7 @@ function CauseCard({ cause }: { cause: Cause }) {
           alt=""
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          style={{ objectPosition: cause.imagePosition }}
         />
       </div>
       <div className="flex flex-col justify-center p-5 sm:p-6">
