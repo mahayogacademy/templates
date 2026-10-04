@@ -253,7 +253,7 @@ export default function TarakBrahmaDetail() {
                 <p className="font-['Cormorant_Garamond'] text-xl text-[#2c1a08] italic font-light leading-relaxed mb-6">
                   {t("eventBUI.tarak.anusthanQuote")}
                 </p>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#b8892a] font-medium">— {t("eventBUI.common.guruName")}</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-[#b8892a] font-medium">{t("eventBUI.common.guruName")}</p>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="rounded-xl bg-white border border-[#e8dece] p-5 text-center shadow-sm">

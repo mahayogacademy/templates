@@ -88,9 +88,9 @@
         "title": "Selfless Service as Spiritual Practice",
         "paragraphOneBefore": "Mahayogi Siddhababa Spiritual Academy is a",
         "emphasis": "not-for-profit, volunteer-run organisation",
-        "paragraphOneAfter": " Everything we offer — courses, events, the Gurukul, outreach — is made possible by the sincere dedication of people like you.",
-        "paragraphTwo": "In the Vedic tradition, seva — selfless service — is among the highest forms of spiritual practice. By offering your time, skills, and energy to the Academy, you are not merely helping an organisation: you are walking an ancient path of devotion, discipline, and inner growth.",
-        "paragraphThree": "Volunteers work from Nepal and from around the world, contributing whatever they are able — a few hours a week or a full immersive residency at the Ashram."
+        "paragraphOneAfter": " Everything we offer (courses, events, the Gurukul, outreach) is made possible by the sincere dedication of people like you.",
+        "paragraphTwo": "In the Vedic tradition, seva (selfless service) is among the highest forms of spiritual practice. By offering your time, skills, and energy to the Academy, you are not merely helping an organisation: you are walking an ancient path of devotion, discipline, and inner growth.",
+        "paragraphThree": "Volunteers work from Nepal and from around the world, contributing whatever they are able, a few hours a week or a full immersive residency at the Ashram."
       },
       "benefits": {
         "title": "What Volunteers Receive",
@@ -103,12 +103,12 @@
         "kicker": "Ways to Serve",
         "title": "Volunteer Opportunities",
         "items": {
-          "ashram": { "title": "Ashram Seva", "description": "Offer your hands and heart at the Ashram — helping with daily upkeep, flower arrangements, kitchen service, and the sacred rhythms of ashram life.", "alt": "Volunteer arranging marigold offerings at an ashram temple" },
-          "events": { "title": "Events & Sacred Festivals", "description": "Support the preparation and running of yagyas, festivals, and spiritual gatherings — from logistics and decoration to welcoming pilgrims and guests.", "alt": "Sacred yagya fire ritual ceremony at a Nepali ashram" },
-          "teaching": { "title": "Teaching & Education", "description": "Assist with the Vedanta courses, Gurukul programmes, and meditation classes — as a teaching assistant, translator, or study guide facilitator.", "alt": "Spiritual teacher with students in an ashram garden" },
-          "digital": { "title": "Digital & Communications", "description": "Help build and maintain the Academy's digital presence — website, social media, photography, video editing, and content creation for a global audience.", "alt": "Volunteer photographer documenting ashram life" },
+          "ashram": { "title": "Ashram Seva", "description": "Offer your hands and heart at the Ashram, helping with daily upkeep, flower arrangements, kitchen service, and the sacred rhythms of ashram life.", "alt": "Volunteer arranging marigold offerings at an ashram temple" },
+          "events": { "title": "Events & Sacred Festivals", "description": "Support the preparation and running of yagyas, festivals, and spiritual gatherings, from logistics and decoration to welcoming pilgrims and guests.", "alt": "Sacred yagya fire ritual ceremony at a Nepali ashram" },
+          "teaching": { "title": "Teaching & Education", "description": "Assist with the Vedanta courses, Gurukul programmes, and meditation classes, as a teaching assistant, translator, or study guide facilitator.", "alt": "Spiritual teacher with students in an ashram garden" },
+          "digital": { "title": "Digital & Communications", "description": "Help build and maintain the Academy's digital presence: website, social media, photography, video editing, and content creation for a global audience.", "alt": "Volunteer photographer documenting ashram life" },
           "outreach": { "title": "Outreach & Community", "description": "Represent the Academy in your local community, organise satsangs, translate teachings, and help introduce seekers to the path of Mahayog.", "alt": "Diverse group gathered for a satsang community circle" },
-          "administration": { "title": "Administration & Coordination", "description": "Support the Academy's day-to-day operations — correspondence, scheduling, event coordination, and donor relations from anywhere in the world.", "alt": "Volunteers coordinating around a wooden table in an ashram" }
+          "administration": { "title": "Administration & Coordination", "description": "Support the Academy's day-to-day operations: correspondence, scheduling, event coordination, and donor relations from anywhere in the world.", "alt": "Volunteers coordinating around a wooden table in an ashram" }
         },
         "byValue": {
           "Ashram Seva": "Ashram Seva",
@@ -140,7 +140,7 @@
         "emailPlaceholder": "your@email.com",
         "role": "Area of Interest",
         "rolePlaceholder": "Select a role…",
-        "openToAny": "Open to Any — Let the Academy Decide",
+        "openToAny": "Open to Any: Let the Academy Decide",
         "message": "A Few Words About Yourself",
         "messagePlaceholder": "Tell us a little about yourself, your background, and why you wish to volunteer…",
         "submit": "Send My Expression of Interest",
@@ -178,14 +178,14 @@
       "topics": {
         "kicker": "Subject Areas",
         "title": "Topics We Offer",
-        "intro": "All topics can be adapted in depth, language, and format for your specific audience — from complete beginners to experienced practitioners.",
-        "outro": "Don't see your topic? Reach out — we are happy to develop bespoke content.",
+        "intro": "All topics can be adapted in depth, language, and format for your specific audience, from complete beginners to experienced practitioners.",
+        "outro": "Don't see your topic? Reach out; we are happy to develop bespoke content.",
         "items": {
           "meditation": "Himalayan Siddha Mahayog Meditation",
           "self": "Vedic Philosophy & the Nature of the Self",
           "stress": "Stress, the Mind & the Science of Inner Peace",
           "kundalini": "Kundalini, Prana & the Subtle Body",
-          "dharma": "Dharma — Living with Purpose & Integrity",
+          "dharma": "Dharma: Living with Purpose & Integrity",
           "ayurveda": "Ayurveda & Vedic Approaches to Wellbeing",
           "death": "Death, Consciousness & the Vedic View of Life",
           "guru": "Guru, Grace & the Path of Spiritual Surrender"
@@ -196,16 +196,16 @@
         "kicker": "How We Work",
         "title": "Programme Formats",
         "items": {
-          "keynote": { "title": "Keynote Talk", "duration": "45 – 90 min", "description": "An inspiring address on Vedic wisdom, consciousness, or the science of inner well-being — ideal for conferences, retreats, and large gatherings." },
-          "workshop": { "title": "Half-Day Workshop", "duration": "3 – 4 hours", "description": "An immersive, participatory session combining teaching, guided meditation, and Q&A — suited to yoga studios, wellness centres, and spiritual communities." },
-          "online": { "title": "Online Session", "duration": "Flexible", "description": "Bring the wisdom of the Himalayan tradition to your global audience via Zoom — accessible from anywhere in the world, for groups of any size." },
-          "workplace": { "title": "Workplace Programme", "duration": "Half or full day", "description": "A tailor-made programme for corporate teams — addressing stress, leadership, focus, and the deeper dimensions of meaningful work." },
-          "retreat": { "title": "Retreat Module", "duration": "1 – 3 days", "description": "A dedicated module woven into an existing retreat — deepening the inner dimension of any wellness or spiritual programme." },
-          "series": { "title": "Ongoing Series", "duration": "Weekly / Monthly", "description": "A structured series of sessions over several weeks or months — ideal for communities seeking sustained growth and deepening practice." }
+          "keynote": { "title": "Keynote Talk", "duration": "45 – 90 min", "description": "An inspiring address on Vedic wisdom, consciousness, or the science of inner well-being, ideal for conferences, retreats, and large gatherings." },
+          "workshop": { "title": "Half-Day Workshop", "duration": "3 – 4 hours", "description": "An immersive, participatory session combining teaching, guided meditation, and Q&A, suited to yoga studios, wellness centres, and spiritual communities." },
+          "online": { "title": "Online Session", "duration": "Flexible", "description": "Bring the wisdom of the Himalayan tradition to your global audience via Zoom, accessible from anywhere in the world, for groups of any size." },
+          "workplace": { "title": "Workplace Programme", "duration": "Half or full day", "description": "A tailor-made programme for corporate teams, addressing stress, leadership, focus, and the deeper dimensions of meaningful work." },
+          "retreat": { "title": "Retreat Module", "duration": "1 – 3 days", "description": "A dedicated module woven into an existing retreat, deepening the inner dimension of any wellness or spiritual programme." },
+          "series": { "title": "Ongoing Series", "duration": "Weekly / Monthly", "description": "A structured series of sessions over several weeks or months, ideal for communities seeking sustained growth and deepening practice." }
         }
       },
       "quote": "“Wisdom shared is wisdom multiplied. When one lamp lights another, neither loses its flame.”",
-      "quoteAttribution": "— Jagadguru Mahayogi Siddhababa",
+      "quoteAttribution": "Jagadguru Mahayogi Siddhababa",
       "audience": {
         "kicker": "Who This Is For",
         "title": "We Work With All Communities",

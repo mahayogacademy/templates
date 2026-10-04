@@ -42,17 +42,17 @@
         {
           "name": "Ida Nadi",
           "sub": "Lunar · Left",
-          "desc": "Cooling, feminine force — governs the mind, emotions, and inner stillness."
+          "desc": "Cooling, feminine force; governs the mind, emotions, and inner stillness."
         },
         {
           "name": "Sushumna",
           "sub": "Central · Supreme",
-          "desc": "The path of Kundalini's ascent — channel of liberation and divine union."
+          "desc": "The path of Kundalini's ascent, channel of liberation and divine union."
         },
         {
           "name": "Pingala Nadi",
           "sub": "Solar · Right",
-          "desc": "Warming, masculine force — governs vitality, action, and transformation."
+          "desc": "Warming, masculine force; governs vitality, action, and transformation."
         }
       ],
       "bottomLineLead": "Through Shaktipat initiation, Kundalini rises through the Sushumna,",
@@ -66,13 +66,13 @@
       "afterButton": "After Mahayog Shaktipat",
       "dormantState": "Dormant · Head Facing Down",
       "dormantTitle": "Dormant Kundalini",
-      "dormantDescription": "The Kundalini Shakti lies coiled three and a half times at the base of the spine — like a sleeping serpent. Her head faces downward, consciousness absorbed in the material world. Her immense power sleeps, awaiting the Guru's grace.",
+      "dormantDescription": "The Kundalini Shakti lies coiled three and a half times at the base of the spine, like a sleeping serpent. Her head faces downward, consciousness absorbed in the material world. Her immense power sleeps, awaiting the Guru's grace.",
       "dormantNote": "In the average person, Kundalini remains dormant throughout life. Only through a rare Enlightened Master can this power be instantly and safely awakened.",
       "awakenedState": "Awakened · Rising Through Sushumna",
       "awakenedTitle": "Awakened Kundalini",
       "awakenedDescription": "Through the Guru's Shaktipat, Kundalini awakens and turns upward. She rises through the Sushumna Nadi, piercing each chakra, dissolving all veils, until she merges with Shiva at the Crown in Samadhi.",
       "dormantSvgLabel": "Dormant",
-      "conclusion": "When Kundalini reaches the Sahasrara, individual consciousness merges with universal consciousness — this is Samadhi, the ultimate aim of all Yoga."
+      "conclusion": "When Kundalini reaches the Sahasrara, individual consciousness merges with universal consciousness. This is Samadhi, the ultimate aim of all Yoga."
     }
   }
 }

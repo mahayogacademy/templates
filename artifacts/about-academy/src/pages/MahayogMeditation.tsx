@@ -27,7 +27,7 @@ const YOGAS = [
     cx: 160, cy: 340, r: 140,
     fill: "#7a9e7e", stroke: "#5e8862",
     labelX: 105, labelY: 395,
-    desc: "Dissolution of individual consciousness into the universal through deep absorption — focusing on subtle energy centers (chakras) and the inner sound (nāda).",
+    desc: "Dissolution of individual consciousness into the universal through deep absorption, focusing on subtle energy centers (chakras) and the inner sound (nāda).",
   },
   {
     id: "raja",
@@ -35,11 +35,11 @@ const YOGAS = [
     cx: 340, cy: 340, r: 140,
     fill: "#b8892a", stroke: "#9d7422",
     labelX: 395, labelY: 395,
-    desc: "The royal path of meditation — mastery of the mind through concentration, contemplation, and ultimate absorption (samādhi), leading to direct Self-realization.",
+    desc: "The royal path of meditation, mastery of the mind through concentration, contemplation, and ultimate absorption (samādhi), leading to direct Self-realization.",
   },
 ];
 
-const MAHAYOG_DESC = "Mahāyog naturally integrates all four yoga paths. As Kundalini awakens through Shaktipat initiation, each yoga unfolds organically within the practitioner — without effort or deliberate technique.";
+const MAHAYOG_DESC = "Mahāyog naturally integrates all four yoga paths. As Kundalini awakens through Shaktipat initiation, each yoga unfolds organically within the practitioner, without effort or deliberate technique.";
 
 function VennDiagram() {
   const [hovered, setHovered] = useState<string | null>(null);
@@ -141,7 +141,7 @@ const BENEFIT_CATEGORIES = [
         icon: "transform",
         title: "Positive Transformation",
         subtitle: "Renewed Outlook",
-        desc: "Negative habits lose their grip; joy, optimism, and resilience arise — not as forced attitudes, but as the result of genuine inner fulfillment.",
+        desc: "Negative habits lose their grip; joy, optimism, and resilience arise, not as forced attitudes, but as the result of genuine inner fulfillment.",
       },
       {
         icon: "relief",
@@ -159,7 +159,7 @@ const BENEFIT_CATEGORIES = [
         icon: "ajapa",
         title: "Ajapa Japa",
         subtitle: "Effortless Divine Name",
-        desc: "The sacred primordial Name (Rām) begins reverberating inside continuously. 'Without japa, the japa happens' — whether working, resting, or sleeping.",
+        desc: "The sacred primordial Name (Rām) begins reverberating inside continuously. 'Without japa, the japa happens', whether working, resting, or sleeping.",
       },
       {
         icon: "nada",
@@ -257,19 +257,19 @@ const FAQS = [
   },
   {
     q: "How to Awaken the Kundalini Safely?",
-    a: "Through Guru Grace (The Automatic Method): Jagadguru Mahayogi Siddhababa can awaken a seeker's Kundalini through touch, sight, mantra, or pure intention. This initiation — known as Shaktipat — sparks automatic deep purification, heightened awareness, and accelerated transformation.\n\nWith the guidance of an enlightened Master, Kundalini rises naturally, safely, and in alignment with the seeker's individual journey.\n\nPersonal Effort (The Manual Method): Many attempt to awaken Kundalini through books or online guides. This approach carries significant risks without proper guidance — the energy is potent and can cause physical, emotional, and psychological imbalances if not properly directed.",
+    a: "Through Guru Grace (The Automatic Method): Jagadguru Mahayogi Siddhababa can awaken a seeker's Kundalini through touch, sight, mantra, or pure intention. This initiation, known as Shaktipat, sparks automatic deep purification, heightened awareness, and accelerated transformation.\n\nWith the guidance of an enlightened Master, Kundalini rises naturally, safely, and in alignment with the seeker's individual journey.\n\nPersonal Effort (The Manual Method): Many attempt to awaken Kundalini through books or online guides. This approach carries significant risks without proper guidance. The energy is potent and can cause physical, emotional, and psychological imbalances if not properly directed.",
   },
   {
     q: "What happens once Kundalini is Awakened?",
-    a: "After awakening, the practitioner becomes the observer during meditation. Experiences depend on where the Kundalini focuses across the three body types:\n\n• Physical Body — Gross sensations such as automatic asanas, mudras, shaking, and mantra recitation.\n• Subtle Body — Inner visualizations, energy flow through the 72,000 nāḍīs (energy channels).\n• Causal Body — Deep internal transformation through the cleansing of Samskaras, felt as growing contentment and inner peace.\n\nEach individual's experience will be unique, as the Kundalini moves through the chakra system according to the practitioner's individual constitution.",
+    a: "After awakening, the practitioner becomes the observer during meditation. Experiences depend on where the Kundalini focuses across the three body types:\n\n• Physical Body: Gross sensations such as automatic asanas, mudras, shaking, and mantra recitation.\n• Subtle Body: Inner visualizations, energy flow through the 72,000 nāḍīs (energy channels).\n• Causal Body: Deep internal transformation through the cleansing of Samskaras, felt as growing contentment and inner peace.\n\nEach individual's experience will be unique, as the Kundalini moves through the chakra system according to the practitioner's individual constitution.",
   },
   {
     q: "What are the Stages of Kundalini Awakening?",
-    a: "Kundalini awakening is not a single moment, but a gradual inner unfolding through three broad phases:\n\n1. Awakening Begins — During Mahayog Meditation training, the Guru raises the Kundalini from its dormant position. Practitioners often report increased clarity, sensitivity, and awareness of inner movement.\n\n2. Purification — As inner energy becomes active, unresolved impressions surface. The Kundalini purifies body and mind. Emotional patterns begin to be released; dreams become more vivid; awareness refines.\n\n3. Integration — The flow of energy stabilizes. Awareness becomes naturally expressed through daily life — characterized by steadiness, discernment, and ease. Inner silence and clarity begin to inform relationships, work, and service.",
+    a: "Kundalini awakening is not a single moment, but a gradual inner unfolding through three broad phases:\n\n1. Awakening Begins: During Mahayog Meditation training, the Guru raises the Kundalini from its dormant position. Practitioners often report increased clarity, sensitivity, and awareness of inner movement.\n\n2. Purification: As inner energy becomes active, unresolved impressions surface. The Kundalini purifies body and mind. Emotional patterns begin to be released; dreams become more vivid; awareness refines.\n\n3. Integration: The flow of energy stabilizes. Awareness becomes naturally expressed through daily life, characterized by steadiness, discernment, and ease. Inner silence and clarity begin to inform relationships, work, and service.",
   },
   {
     q: "What is the Chakra System?",
-    a: "Chakras are subtle energy centers — focal points of consciousness, formed at the junctions where the three main subtle energy channels (sushumna, ida, and pingala) converge.\n\nIn Mahayog, chakras are not stimulated or controlled. Through the natural rising of Kundalini, they are engaged as needed for the practitioner. While over 32,000 chakras exist, seven are considered primary:\n\nMuladhara (base of spine) — Stability, grounding\nSvadhisthana (lower abdomen) — Flow, creativity\nManipur (solar plexus) — Will, inner strength\nAnahata (heart) — Compassion, balance\nVishuddha (throat) — Expression, truthfulness\nAjna (between eyebrows) — Insight, perception\nSahasrara (crown) — Stillness, unity, expanded awareness",
+    a: "Chakras are subtle energy centers, focal points of consciousness, formed at the junctions where the three main subtle energy channels (sushumna, ida, and pingala) converge.\n\nIn Mahayog, chakras are not stimulated or controlled. Through the natural rising of Kundalini, they are engaged as needed for the practitioner. While over 32,000 chakras exist, seven are considered primary:\n\nMuladhara (base of spine): Stability, grounding\nSvadhisthana (lower abdomen): Flow, creativity\nManipur (solar plexus): Will, inner strength\nAnahata (heart): Compassion, balance\nVishuddha (throat): Expression, truthfulness\nAjna (between eyebrows): Insight, perception\nSahasrara (crown): Stillness, unity, expanded awareness",
   },
 ];
 
@@ -425,7 +425,7 @@ export default function MahayogMeditation() {
               Meditation is a process of inner alignment, where the mind naturally settles and awareness turns toward its source.
             </p>
             <p className="text-base leading-relaxed text-[#5a5248] mb-4">
-              Its ultimate aim is to realize the true Self and Ultimate Reality—freeing oneself from ignorance and ego. Along the way, practitioners often experience:
+              Its ultimate aim is to realize the true Self and Ultimate Reality, freeing oneself from ignorance and ego. Along the way, practitioners often experience:
             </p>
             <div className="space-y-2">
               {[
@@ -502,7 +502,7 @@ export default function MahayogMeditation() {
                 The Practitioner as Observer
               </h3>
               <p className="text-base leading-relaxed text-[#5a5248] mb-5">
-                In Mahayog, the practitioner is not an active "doer" but an "observer" — meditative experiences and states manifest automatically. This practice cannot be learned from books alone; it is awakened experientially through <span className="text-[#b8892a] font-semibold italic">Shaktipat</span> initiation.
+                In Mahayog, the practitioner is not an active "doer" but an "observer"; meditative experiences and states manifest automatically. This practice cannot be learned from books alone; it is awakened experientially through <span className="text-[#b8892a] font-semibold italic">Shaktipat</span> initiation.
               </p>
               <p className="text-base leading-relaxed text-[#5a5248] mb-5">
                 Upon receiving <span className="text-[#b8892a] font-semibold italic">Shaktipat</span> Dīkṣā, a spark is transmitted that awakens the dormant Kundalini energy coiled at the base of the spine. The Kundalini Shakti begins to rise through the subtle chakra system, purifying and opening the seeker's inner energy channels (nāḍīs).
@@ -582,7 +582,7 @@ export default function MahayogMeditation() {
               Register for the Workshop
               <ArrowRight className="w-4 h-4" strokeWidth={2} />
             </a>
-            <p className="text-xs text-white/50 mt-4">Upcoming dates available — limited places per retreat.</p>
+            <p className="text-xs text-white/50 mt-4">Upcoming dates available; limited places per retreat.</p>
           </div>
 
         </div>
@@ -683,10 +683,10 @@ export default function MahayogMeditation() {
                 Ancient Origins & Revival
               </h2>
               <p className="text-base leading-relaxed text-[#5a5248] mb-5">
-                Himalayan Siddha Mahāyog is the revival of Surat-Śhabda Yoga — literally the "union of the soul (surat) with the divine Word or sound (shabd)." Communion with the divine Sound Current is known to be the only effective means for liberating the soul, according to spiritual luminaries such as Guru Nanak.
+                Himalayan Siddha Mahāyog is the revival of Surat-Śhabda Yoga, literally the "union of the soul (surat) with the divine Word or sound (shabd)." Communion with the divine Sound Current is known to be the only effective means for liberating the soul, according to spiritual luminaries such as Guru Nanak.
               </p>
               <p className="text-base leading-relaxed text-[#5a5248] mb-5">
-                Nearly 600–700 years ago, the great Saint Jagadguru Ramanandacharya propagated this divine knowledge for the upliftment of people. His lineage included luminaries such as Kabir, Ravidas, Tulsidas, and Mira Bai — all of whom emphasized that sincere chanting of the Divine Name and listening to the inner sound can lead to the highest realization.
+                Nearly 600–700 years ago, the great Saint Jagadguru Ramanandacharya propagated this divine knowledge for the upliftment of people. His lineage included luminaries such as Kabir, Ravidas, Tulsidas, and Mira Bai, all of whom emphasized that sincere chanting of the Divine Name and listening to the inner sound can lead to the highest realization.
               </p>
               <p className="text-base leading-relaxed text-[#5a5248] mb-8">
                 Over time, this inner yogic science became esoteric, surviving only among a few Himalayan sages for 200–400 years, rarely taught openly. Its contemporary resurgence is considered a divine blessing for humanity.
@@ -695,7 +695,7 @@ export default function MahayogMeditation() {
                 <div className="flex-1">
                   <span className="uppercase tracking-[0.2em] text-xs text-[#b8892a] font-semibold block mb-3">Revival by the Guru</span>
                   <p className="text-base leading-relaxed text-[#5a5248]">
-                    In the present era, Surat-Śhabda Yoga has been re-introduced as Himalayan Siddha Mahayog by <strong className="text-[#3d3830]">Anant Shri Vibhushit Jagadguru Ramanandacharya Swami Ramakrishnacharya Ji Maharaj</strong> — known to devotees as Jagadguru Mahayogi Siddhababa. His Holiness is recognized for his mastery of samādhi and his unique ability to transmit that state to others. Under his guidance, thousands have received Kundalini awakening and advanced spiritual progression.
+                    In the present era, Surat-Śhabda Yoga has been re-introduced as Himalayan Siddha Mahayog by <strong className="text-[#3d3830]">Anant Shri Vibhushit Jagadguru Ramanandacharya Swami Ramakrishnacharya Ji Maharaj</strong>, known to devotees as Jagadguru Mahayogi Siddhababa. His Holiness is recognized for his mastery of samādhi and his unique ability to transmit that state to others. Under his guidance, thousands have received Kundalini awakening and advanced spiritual progression.
                   </p>
                   <a
                     href="#"
@@ -707,7 +707,7 @@ export default function MahayogMeditation() {
                 </div>
                 <img
                   src="/images/gurudev-sketch.png"
-                  alt="Jagadguru Mahayogi Siddhababa — sketch portrait"
+                  alt="Jagadguru Mahayogi Siddhababa, sketch portrait"
                   className="w-32 shrink-0 rounded-xl object-cover shadow-sm"
                 />
               </div>
@@ -795,7 +795,7 @@ export default function MahayogMeditation() {
               <span className="text-sm text-[#7a7068] hover:text-[#b8892a] transition-colors cursor-pointer">About the Academy</span>
             </Link>
             <span className="text-sm text-[#7a7068]">·</span>
-            <p className="text-xs text-[#9a8f84]">A not-for-profit, volunteer-run organization — Nepal</p>
+            <p className="text-xs text-[#9a8f84]">A not-for-profit, volunteer-run organization, Nepal</p>
           </div>
         </div>
       </footer>

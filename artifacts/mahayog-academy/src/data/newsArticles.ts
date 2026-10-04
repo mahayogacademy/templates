@@ -43,7 +43,7 @@ const NEWS_TRANSLATIONS: Partial<Record<LanguageCode, Record<string, NewsTransla
 const NEWS_ARTICLES: NewsArticle[] = [
   {
     id: "n-tapovan",
-    title: "Siddhababa Defends Tapovan — No Cement Jungle, No Encroachment",
+    title: "Siddhababa Defends Tapovan: No Cement Jungle, No Encroachment",
     subtitle: "As reported in Loknaama and Punya Nagari · 6 December 2025",
     excerpt:
       "Jagadguru Mahayogi Siddhababa has issued two firm warnings ahead of Kumbhmela 2025: the sacred Tapovan in Nashik will not become a commercial zone, and any encroachment on its holy grounds will face strong resistance.",
@@ -54,11 +54,11 @@ const NEWS_ARTICLES: NewsArticle[] = [
     content: [
       {
         type: "p",
-        text: "Nashik's Tapovan — the ancient forest sanctuary at Trimbakeshwar — has for centuries been home to saints, sages, and ascetics. It is a living tapas-bhumi: a land of intense spiritual practice, whose sacred character has endured through every era of Indian history. As preparations begin for Kumbhmela 2025, Jagadguru Mahayogi Siddhababa has made it unmistakably clear that this sacred heritage must not be compromised.",
+        text: "Nashik's Tapovan, the ancient forest sanctuary at Trimbakeshwar, has for centuries been home to saints, sages, and ascetics. It is a living tapas-bhumi: a land of intense spiritual practice, whose sacred character has endured through every era of Indian history. As preparations begin for Kumbhmela 2025, Jagadguru Mahayogi Siddhababa has made it unmistakably clear that this sacred heritage must not be compromised.",
       },
       {
         type: "quote",
-        text: "Tapovan will not become a cement jungle. This is sacred land — the home of saints and the inheritance of every seeker. No commercial complex, no exhibition centre, no encroachment will be permitted here.",
+        text: "Tapovan will not become a cement jungle. This is sacred land, the home of saints and the inheritance of every seeker. No commercial complex, no exhibition centre, no encroachment will be permitted here.",
       },
       {
         type: "h2",
@@ -70,7 +70,7 @@ const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         type: "p",
-        text: "Siddhababa stated that Tapovan's spiritual atmosphere has been preserved for thousands of years precisely because it has been kept free from commercial activity. The presence of saints, the continuity of penance, and the unbroken current of devotion that flows through this land are its real wealth — and that wealth cannot be exchanged for short-term convenience or administrative ambition.",
+        text: "Siddhababa stated that Tapovan's spiritual atmosphere has been preserved for thousands of years precisely because it has been kept free from commercial activity. The presence of saints, the continuity of penance, and the unbroken current of devotion that flows through this land are its real wealth, and that wealth cannot be exchanged for short-term convenience or administrative ambition.",
       },
       {
         type: "h2",
@@ -78,7 +78,7 @@ const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         type: "p",
-        text: "In a separate address, Siddhababa also spoke about what he called the 'encroachment' of an urban, commercial mindset into sacred territory. He called upon the Maharashtra state government to begin immediate and careful planning — not for footfall management or infrastructure projects — but for the preservation of Tapovan's spiritual integrity.",
+        text: "In a separate address, Siddhababa also spoke about what he called the 'encroachment' of an urban, commercial mindset into sacred territory. He called upon the Maharashtra state government to begin immediate and careful planning, not for footfall management or infrastructure projects, but for the preservation of Tapovan's spiritual integrity.",
       },
       {
         type: "p",
@@ -94,11 +94,11 @@ const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         type: "p",
-        text: "Siddhababa called on administrators to take seriously the voices of the saint community and to approach Kumbhmela planning with the gravity it deserves. He expressed confidence that, with proper planning and genuine respect for the sacred, Kumbhmela 2025 could be a landmark moment — but only if the spiritual foundation of the event is placed above commercial convenience.",
+        text: "Siddhababa called on administrators to take seriously the voices of the saint community and to approach Kumbhmela planning with the gravity it deserves. He expressed confidence that, with proper planning and genuine respect for the sacred, Kumbhmela 2025 could be a landmark moment, but only if the spiritual foundation of the event is placed above commercial convenience.",
       },
       {
         type: "p",
-        text: "He also asked devotees and members of the public to remain vigilant and to raise their voices wherever the sacred character of Tapovan or any pilgrimage site is at risk. The protection of sacred space, he said, is not merely a religious matter — it is a civilisational one.",
+        text: "He also asked devotees and members of the public to remain vigilant and to raise their voices wherever the sacred character of Tapovan or any pilgrimage site is at risk. The protection of sacred space, he said, is not merely a religious matter; it is a civilisational one.",
       },
       {
         type: "h2",
@@ -111,20 +111,20 @@ const NEWS_ARTICLES: NewsArticle[] = [
       {
         type: "image",
         src: `${b}images/news-tapovan-cement.jpg`,
-        alt: "Loknaama newspaper coverage — Tapovan statement",
+        alt: "Loknaama newspaper coverage: Tapovan statement",
         caption: "Loknaama, Nashik Edition · 6 December 2025",
       },
       {
         type: "image",
         src: `${b}images/news-tapovan-encroachment.jpg`,
-        alt: "Punya Nagari newspaper coverage — Tapovan statement",
+        alt: "Punya Nagari newspaper coverage: Tapovan statement",
         caption: "Punya Nagari, Nashik Edition · 6 December 2025 · Page 02",
       },
     ],
   },
   {
     id: "n-goda-parikrama",
-    title: "Godavari Parikrama Begins — 500+ Saints from Across India and the World",
+    title: "Godavari Parikrama Begins: 500+ Saints from Across India and the World",
     subtitle: "As reported in Punya Nagari · 6 December 2025",
     excerpt:
       "The sacred circumambulation of the Godavari River has commenced at Trimbakeshwar, with over 500 saints, mahantas, and mahavishvas from India and abroad taking part.",
@@ -135,11 +135,11 @@ const NEWS_ARTICLES: NewsArticle[] = [
     content: [
       {
         type: "p",
-        text: "The sacred Godavari Parikrama — a pilgrimage in circumambulation of the holy Godavari River from its source at Trimbakeshwar — has formally commenced. Over five hundred saints, mahantas, and mahavishvas from across India and beyond have gathered to participate in what is being described as a rare and historic pilgrimage of its scale.",
+        text: "The sacred Godavari Parikrama, a pilgrimage in circumambulation of the holy Godavari River from its source at Trimbakeshwar, has formally commenced. Over five hundred saints, mahantas, and mahavishvas from across India and beyond have gathered to participate in what is being described as a rare and historic pilgrimage of its scale.",
       },
       {
         type: "quote",
-        text: "This parikrama is not simply a ritual journey. It is a moving satsang — a collective invocation of the divine grace that flows through the Godavari, and a symbol of the unity of our sacred tradition.",
+        text: "This parikrama is not simply a ritual journey. It is a moving satsang, a collective invocation of the divine grace that flows through the Godavari, and a symbol of the unity of our sacred tradition.",
       },
       {
         type: "h2",
@@ -147,7 +147,7 @@ const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         type: "p",
-        text: "The parikrama began at Trimbakeshwar — the ancient seat of one of the twelve Jyotirlingas — on 6 December 2025, Saturday. The gathering of saints from four directions of India under a single banner of devotion is, organisers note, itself an extraordinary event: prior Godavari parikramas of this scale and participation are rare in recent memory.",
+        text: "The parikrama began at Trimbakeshwar, the ancient seat of one of the twelve Jyotirlingas, on 6 December 2025, Saturday. The gathering of saints from four directions of India under a single banner of devotion is, organisers note, itself an extraordinary event: prior Godavari parikramas of this scale and participation are rare in recent memory.",
       },
       {
         type: "p",
@@ -159,7 +159,7 @@ const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         type: "p",
-        text: "Peethadhishwar Siddhababa clearly outlined three objectives of the parikrama: the promotion of cultural exchange, the strengthening of national unity, and the fostering of spiritual consciousness throughout society. He expressed that the parikrama, through its movement across the Godavari's course, would inspire spiritual awareness in all who witness it — whether they join on foot or simply watch from the banks.",
+        text: "Peethadhishwar Siddhababa clearly outlined three objectives of the parikrama: the promotion of cultural exchange, the strengthening of national unity, and the fostering of spiritual consciousness throughout society. He expressed that the parikrama, through its movement across the Godavari's course, would inspire spiritual awareness in all who witness it, whether they join on foot or simply watch from the banks.",
       },
       {
         type: "list",
@@ -172,7 +172,7 @@ const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         type: "h2",
-        text: "Conclusion at Trimbak — 21 December",
+        text: "Conclusion at Trimbak: 21 December",
       },
       {
         type: "p",
@@ -180,7 +180,7 @@ const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         type: "p",
-        text: "Among the key figures present at the commencement were the Mahant of Lakshminarayan Bada Mandir Ramsnehdas Maharaj, Shankardasji Maharaj of Hanuman Mandir (Karanjali), and the Chairman of Jagadguru Ramanandacharya Sevapeeth Nepal — Babu Raja — along with many other distinguished saints and scholars.",
+        text: "Among the key figures present at the commencement were the Mahant of Lakshminarayan Bada Mandir Ramsnehdas Maharaj, Shankardasji Maharaj of Hanuman Mandir (Karanjali), and the Chairman of Jagadguru Ramanandacharya Sevapeeth Nepal, Babu Raja, along with many other distinguished saints and scholars.",
       },
       {
         type: "h2",
@@ -193,7 +193,7 @@ const NEWS_ARTICLES: NewsArticle[] = [
       {
         type: "image",
         src: `${b}images/news-goda-parikrama.jpg`,
-        alt: "Punya Nagari newspaper coverage — Godavari Parikrama",
+        alt: "Punya Nagari newspaper coverage: Godavari Parikrama",
         caption: "Punya Nagari, Nashik Edition · 6 December 2025 · Page 08",
       },
     ],
