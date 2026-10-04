@@ -347,10 +347,10 @@ export default function MahayogMeditation() {
               <span className="uppercase tracking-[0.25em] text-xs text-[#b8892a] font-medium">{t("meditation.howItWorks.kicker")}</span>
               <h3 className="font-['Cormorant_Garamond'] text-3xl font-light text-[#3d3830] mt-2 mb-5 leading-snug">{t("meditation.howItWorks.title")}</h3>
               <p className="text-base leading-relaxed text-[#5a5248] mb-5">
-                {t("meditation.howItWorks.p1a")}<span className="text-[#b8892a] font-semibold italic">{t("meditation.howItWorks.shaktipat")}</span>{t("meditation.howItWorks.p1b")}
+                {t("meditation.howItWorks.p2a")}<span className="text-[#b8892a] font-semibold italic">{t("meditation.howItWorks.shaktipat2")}</span>{t("meditation.howItWorks.p2b")}
               </p>
               <p className="text-base leading-relaxed text-[#5a5248] mb-5">
-                {t("meditation.howItWorks.p2a")}<span className="text-[#b8892a] font-semibold italic">{t("meditation.howItWorks.shaktipat2")}</span>{t("meditation.howItWorks.p2b")}
+                {t("meditation.howItWorks.p1a")}<span className="text-[#b8892a] font-semibold italic">{t("meditation.howItWorks.shaktipat")}</span>{t("meditation.howItWorks.p1b")}
               </p>
               <p className="text-base leading-relaxed text-[#5a5248]">{t("meditation.howItWorks.p3")}</p>
             </div>
