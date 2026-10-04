@@ -135,9 +135,6 @@ export default function ChakraNadi() {
                       <p className="uppercase tracking-[0.2em] text-[10px] text-[#9a8070] font-medium">{chakraLabels[hovered!]}</p>
                     </div>
                   </div>
-                  <p className="font-['Cormorant_Garamond'] text-2xl leading-tight" style={{ color: active.color }}>
-                    {active.sanskrit}
-                  </p>
                 </div>
                 <div className="h-px mb-5" style={{ background: `${active.color}25` }} />
                 <p className="uppercase tracking-[0.22em] text-[10px] text-[#9a8070] font-medium mb-1">{t("miscUI.chakra.element")}</p>
@@ -305,7 +302,6 @@ export default function ChakraNadi() {
                     <p className="uppercase tracking-[0.18em] text-[10px] text-[#9a8070] font-medium">{chakraLabels[i]}</p>
                   </div>
                 </div>
-                <p className="font-['Cormorant_Garamond'] text-xl leading-tight" style={{ color: c.color }}>{c.sanskrit}</p>
               </div>
               {hovered === i && (
                 <div className="mt-4 pt-4 space-y-3" style={{ borderTop: `1px solid ${c.color}25` }}>

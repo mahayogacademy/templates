@@ -187,9 +187,6 @@ export default function KundaliniRising() {
                 <p className="font-['Cormorant_Garamond'] font-light leading-tight mb-1" style={{ fontSize: "clamp(1.6rem,5vw,1.9rem)", color: "#e0ccaa" }}>
                   {t("miscUI.kundalini.awakenedTitle")}
                 </p>
-                <p className="hidden md:block font-['Cormorant_Garamond'] italic mb-3" style={{ fontSize: 14, color: "#d9c7a5" }}>
-                  जागृत कुण्डलिनी
-                </p>
                 <div className="h-px w-7 mx-auto mb-4" style={{ background: "#4a3a18" }} />
                 <p className="text-base leading-relaxed" style={{ color: "#e9dcc4", lineHeight: 1.8 }}>
                   {t("miscUI.kundalini.awakenedDescription")}
@@ -362,9 +359,6 @@ export default function KundaliniRising() {
                        {chakraLabels[i]}
                     </p>
                   </div>
-                   <p className="font-['Cormorant_Garamond'] flex-shrink-0 m-0" style={{ fontSize: 15, color: act ? c.bright : "#d9c7a5", transition: "color .4s" }}>
-                    {c.sk}
-                  </p>
                 </div>
               );
             })}
