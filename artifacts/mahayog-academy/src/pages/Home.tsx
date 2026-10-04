@@ -408,7 +408,7 @@ export default function Home() {
               <img
                 src={`${b}images/gurudev-photo.png`}
                 alt={t("home.guru.alt")}
-                className="absolute inset-0 w-full h-full object-cover object-top"
+                className="absolute inset-0 w-full h-full object-cover object-[50%_20%] md:object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent from-50% via-transparent via-65% to-[#faf9f6] hidden md:block" />
             </div>
