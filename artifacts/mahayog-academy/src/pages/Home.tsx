@@ -96,7 +96,7 @@ export default function Home() {
     },
     {
       key: "service",
-      href: "/projects",
+      href: "/volunteer",
       img: `${b}images/selfless-service.jpg`,
       overlay: "bg-gradient-to-t from-[#1a0f05]/50 to-transparent",
     },
@@ -289,7 +289,6 @@ export default function Home() {
           </p>
           <div className="text-base text-[#6a6058] leading-relaxed max-w-xl mx-auto border-t border-b border-[#b8892a]/30 py-5 tracking-wide space-y-4">
             <p>{t("home.mission.support")}</p>
-            <p>{t("home.mission.support2")}</p>
           </div>
         </div>
       </section>
@@ -334,7 +333,7 @@ export default function Home() {
                       <h3 className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2e2820] mb-2 leading-snug">{label}</h3>
                       <p className="text-sm text-[#6a6058] leading-relaxed flex-1">{desc}</p>
                       <div className="flex items-center gap-1.5 mt-4 text-[#b8892a] text-xs font-medium uppercase tracking-wider">
-                        <span>{t("home.paths.cta")}</span>
+                        <span>{t(path.key === "meditation" ? "home.paths.joinNow" : "home.paths.cta")}</span>
                         <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
                       </div>
                     </div>
@@ -388,7 +387,7 @@ export default function Home() {
                       <h3 className="font-['Cormorant_Garamond'] text-xl font-semibold text-[#2e2820] mb-3 leading-snug">{label}</h3>
                       <p className="text-base text-[#6a6058] leading-relaxed flex-1">{desc}</p>
                       <div className="flex items-center gap-1.5 mt-5 text-[#b8892a] text-xs font-medium uppercase tracking-wider group-hover:gap-2.5 transition-all">
-                        <span>{t("home.paths.cta")}</span>
+                        <span>{t(path.key === "meditation" ? "home.paths.joinNow" : "home.paths.cta")}</span>
                         <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
                       </div>
                     </div>
@@ -409,7 +408,7 @@ export default function Home() {
               <img
                 src={`${b}images/gurudev-photo.png`}
                 alt={t("home.guru.alt")}
-                className="absolute inset-0 w-full h-full object-cover object-center"
+                className="absolute inset-0 w-full h-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent from-50% via-transparent via-65% to-[#faf9f6] hidden md:block" />
             </div>
@@ -531,8 +530,8 @@ export default function Home() {
             {/* Card 1 — Gurukul */}
             <Link href="/gurukul">
               <div className="snap-start shrink-0 w-[82vw] group bg-white rounded-2xl border border-[#e8dece] overflow-hidden flex flex-col cursor-pointer">
-                <div className="relative h-48 overflow-hidden">
-                  <img src={`${b}images/gurukul-hero.png`} alt={t("home.projects.gurukul.alt")} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                <div className="relative aspect-[3013/1392] overflow-hidden">
+                  <img src={`${b}images/gurukul-students-shaktipat.jpg`} alt={t("home.projects.gurukul.alt")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f05]/60 to-transparent" />
                   <span className="absolute top-4 left-4 text-xs uppercase tracking-[0.2em] text-[#e8c56a] font-semibold bg-[#1a0f05]/50 px-2.5 py-1 rounded-full">{t("home.projects.gurukul.tag")}</span>
                 </div>
@@ -630,8 +629,8 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8">
             <Link href="/gurukul">
               <div className="group bg-white rounded-2xl border border-[#e8dece] hover:shadow-xl hover:shadow-[#b8892a]/10 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden flex flex-col h-full cursor-pointer">
-                <div className="relative h-52 overflow-hidden">
-                  <img src={`${b}images/gurukul-hero.png`} alt={t("home.projects.gurukul.alt")} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                <div className="relative aspect-[3013/1392] overflow-hidden">
+                  <img src={`${b}images/gurukul-students-shaktipat.jpg`} alt={t("home.projects.gurukul.alt")} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f05]/60 to-transparent" />
                   <span className="absolute top-4 left-4 text-sm uppercase tracking-[0.25em] text-[#e8c56a] font-semibold bg-[#1a0f05]/50 px-3 py-1 rounded-full">{t("home.projects.gurukul.tag")}</span>
                 </div>

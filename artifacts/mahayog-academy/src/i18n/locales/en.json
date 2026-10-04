@@ -72,13 +72,12 @@
       "eyebrow": "Our Purpose",
       "lead": "Awakening the Dormant Power Within You.",
       "leadSub": "Himalayan Siddha Mahayog Meditation",
-      "support": "Experience a powerful and complete meditation science in which Kundalini, the life-force sleeping within, is awakened automatically through Shaktipat initiation.",
-      "support2": "This living transmission flows through His Holiness Jagadguru Mahayogi Siddhababa, a rare Enlightened Yogi of the Himalayas."
+      "support": "Experience a powerful and complete spiritual science in which Kundalini, the life-force sleeping within, is awakened through Shaktipat, taking you into a deep meditative state of stillness and beyond."
     },
     "pillars": {
       "mahayog": {
         "title": "Mahayog",
-        "desc": "The ancient meditation of automatic Kundalini awakening",
+        "desc": "Ancient knowledge of Kundalini awakening for modern times",
         "cta": "Explore"
       },
       "mahayogi": {
@@ -98,11 +97,12 @@
       "eyebrow": "Your Path Awaits",
       "heading": "Paths to Inner Transformation",
       "cta": "Explore",
+      "joinNow": "JOIN NOW",
       "items": {
         "meditation": {
           "label": "Himalayan Siddha Mahayog",
           "sub": "Meditation & Inner Awakening",
-          "desc": "Receive Shaktipat initiation and experience the automatic awakening of Kundalini — effortlessly integrating all four yoga paths as taught by Siddhababa."
+          "desc": "Receive Shaktipat initiation and experience awakening of Kundalini. Start your journey of healing, spiritual development & self-realization."
         },
         "ashram": {
           "label": "Ashram and Yogic Life",
@@ -220,7 +220,7 @@
       "headingLine1": "Every offering sustains",
       "headingLine2": "a sacred flame",
       "body": "The Academy runs entirely through the generosity of devotees and well-wishers worldwide. Your gift — however modest — allows us to continue serving.",
-      "ctaDana": "Offer Dana",
+      "ctaDana": "Donate",
       "ctaVolunteer": "Volunteer Your Time"
     },
     "closing": {
