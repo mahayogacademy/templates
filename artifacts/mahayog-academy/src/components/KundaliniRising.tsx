@@ -187,7 +187,7 @@ export default function KundaliniRising() {
                 <p className="font-['Cormorant_Garamond'] font-light leading-tight mb-1" style={{ fontSize: "clamp(1.6rem,5vw,1.9rem)", color: "#e0ccaa" }}>
                   {t("miscUI.kundalini.awakenedTitle")}
                 </p>
-                <p className="font-['Cormorant_Garamond'] italic mb-3" style={{ fontSize: 14, color: "#d9c7a5" }}>
+                <p className="hidden md:block font-['Cormorant_Garamond'] italic mb-3" style={{ fontSize: 14, color: "#d9c7a5" }}>
                   जागृत कुण्डलिनी
                 </p>
                 <div className="h-px w-7 mx-auto mb-4" style={{ background: "#4a3a18" }} />
@@ -199,7 +199,7 @@ export default function KundaliniRising() {
           </div>
 
           {/* CENTRE — SVG spine (hidden in before state) */}
-          <div className={`flex-shrink-0 ${!isAfter ? "hidden" : ""}`}>
+          <div className={`w-[280px] max-w-full md:w-auto flex-shrink-0 ${!isAfter ? "hidden" : ""}`}>
             <svg viewBox="0 0 260 670" width={220} height={567} overflow="visible">
               <defs>
                 {CHAKRAS.map((c, i) => (
@@ -295,6 +295,31 @@ export default function KundaliniRising() {
                 );
               })}
 
+              {/* Mobile labels stay aligned with their chakra points. */}
+              {isAfter && (
+                <g className="md:hidden">
+                  {CHAKRAS.map((c, i) => {
+                    const cy = CHAKRA_Y[i];
+                    const active = activeChakras.has(i);
+                    const color = active ? c.bright : "#e9dcc4";
+                    return (
+                      <g key={c.name}>
+                        <line x1={172} y1={cy} x2={186} y2={cy}
+                          stroke={active ? c.glow : "#67543a"} strokeWidth={1} />
+                        <text x={194} y={cy - 3} fill={color} fontSize={18}
+                          fontFamily="Cormorant Garamond, serif">
+                          {c.name}
+                        </text>
+                        <text x={194} y={cy + 14} fill={color} fontSize={12}
+                          fontFamily="Inter, sans-serif">
+                          {c.en}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </g>
+              )}
+
               {/* Dormant coil */}
               {!isAfter && (
                 <g>
@@ -312,7 +337,7 @@ export default function KundaliniRising() {
           </div>
 
           {/* RIGHT — chakra name list */}
-          <div className={`w-full md:w-52 flex-shrink-0 pl-8 md:pl-0 ${!isAfter ? "hidden" : ""}`}>
+          <div className={`hidden md:w-52 flex-shrink-0 ${isAfter ? "md:block" : ""}`}>
             {CHAKRAS.map((c, i) => {
               const act = activeChakras.has(i);
               return (
