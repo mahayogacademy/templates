@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "vI1o5_OizYR0kGuYKvOjQ"
@@ -798,3 +797,17 @@ id = "yCAqpIc3q4Wd4FMioum2e"
 uri = "file://attached_assets/generated_images/kundalini-serene-bg.png"
 type = "image"
 title = "kundalini serene background"
+
+[[outputs]]
+id = "FUhW1tOksT7mMZ69ErexR"
+uri = "file://exports/mahayog-academy-nepali-website-text.docx"
+type = "word_document"
+title = "Full Nepali Website Text"
+description = "Editable Word document organized by page and section, including FAQs, forms, eight teaching articles, two news articles, and reference labels for your language editor."
+logical_id = "097fd955-b165-4441-9f38-0c9d5fe44b7a"
+content_hash = "sha256:8443cdbce29d368890d27d7e4a7d64c8c6a3f68600b79b655804c157b2bef280"
+size = 159706
+mtime_ms = 1791158941163
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:2b3d15cf-9158-4234-a9a3-b1b8d901a0fe/097fd955-b165-4441-9f38-0c9d5fe44b7a/bead82be-9dea-4f5d-b3c2-f368e21f5379"
+storage_version_token = "1791158947902243"
+content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"

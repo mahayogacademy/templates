@@ -4,3 +4,4 @@
 - [Direct artifact builds](direct-artifact-builds.md) — shell builds do not inherit workflow-provided PORT and BASE_PATH; supply both explicitly.
 - [Browser country names](browser-country-names.md) — browser Intl may lack Nepali region-name data despite Node supporting it; bundle visitor-facing names.
 - [Academy punctuation](academy-punctuation.md) — avoid unnecessary em dashes in visitor-facing copy across English, Hindi, and Nepali.
+- [DOCX text integrity](docx-text-integrity.md) — reconstruct paragraphs and cells when checking exports; XML text nodes alone omit tabs and line breaks.
