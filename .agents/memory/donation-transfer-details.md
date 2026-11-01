@@ -29,6 +29,6 @@ Do not offer Australia as a donation destination.
 
 Distinguish donation cards' collapsed header photos from the images inside expanded content.
 
-**Why:** The user corrected an over-broad image-size change. They like the original collapsed-card photos and sizing; the requested reduction concerns only the three project images inside Ongoing projects, with no image inside expanded Academy work.
+**Why:** The user corrected an over-broad image-size change. They like the original collapsed-card photos and sizing; only expanded content should change. They subsequently requested matching photo sizing for expanded Guru Seva and Ongoing projects, with consistently readable body text throughout expanded sections.
 
-**How to apply:** Preserve collapsed header photos and their established dimensions, including Academy work. Keep expanded Academy work text-only; do not resize unrelated expanded sections when adjusting Ongoing projects.
+**How to apply:** Preserve collapsed header photos and their established dimensions, including Academy work. Keep expanded Academy work text-only. Use the same responsive photo dimensions for expanded Guru Seva and Ongoing projects, and consistent readable body typography throughout expanded sections.

@@ -23,17 +23,19 @@ const projects = [
 
 type Cause = (typeof projects)[number];
 
+const supportPhotoClass = "h-28 w-40 shrink-0 overflow-hidden rounded-[14px] bg-[#e9ddca] sm:h-36 sm:w-44";
+
 function CauseCard({ cause }: { cause: Cause }) {
   const { t } = useTranslation();
   return (
-    <article className="group flex flex-col sm:flex-row overflow-hidden rounded-[20px] border border-[#e5d9c7] bg-[#fffdf8] transition-colors hover:border-[#c69b53]">
-      <div className="h-28 sm:h-36 sm:w-[28%] sm:self-center shrink-0 overflow-hidden bg-[#e9ddca]">
+    <article className="group flex flex-col gap-5 overflow-hidden rounded-[20px] border border-[#e5d9c7] bg-[#fffdf8] p-5 transition-colors hover:border-[#c69b53] sm:flex-row sm:gap-6 sm:p-6">
+      <div className={supportPhotoClass}>
         <img src={`${b}images/${cause.img}`} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" style={{ objectPosition: cause.imagePosition }} />
       </div>
-      <div className="flex flex-col justify-center p-5 sm:p-6">
-        <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.19em] text-[#a5752b]">{t(`supportUI.donate.projects.${cause.key}.sub`)}</p>
-        <h4 className="font-['Cormorant_Garamond'] text-[27px] leading-none font-semibold text-[#332a22]">{t(`supportUI.donate.projects.${cause.key}.name`)}</h4>
-        <p className="mt-3 text-sm leading-relaxed text-[#6c6157]">{t(`supportUI.donate.projects.${cause.key}.description`)}</p>
+      <div className="min-w-0 flex-1">
+        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.19em] text-[#a5752b]">{t(`supportUI.donate.projects.${cause.key}.sub`)}</p>
+        <h4 className="font-['Cormorant_Garamond'] text-3xl leading-tight font-semibold text-[#332a22]">{t(`supportUI.donate.projects.${cause.key}.name`)}</h4>
+        <p className="mt-3 text-base leading-7 text-[#6c6157]">{t(`supportUI.donate.projects.${cause.key}.description`)}</p>
       </div>
     </article>
   );
@@ -43,8 +45,8 @@ function SevaRow({ item, amount, orMore = false }: { item: string; amount?: stri
   const { t } = useTranslation();
   return (
     <li className="flex flex-col gap-1 border-b border-[#e9ddca] py-3.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-5">
-      <span className="text-sm font-medium leading-relaxed text-[#403328]">{t(`supportUI.donate.seva.items.${item}`)}</span>
-      {amount && <span className="shrink-0 text-sm font-medium tabular-nums text-[#835b2c]">NPR {amount}{orMore && ` ${t("supportUI.donate.seva.orMore")}`}</span>}
+      <span className="min-w-0 text-base font-medium leading-7 text-[#403328]">{t(`supportUI.donate.seva.items.${item}`)}</span>
+      {amount && <span className="shrink-0 text-base font-medium leading-7 tabular-nums text-[#835b2c]">NPR {amount}{orMore && ` ${t("supportUI.donate.seva.orMore")}`}</span>}
     </li>
   );
 }
@@ -111,11 +113,11 @@ export default function Donate() {
                 <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
                   <div className="max-w-3xl">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#986c32]">{t("supportUI.donate.academyWork.traditions")}</p>
+                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#986c32]">{t("supportUI.donate.academyWork.traditions")}</p>
                       <h3 className="mt-2 font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.academyWork.heading")}</h3>
-                      <p className="mt-3 text-sm leading-7 text-[#6c6157]">{t("supportUI.donate.academyWork.description")}</p>
+                      <p className="mt-3 text-base leading-7 text-[#6c6157]">{t("supportUI.donate.academyWork.description")}</p>
                       <ul className="mt-5 divide-y divide-[#e8ddcc] border-y border-[#e8ddcc]">
-                        {(["meditation", "events", "online"] as const).map((key) => <li key={key} className="py-3"><h4 className="text-sm font-medium text-[#403328]">{t(`supportUI.donate.academyWork.items.${key}.title`)}</h4><p className="mt-1 text-xs leading-relaxed text-[#73675a]">{t(`supportUI.donate.academyWork.items.${key}.description`)}</p></li>)}
+                        {(["meditation", "events", "online"] as const).map((key) => <li key={key} className="py-3"><h4 className="text-lg font-medium leading-7 text-[#403328]">{t(`supportUI.donate.academyWork.items.${key}.title`)}</h4><p className="mt-1 text-base leading-7 text-[#73675a]">{t(`supportUI.donate.academyWork.items.${key}.description`)}</p></li>)}
                       </ul>
                     </div>
                   </div>
@@ -128,34 +130,34 @@ export default function Donate() {
                   <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#dbc8aa] text-[#865b2b] transition-colors group-hover:bg-[#f5eee3]"><ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" /></span>
                 </summary>
                 <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
-                  <p className="mb-7 max-w-3xl text-sm leading-7 text-[#6c6157]">{t("supportUI.donate.seva.intro")}</p>
+                  <p className="mb-7 max-w-3xl text-base leading-7 text-[#6c6157]">{t("supportUI.donate.seva.intro")}</p>
                   <article className="rounded-[16px] border border-[#d9bd90] bg-[#f1e8da] p-5 sm:p-6">
-                    <h3 className="font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22]">{t("supportUI.donate.seva.fullAshram.title")}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#6c6157]">{t("supportUI.donate.seva.fullAshram.description")}</p>
+                    <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.seva.fullAshram.title")}</h3>
+                    <p className="mt-2 text-base leading-7 text-[#6c6157]">{t("supportUI.donate.seva.fullAshram.description")}</p>
                     <ul className="mt-3 border-t border-[#d9bd90]"><SevaRow item="fullAshram" amount="51,000" /></ul>
                   </article>
                   <div className="mt-4 grid gap-4 lg:grid-cols-2 lg:items-start">
                     <div className="space-y-4">
                       <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
-                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">{t("supportUI.donate.seva.kirtan.title")}</h3><p className="mt-2 text-xs leading-relaxed text-[#73675a]">{t("supportUI.donate.seva.kirtan.description")}</p>
+                        <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.seva.kirtan.title")}</h3><p className="mt-2 text-base leading-7 text-[#73675a]">{t("supportUI.donate.seva.kirtan.description")}</p>
                         <ul className="mt-3"><SevaRow item="ramMantra" amount="51,000" /></ul>
                       </article>
                       <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
-                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">{t("supportUI.donate.seva.bhandara.title")}</h3><p className="mt-2 text-xs leading-relaxed text-[#73675a]">{t("supportUI.donate.seva.bhandara.description")}</p>
+                        <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.seva.bhandara.title")}</h3><p className="mt-2 text-base leading-7 text-[#73675a]">{t("supportUI.donate.seva.bhandara.description")}</p>
                         <ul className="mt-3"><SevaRow item="balBhog" amount="2,100" /><SevaRow item="foodDakshina" /><SevaRow item="simpleBhandara" amount="11,000" /><SevaRow item="specialBhandara" amount="21,000" /></ul>
                       </article>
                       <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
-                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">{t("supportUI.donate.seva.gau.title")}</h3><p className="mt-2 text-xs leading-relaxed text-[#73675a]">{t("supportUI.donate.seva.gau.description")}</p>
+                        <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.seva.gau.title")}</h3><p className="mt-2 text-base leading-7 text-[#73675a]">{t("supportUI.donate.seva.gau.description")}</p>
                          <ul className="mt-3"><SevaRow item="gauSupplies" amount="5,000–11,000" orMore /></ul>
                       </article>
                     </div>
                     <div className="space-y-4">
                       <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
-                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">{t("supportUI.donate.seva.hanuman.title")}</h3><p className="mt-2 text-xs leading-relaxed text-[#73675a]">{t("supportUI.donate.seva.hanuman.description")}</p>
+                        <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.seva.hanuman.title")}</h3><p className="mt-2 text-base leading-7 text-[#73675a]">{t("supportUI.donate.seva.hanuman.description")}</p>
                         <ul className="mt-3"><SevaRow item="laddu" amount="2,100" /><SevaRow item="hanumanChalisa" amount="5,100" /><SevaRow item="sundakanda" amount="5,100" /><SevaRow item="tuesdaySpecial" amount="2,100" /><SevaRow item="mala" amount="1,100" /><SevaRow item="normalAarati" amount="1,100" /><SevaRow item="mahaAarati" amount="2,100" /><SevaRow item="fullDayHanuman" amount="11,000" /></ul>
                       </article>
                       <article className="rounded-[16px] border border-[#e9ddca] bg-[#faf7f0] p-5 sm:p-6">
-                        <h3 className="font-['Cormorant_Garamond'] text-[27px] font-semibold leading-none text-[#332a22]">{t("supportUI.donate.seva.garden.title")}</h3>
+                        <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.seva.garden.title")}</h3>
                          <ul className="mt-3"><SevaRow item="gardenSupplies" amount="5,000" orMore /></ul>
                       </article>
                     </div>
@@ -177,11 +179,11 @@ export default function Donate() {
                   <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#dbc8aa] text-[#865b2b] transition-colors group-hover:bg-[#f5eee3]"><ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" /></span>
                 </summary>
                 <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
-                  <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center lg:gap-12">
-                    <div className="overflow-hidden rounded-[16px] bg-[#e8ddca]"><img src={`${b}images/gurudev-darshan-smile.jpg`} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover lg:aspect-[4/3]" /></div>
-                    <div>
+                  <div className="flex flex-col gap-5 sm:flex-row sm:gap-6">
+                    <div className={supportPhotoClass}><img src={`${b}images/gurudev-darshan-smile.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" /></div>
+                    <div className="min-w-0 flex-1">
                       <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.guruSeva.heading")}</h3>
-                      <p className="mt-3 text-sm leading-7 text-[#6c6157]">{t("supportUI.donate.guruSeva.description")}</p>
+                      <p className="mt-3 text-base leading-7 text-[#6c6157]">{t("supportUI.donate.guruSeva.description")}</p>
                     </div>
                   </div>
                 </div>
