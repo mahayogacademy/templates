@@ -14,7 +14,6 @@ const bankDetails = {
 };
 
 const intlMailto = "mailto:info@siddhamahayog.org?subject=International%20donation%20enquiry";
-const guruMailto = "mailto:info@siddhamahayog.org?subject=Guru%20Seva%20offering";
 
 const projects = [
   { key: "hanumanTemples", img: "hanuman-temple-portrait.png", imagePosition: "50% 30%" },
@@ -184,8 +183,6 @@ export default function Donate() {
                     <div>
                       <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.guruSeva.heading")}</h3>
                       <p className="mt-3 text-sm leading-7 text-[#6c6157]">{t("supportUI.donate.guruSeva.description")}</p>
-                      <p className="mt-5 border-l-2 border-[#b48a4e] pl-4 text-sm leading-relaxed text-[#5f5246]">{t("supportUI.donate.guruSeva.note")}</p>
-                      <a href={guruMailto} data-testid="link-email-guru-seva" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#7a4f22] px-5 py-2.5 text-sm font-medium text-[#fffaf1] transition-colors hover:bg-[#633f19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.guruSeva.contactCta")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
                     </div>
                   </div>
                 </div>
