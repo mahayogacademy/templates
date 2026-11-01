@@ -69,9 +69,9 @@
       "international": {
         "kicker": "International donations & transfer help",
         "title": "Giving from outside Nepal?",
-        "description": "If you are donating from abroad or need extra transfer information, please contact the Academy before sending your offering. Ask the team to confirm the details required by your bank or transfer service.",
+        "description": "Give through your local Academy branch using the donation options below, rather than transferring directly to Nepal. If your country is not listed or you need extra transfer information, please contact us before sending.",
         "contactCta": "Contact us before sending",
-        "bankCta": "View bank details",
+        "bankCta": "View local donation options",
         "stepsTitle": "Before making an international transfer",
         "step1Title": "Contact the Academy",
         "step1Description": "Tell us which country you are sending from and which cause you would like to support.",
@@ -80,9 +80,46 @@
         "step3Title": "Send once the details are confirmed",
         "step3Description": "Use the confirmed instructions and keep your transfer receipt. Contact the team if you need help."
       },
+      "localOptions": {
+        "title": "Local donation options",
+        "intro": "Choose your country or region to find the local branch’s donation details. Use your own bank or payment app to make your offering.",
+        "chooseCountry": "Choose your country or region",
+        "countries": {
+          "canada": "Canada",
+          "unitedStates": "United States",
+          "ukEurope": "UK / Europe",
+          "australia": "Australia"
+        },
+        "methods": {
+          "etransfer": "Interac e-transfer",
+          "bankTransfer": "Bank transfer",
+          "zelle": "Zelle"
+        },
+        "fields": {
+          "accountHolder": "Account holder",
+          "bank": "Bank",
+          "accountNumber": "Account number",
+          "transitNumber": "Transit number",
+          "institutionNumber": "Institution number",
+          "sortCode": "Sort code",
+          "iban": "IBAN",
+          "bic": "BIC / SWIFT",
+          "bsb": "BSB",
+          "contactPhone": "Local branch contact"
+        },
+        "autoDeposit": "Auto-deposit is enabled; no password is required.",
+        "ukNote": "These are UK bank details. Donations from elsewhere in Europe may still involve an international transfer. Please contact the branch if you need guidance.",
+        "otherCountriesTitle": "Donating from another country?",
+        "otherCountriesDescription": "Contact the Academy for guidance on the most suitable donation option before sending your offering.",
+        "contactCta": "Contact the Academy",
+        "copyLabel": "Copy",
+        "copiedLabel": "Copied",
+        "copyError": "Could not copy automatically. Select the details to copy them manually.",
+        "closeLabel": "Close local donation options"
+      },
       "generalSupport": "If you are unsure where to direct your gift, general support is welcome. Bank details are below on this page.",
       "bank": {
-        "kicker": "Make your offering",
+        "kicker": "Donating within Nepal",
         "title": "Bank transfer details",
         "instructions": "Transfer directly to the account below. Use the account holder name exactly as shown when setting up your transfer.",
         "contactPrefix": "Giving from outside Nepal or need extra transfer information?",

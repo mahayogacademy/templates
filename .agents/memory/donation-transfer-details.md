@@ -14,3 +14,9 @@ International donor guidance must be prominent and advise contacting the Academy
 **Why:** The user says many donors give from outside Nepal and need clearer transfer guidance. They approved the international-giving callout but prefer one concise card alongside the bank information, not duplicated instructions.
 
 **How to apply:** Keep the approved overseas-donor card inside the bank-transfer section, below the bank details, without requiring expansion. Avoid adding a duplicate contact sentence or numbered transfer-steps card. Do not invent SWIFT/BIC codes or other unconfirmed transfer details.
+
+International donors should be directed to their regional Academy branch first, rather than to a direct transfer to Nepal.
+
+**Why:** The user explicitly wants overseas donors to give through their more domestic branches and approved country-specific local donation options.
+
+**How to apply:** Distinguish Nepal's receiving account from regional donation options. Omit contact-person names while retaining contact numbers and the exact account-holder names needed to complete transfers, even where a beneficiary is an individual.

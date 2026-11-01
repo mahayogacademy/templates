@@ -1,8 +1,9 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import LocalDonationOptions from "@/components/LocalDonationOptions";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, ChevronDown, Copy, Globe } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Copy, Globe, MapPin } from "lucide-react";
 
 const b = import.meta.env.BASE_URL;
 const bankDetails = {
@@ -52,6 +53,21 @@ function SevaRow({ item, amount, orMore = false }: { item: string; amount?: stri
 export default function Donate() {
   const { t } = useTranslation();
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
+  const [localOpen, setLocalOpen] = useState(false);
+  const localToggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!localOpen) return;
+    const el = document.getElementById("local-donation-options");
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [localOpen]);
+
+  function closeLocal() {
+    setLocalOpen(false);
+    localToggleRef.current?.focus();
+  }
 
   async function copyAccountNumber() {
     try {
@@ -217,9 +233,10 @@ export default function Donate() {
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
               <a href={intlMailto} data-testid="link-email-international" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#7a4f22] px-5 py-3 text-sm font-medium text-[#fffaf1] transition-colors hover:bg-[#633f19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactCta")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
-              <a href="#bank-transfer" data-testid="link-bank-transfer-anchor" className="inline-flex items-center justify-center rounded-full border border-[#c69b53] px-5 py-3 text-sm font-medium text-[#86551f] transition-colors hover:bg-[#f5eee3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.bankCta")}</a>
+              <button ref={localToggleRef} type="button" onClick={() => setLocalOpen((o) => !o)} aria-expanded={localOpen} aria-controls="local-donation-options" data-testid="button-view-local-options" className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#7a4f22] px-5 py-3 text-sm font-semibold shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d] ${localOpen ? "bg-[#633f19] text-[#fffaf1]" : "bg-[#7a4f22] text-[#fffaf1] hover:bg-[#633f19]"}`}><MapPin aria-hidden="true" className="h-4 w-4" />{t("supportUI.donate.international.bankCta")}<ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform duration-300 ${localOpen ? "rotate-180" : ""}`} /></button>
             </div>
           </aside>
+          {localOpen && <LocalDonationOptions id="local-donation-options" onClose={closeLocal} />}
         </section>
       </main>
       <Footer />
