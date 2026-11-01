@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, Check, Copy, Phone } from "lucide-react";
 import { regionalDonationAccounts } from "@/data/donationAccounts";
 
-const intlMailto = "mailto:info@siddhamahayog.org?subject=International%20donation%20enquiry";
 const base = "supportUI.donate.localOptions";
 
 function CopyValue({ value, id }: { value: string; id: string }) {
@@ -32,6 +31,7 @@ function CopyValue({ value, id }: { value: string; id: string }) {
 
 export default function LocalDonationOptions({ id, onClose }: { id: string; onClose: () => void }) {
   const { t } = useTranslation();
+  const intlMailto = `mailto:info@siddhamahayog.org?subject=${encodeURIComponent(t(`${base}.enquirySubject`))}&body=${encodeURIComponent(t(`${base}.enquiryBody`).replace(/\r?\n/g, "\r\n"))}`;
   const [active, setActive] = useState(regionalDonationAccounts[0]?.key);
   const region = regionalDonationAccounts.find((r) => r.key === active) ?? regionalDonationAccounts[0];
 

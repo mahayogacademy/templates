@@ -110,6 +110,8 @@
         "otherCountriesTitle": "Donating from another country?",
         "otherCountriesDescription": "Contact the Academy for guidance on the most suitable donation option before sending your offering.",
         "contactCta": "Contact the Academy",
+        "enquirySubject": "Donation enquiry from another country",
+        "enquiryBody": "Dear Academy team,\n\nI would like to make a donation from a country not listed on your website. Please guide me on the most suitable way to send my offering and any transfer details I may need.\n\nCountry I am donating from: [your country]\nCause I would like to support: [optional]\n\nThank you for your guidance.\n\nName: [your name]",
         "copyLabel": "Copy",
         "copiedLabel": "Copied",
         "copyError": "Could not copy automatically. Select the details to copy them manually.",
