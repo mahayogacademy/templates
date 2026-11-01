@@ -218,6 +218,9 @@ export default function Donate() {
                   </p>
                 </div>
               </dl>
+              <p data-testid="text-donation-purpose-note" className="mt-6 rounded-[14px] border border-[#d9bd90] bg-[#fbf3e4] p-4 text-base leading-7 text-[#5f5246]">
+                {t("supportUI.donate.bank.donationPurposeNote")}
+              </p>
             </div>
           </div>
           <aside aria-labelledby="international-title" data-testid="panel-international-giving" className="mx-auto mt-10 flex max-w-7xl flex-col gap-6 rounded-[22px] border border-[#c69b53] bg-[#fbf3e4] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">

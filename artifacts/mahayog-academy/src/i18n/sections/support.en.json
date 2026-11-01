@@ -133,7 +133,8 @@
         "copied": "Copied",
         "copyError": "Could not copy automatically. Select the number above to copy it.",
         "copySuccess": "Account number copied to your clipboard.",
-        "copyHelp": "You can also select the number to copy it manually."
+        "copyHelp": "You can also select the number to copy it manually.",
+        "donationPurposeNote": "Please include the purpose of your donation in the remarks, message, or reference field of your bank transfer. For example: Academy work, Ashram Seva, Guru Seva, or the name of the project you wish to support."
       }
     },
     "volunteer": {
