@@ -57,6 +57,30 @@
         "ramMandir": { "name": "Ram Mandir", "sub": "Temple of Lord Rāma", "description": "Help build the 9-storey Ram Mandir at Chatara Dham, Nepal, a Dev Sabha replica centred on Lord Ram and Maa Sita." },
         "gurukul": { "name": "Gurukul", "sub": "Vedic Education", "description": "Support the residential Gurukul at Chataradham, Nepal, blending modern education with Vedic values, Sanskrit, and meditation." }
       },
+      "guruSeva": {
+        "kicker": "An offering of gratitude",
+        "title": "Guru Seva",
+        "subtitle": "Offer in gratitude to the Guru and the guidance received.",
+        "heading": "An offering from the heart",
+        "description": "Guru Seva is an expression of gratitude, devotion, and service to the Guru. You are welcome to offer according to your wish and capacity.",
+        "note": "Please contact the Academy before transferring and mention Guru Seva, so the team can guide your offering.",
+        "contactCta": "Ask about Guru Seva"
+      },
+      "international": {
+        "kicker": "International donations & transfer help",
+        "title": "Giving from outside Nepal?",
+        "description": "If you are donating from abroad or need extra transfer information, please contact the Academy before sending your offering. Ask the team to confirm the details required by your bank or transfer service.",
+        "contactCta": "Email us before sending",
+        "contactPageCta": "Other ways to contact us",
+        "bankCta": "View bank details",
+        "stepsTitle": "Before making an international transfer",
+        "step1Title": "Contact the Academy",
+        "step1Description": "Tell us which country you are sending from and which cause you would like to support.",
+        "step2Title": "Confirm the transfer details",
+        "step2Description": "Ask about any required SWIFT/BIC or intermediary bank details, the transfer currency, fees, and the reference to include. Confirm these before sending.",
+        "step3Title": "Send once the details are confirmed",
+        "step3Description": "Use the confirmed instructions and keep your transfer receipt. Contact the team if you need help."
+      },
       "generalSupport": "If you are unsure where to direct your gift, general support is welcome. Bank details are below on this page.",
       "bank": {
         "kicker": "Make your offering",

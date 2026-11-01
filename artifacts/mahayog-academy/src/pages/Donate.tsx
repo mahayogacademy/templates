@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import { Link } from "wouter";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, ChevronDown, Copy } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Copy, Globe } from "lucide-react";
 
 const b = import.meta.env.BASE_URL;
 const bankDetails = {
@@ -12,6 +12,9 @@ const bankDetails = {
   branch: "Chatara",
   accountNumber: "2687089398900028",
 };
+
+const intlMailto = "mailto:info@siddhamahayog.org?subject=International%20donation%20enquiry";
+const guruMailto = "mailto:info@siddhamahayog.org?subject=Guru%20Seva%20offering";
 
 const projects = [
   { key: "hanumanTemples", img: "hanuman-temple-portrait.png", imagePosition: "50% 30%" },
@@ -78,7 +81,25 @@ export default function Donate() {
           <div className="mx-auto max-w-7xl"><p className="max-w-3xl text-base leading-relaxed text-[#62584e] md:text-lg">{t("supportUI.donate.intro")}</p></div>
         </div>
 
-        <section id="causes" aria-labelledby="causes-title" className="scroll-mt-20 px-6 py-16 md:px-10 md:py-24 lg:px-16">
+        <div className="px-6 pt-10 md:px-10 md:pt-14 lg:px-16">
+          <aside aria-labelledby="international-title" data-testid="panel-international-giving" className="mx-auto flex max-w-7xl flex-col gap-6 rounded-[22px] border border-[#c69b53] bg-[#fbf3e4] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex gap-4">
+              <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#7a4f22] text-[#fbe7c3]"><Globe className="h-5 w-5" /></span>
+              <div className="max-w-3xl">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">{t("supportUI.donate.international.kicker")}</p>
+                <h2 id="international-title" className="mt-1 font-['Cormorant_Garamond'] text-[30px] font-semibold leading-tight text-[#332a22] sm:text-[34px]">{t("supportUI.donate.international.title")}</h2>
+                <p className="mt-2 text-sm leading-7 text-[#5f5246] sm:text-base">{t("supportUI.donate.international.description")}</p>
+              </div>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+              <a href={intlMailto} data-testid="link-email-international" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#7a4f22] px-5 py-3 text-sm font-medium text-[#fffaf1] transition-colors hover:bg-[#633f19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactCta")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+              <a href="#bank-transfer" data-testid="link-bank-transfer-anchor" className="inline-flex items-center justify-center rounded-full border border-[#c69b53] px-5 py-3 text-sm font-medium text-[#86551f] transition-colors hover:bg-[#f5eee3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.bankCta")}</a>
+              <Link href="/contact" data-testid="link-contact-page-international" className="inline-flex items-center justify-center px-2 py-3 text-sm font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactPageCta")}</Link>
+            </div>
+          </aside>
+        </div>
+
+        <section id="causes" aria-labelledby="causes-title" className="scroll-mt-20 px-6 pb-16 pt-12 md:px-10 md:pb-24 md:pt-16 lg:px-16">
           <div className="mx-auto max-w-7xl">
             <div className="mb-10 max-w-3xl md:mb-12">
               <h2 id="causes-title" className="font-['Cormorant_Garamond'] text-[clamp(2.7rem,5vw,4.5rem)] font-light leading-[1.05] tracking-[-0.025em] text-[#30271e]">{t("supportUI.donate.causes.title")}</h2>
@@ -88,7 +109,7 @@ export default function Donate() {
             <div className="space-y-3">
               <details className="group overflow-hidden rounded-[22px] border border-[#e4d5c0] bg-[#fffdf8] shadow-[0_8px_30px_rgba(61,46,25,0.035)]">
                 <summary data-testid="toggle-academy-work" className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-6 marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#a8722d] sm:px-8 sm:py-7 [&::-webkit-details-marker]:hidden">
-                  <span className="min-w-0"><span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">{t("supportUI.donate.academyWork.kicker")}</span><span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">{t("supportUI.donate.academyWork.title")}</span><span className="mt-2 block text-sm leading-relaxed text-[#75695d]">{t("supportUI.donate.academyWork.subtitle")}</span></span>
+                  <span className="flex min-w-0 items-center gap-4 sm:gap-6"><img src={`${b}images/mahayog-group-meditation.jpg`} alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-[14px] object-cover sm:h-24 sm:w-32" style={{ objectPosition: "center" }} /><span className="min-w-0"><span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">{t("supportUI.donate.academyWork.kicker")}</span><span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">{t("supportUI.donate.academyWork.title")}</span><span className="mt-2 block text-sm leading-relaxed text-[#75695d]">{t("supportUI.donate.academyWork.subtitle")}</span></span></span>
                   <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#dbc8aa] text-[#865b2b] transition-colors group-hover:bg-[#f5eee3]"><ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" /></span>
                 </summary>
                 <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
@@ -108,7 +129,7 @@ export default function Donate() {
 
               <details className="group overflow-hidden rounded-[22px] border border-[#e4d5c0] bg-[#fffdf8] shadow-[0_8px_30px_rgba(61,46,25,0.035)]">
                 <summary data-testid="toggle-ashram-seva" className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-6 marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#a8722d] sm:px-8 sm:py-7 [&::-webkit-details-marker]:hidden">
-                  <span className="min-w-0"><span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">{t("supportUI.donate.seva.kicker")}</span><span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">{t("supportUI.donate.seva.title")}</span><span className="mt-2 block text-sm leading-relaxed text-[#75695d]">{t("supportUI.donate.seva.subtitle")}</span></span>
+                  <span className="flex min-w-0 items-center gap-4 sm:gap-6"><img src={`${b}images/ashram-life-seva-volunteers.jpg`} alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-[14px] object-cover sm:h-24 sm:w-32" style={{ objectPosition: "center" }} /><span className="min-w-0"><span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">{t("supportUI.donate.seva.kicker")}</span><span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">{t("supportUI.donate.seva.title")}</span><span className="mt-2 block text-sm leading-relaxed text-[#75695d]">{t("supportUI.donate.seva.subtitle")}</span></span></span>
                   <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#dbc8aa] text-[#865b2b] transition-colors group-hover:bg-[#f5eee3]"><ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" /></span>
                 </summary>
                 <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
@@ -149,10 +170,28 @@ export default function Donate() {
 
               <details className="group overflow-hidden rounded-[22px] border border-[#e4d5c0] bg-[#fffdf8] shadow-[0_8px_30px_rgba(61,46,25,0.035)]">
                 <summary data-testid="toggle-ongoing-projects" className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-6 marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#a8722d] sm:px-8 sm:py-7 [&::-webkit-details-marker]:hidden">
-                  <span className="min-w-0"><span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">{t("supportUI.donate.ongoing.kicker")}</span><span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">{t("supportUI.donate.ongoing.title")}</span><span className="mt-2 block text-sm leading-relaxed text-[#75695d]">{t("supportUI.donate.ongoing.subtitle")}</span></span>
+                  <span className="flex min-w-0 items-center gap-4 sm:gap-6"><img src={`${b}images/ram-mandir-1.jpg`} alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-[14px] object-cover sm:h-24 sm:w-32" style={{ objectPosition: "center" }} /><span className="min-w-0"><span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">{t("supportUI.donate.ongoing.kicker")}</span><span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">{t("supportUI.donate.ongoing.title")}</span><span className="mt-2 block text-sm leading-relaxed text-[#75695d]">{t("supportUI.donate.ongoing.subtitle")}</span></span></span>
                   <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#dbc8aa] text-[#865b2b] transition-colors group-hover:bg-[#f5eee3]"><ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" /></span>
                 </summary>
                 <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8"><div className="grid gap-4 lg:grid-cols-2">{projects.map((cause) => <CauseCard key={cause.key} cause={cause} />)}</div></div>
+              </details>
+
+              <details className="group overflow-hidden rounded-[22px] border border-[#e4d5c0] bg-[#fffdf8] shadow-[0_8px_30px_rgba(61,46,25,0.035)]">
+                <summary data-testid="toggle-guru-seva" className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-6 marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#a8722d] sm:px-8 sm:py-7 [&::-webkit-details-marker]:hidden">
+                  <span className="flex min-w-0 items-center gap-4 sm:gap-6"><img src={`${b}images/ashram-gurudev-seated.jpg`} alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-[14px] object-cover sm:h-24 sm:w-32" style={{ objectPosition: "50% 25%" }} /><span className="min-w-0"><span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">{t("supportUI.donate.guruSeva.kicker")}</span><span className="mt-1 block font-['Cormorant_Garamond'] text-[30px] font-semibold leading-none text-[#332a22] sm:text-[37px]">{t("supportUI.donate.guruSeva.title")}</span><span className="mt-2 block text-sm leading-relaxed text-[#75695d]">{t("supportUI.donate.guruSeva.subtitle")}</span></span></span>
+                  <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#dbc8aa] text-[#865b2b] transition-colors group-hover:bg-[#f5eee3]"><ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" /></span>
+                </summary>
+                <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
+                  <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-center lg:gap-12">
+                    <div className="overflow-hidden rounded-[16px] bg-[#e8ddca]"><img src={`${b}images/gurudev-darshan-smile.jpg`} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover lg:aspect-[4/3]" /></div>
+                    <div>
+                      <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.guruSeva.heading")}</h3>
+                      <p className="mt-3 text-sm leading-7 text-[#6c6157]">{t("supportUI.donate.guruSeva.description")}</p>
+                      <p className="mt-5 border-l-2 border-[#b48a4e] pl-4 text-sm leading-relaxed text-[#5f5246]">{t("supportUI.donate.guruSeva.note")}</p>
+                      <a href={guruMailto} data-testid="link-email-guru-seva" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#7a4f22] px-5 py-2.5 text-sm font-medium text-[#fffaf1] transition-colors hover:bg-[#633f19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.guruSeva.contactCta")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+                    </div>
+                  </div>
+                </div>
               </details>
             </div>
             <p className="mt-7 max-w-3xl border-l-2 border-[#b48a4e] pl-5 text-sm leading-relaxed text-[#6c6157]">{t("supportUI.donate.generalSupport")}</p>
@@ -166,6 +205,13 @@ export default function Donate() {
               <h2 id="bank-transfer-title" className="mt-2 font-['Cormorant_Garamond'] text-4xl font-light leading-tight text-[#30271e] md:text-5xl">{t("supportUI.donate.bank.title")}</h2>
               <p className="mt-5 max-w-md text-base leading-relaxed text-[#6c6157]">{t("supportUI.donate.bank.instructions")}</p>
               <p className="mt-4 max-w-md text-base leading-relaxed text-[#6c6157]">{t("supportUI.donate.bank.contactPrefix")}{" "}<Link href="/contact" data-testid="link-contact-transfer" className="font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.bank.contactLink")}</Link>{" "}{t("supportUI.donate.bank.contactSuffix")}</p>
+              <div data-testid="panel-international-steps" className="mt-8 max-w-md rounded-[18px] border border-[#d9bd90] bg-[#fffaf0] p-5 sm:p-6">
+                <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8e6330]"><Globe aria-hidden="true" className="h-4 w-4" />{t("supportUI.donate.international.stepsTitle")}</p>
+                <ol className="mt-4 space-y-4">
+                  {([1, 2, 3] as const).map((n) => <li key={n} className="flex gap-3"><span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#7a4f22] text-xs font-semibold text-[#fffaf1]">{n}</span><div><p className="text-sm font-medium text-[#403328]">{t(`supportUI.donate.international.step${n}Title`)}</p><p className="mt-0.5 text-xs leading-relaxed text-[#6c6157]">{t(`supportUI.donate.international.step${n}Description`)}</p></div></li>)}
+                </ol>
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2"><a href={intlMailto} data-testid="link-email-international-steps" className="inline-flex items-center gap-2 rounded-full bg-[#7a4f22] px-4 py-2 text-sm font-medium text-[#fffaf1] transition-colors hover:bg-[#633f19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactCta")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a><Link href="/contact" data-testid="link-contact-page-international-steps" className="text-sm font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactPageCta")}</Link></div>
+              </div>
             </div>
             <div className="rounded-[24px] border border-[#e5d9c7] bg-[#fffdf8] p-6 shadow-[0_12px_32px_rgba(61,46,25,0.05)] sm:p-8">
               <dl className="grid gap-6 sm:grid-cols-2">
