@@ -19,4 +19,10 @@ International donors should be directed to their regional Academy branch first, 
 
 **Why:** The user explicitly wants overseas donors to give through their more domestic branches and approved country-specific local donation options.
 
-**How to apply:** Distinguish Nepal's receiving account from regional donation options. Omit contact-person names while retaining contact numbers and the exact account-holder names needed to complete transfers, even where a beneficiary is an individual.
+**How to apply:** Distinguish Nepal's receiving account from regional donation options. Omit contact-person names while retaining contact numbers and the exact account-holder names needed to complete transfers.
+
+Do not offer Australia as a donation destination.
+
+**Why:** The user explicitly removed Australia's donation option after reviewing the regional giving flow.
+
+**How to apply:** Do not restore Australia's banking or contact details from the original donation sheet when updating regional options.

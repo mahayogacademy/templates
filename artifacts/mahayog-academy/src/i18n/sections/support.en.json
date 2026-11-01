@@ -87,8 +87,7 @@
         "countries": {
           "canada": "Canada",
           "unitedStates": "United States",
-          "ukEurope": "UK / Europe",
-          "australia": "Australia"
+          "ukEurope": "UK / Europe"
         },
         "methods": {
           "etransfer": "Interac e-transfer",
@@ -104,7 +103,6 @@
           "sortCode": "Sort code",
           "iban": "IBAN",
           "bic": "BIC / SWIFT",
-          "bsb": "BSB",
           "contactPhone": "Local branch contact"
         },
         "autoDeposit": "Auto-deposit is enabled; no password is required.",

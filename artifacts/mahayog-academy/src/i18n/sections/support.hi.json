@@ -87,8 +87,7 @@
         "countries": {
           "canada": "कनाडा",
           "unitedStates": "संयुक्त राज्य अमेरिका",
-          "ukEurope": "यूके / यूरोप",
-          "australia": "ऑस्ट्रेलिया"
+          "ukEurope": "यूके / यूरोप"
         },
         "methods": {
           "etransfer": "Interac ई-ट्रांसफ़र",
@@ -104,7 +103,6 @@
           "sortCode": "सॉर्ट कोड",
           "iban": "IBAN",
           "bic": "BIC / SWIFT",
-          "bsb": "BSB",
           "contactPhone": "स्थानीय शाखा से संपर्क"
         },
         "autoDeposit": "ऑटो-डिपॉज़िट सक्रिय है; पासवर्ड की आवश्यकता नहीं है।",

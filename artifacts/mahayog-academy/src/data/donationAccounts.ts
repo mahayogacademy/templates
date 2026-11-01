@@ -5,7 +5,7 @@
  */
 type DonationField = {
   label: "accountHolder" | "bank" | "accountNumber" | "transitNumber" |
-    "institutionNumber" | "sortCode" | "iban" | "bic" | "bsb";
+    "institutionNumber" | "sortCode" | "iban" | "bic";
   value: string;
 };
 
@@ -18,7 +18,7 @@ type DonationMethod = {
 };
 
 export type RegionalDonationAccount = {
-  key: "canada" | "unitedStates" | "ukEurope" | "australia";
+  key: "canada" | "unitedStates" | "ukEurope";
   methods: DonationMethod[];
   contact: { display: string; href: string };
 };
@@ -45,6 +45,7 @@ export const regionalDonationAccounts: RegionalDonationAccount[] = [
   {
     key: "unitedStates",
     methods: [
+      { key: "zelle", kind: "email", email: "mahayogiamerica@gmail.com" },
       {
         key: "bankTransfer",
         kind: "bank",
@@ -54,7 +55,6 @@ export const regionalDonationAccounts: RegionalDonationAccount[] = [
           { label: "accountNumber", value: "9064854483" },
         ],
       },
-      { key: "zelle", kind: "email", email: "mahayogiamerica@gmail.com" },
     ],
     contact: { display: "+1 806-632-3407", href: "tel:+18066323407" },
   },
@@ -75,21 +75,5 @@ export const regionalDonationAccounts: RegionalDonationAccount[] = [
       },
     ],
     contact: { display: "+44 7854 311619", href: "tel:+447854311619" },
-  },
-  {
-    key: "australia",
-    methods: [
-      {
-        key: "bankTransfer",
-        kind: "bank",
-        fields: [
-          { label: "accountHolder", value: "Puja Acharya" },
-          { label: "bank", value: "Commonwealth Bank of Australia" },
-          { label: "bsb", value: "062421" },
-          { label: "accountNumber", value: "10447577" },
-        ],
-      },
-    ],
-    contact: { display: "+61 466 053 863", href: "tel:+61466053863" },
   },
 ];
