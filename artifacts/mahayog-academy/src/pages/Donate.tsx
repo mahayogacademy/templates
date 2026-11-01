@@ -181,13 +181,12 @@ export default function Donate() {
         </section>
 
         <section id="bank-transfer" aria-labelledby="bank-transfer-title" className="scroll-mt-20 border-y border-[#e4d5c0] bg-[#f1e8da] px-6 py-16 md:px-10 md:py-20 lg:px-16">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="mx-auto max-w-7xl">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#a2712c]">{t("supportUI.donate.bank.kicker")}</p>
               <h2 id="bank-transfer-title" className="mt-2 font-['Cormorant_Garamond'] text-4xl font-light leading-tight text-[#30271e] md:text-5xl">{t("supportUI.donate.bank.title")}</h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-[#6c6157]">{t("supportUI.donate.bank.instructions")}</p>
             </div>
-            <div className="rounded-[24px] border border-[#e5d9c7] bg-[#fffdf8] p-6 shadow-[0_12px_32px_rgba(61,46,25,0.05)] sm:p-8">
+            <div className="mt-8 rounded-[24px] border border-[#e5d9c7] bg-[#fffdf8] p-6 shadow-[0_12px_32px_rgba(61,46,25,0.05)] sm:p-8">
               <dl className="grid gap-6 sm:grid-cols-2">
                 <div className="sm:col-span-2"><dt className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[#8e6330]">{t("supportUI.donate.bank.accountHolder")}</dt><dd data-testid="text-bank-account-name" className="mt-2 font-['Cormorant_Garamond'] text-2xl font-semibold leading-tight text-[#332a22] sm:text-3xl">{bankDetails.accountName}</dd></div>
                 <div><dt className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[#8e6330]">{t("supportUI.donate.bank.bank")}</dt><dd data-testid="text-bank-name" className="mt-2 text-base font-medium text-[#332a22]">{bankDetails.bankName}</dd></div>
