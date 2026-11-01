@@ -1,6 +1,5 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { Link } from "wouter";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Check, ChevronDown, Copy, Globe } from "lucide-react";
@@ -219,7 +218,6 @@ export default function Donate() {
             <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
               <a href={intlMailto} data-testid="link-email-international" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#7a4f22] px-5 py-3 text-sm font-medium text-[#fffaf1] transition-colors hover:bg-[#633f19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactCta")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
               <a href="#bank-transfer" data-testid="link-bank-transfer-anchor" className="inline-flex items-center justify-center rounded-full border border-[#c69b53] px-5 py-3 text-sm font-medium text-[#86551f] transition-colors hover:bg-[#f5eee3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.bankCta")}</a>
-              <Link href="/contact" data-testid="link-contact-page-international" className="inline-flex items-center justify-center px-2 py-3 text-sm font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactPageCta")}</Link>
             </div>
           </aside>
         </section>
