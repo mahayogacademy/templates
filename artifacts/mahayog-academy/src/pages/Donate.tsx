@@ -81,24 +81,6 @@ export default function Donate() {
           <div className="mx-auto max-w-7xl"><p className="max-w-3xl text-base leading-relaxed text-[#62584e] md:text-lg">{t("supportUI.donate.intro")}</p></div>
         </div>
 
-        <div className="px-6 pt-10 md:px-10 md:pt-14 lg:px-16">
-          <aside aria-labelledby="international-title" data-testid="panel-international-giving" className="mx-auto flex max-w-7xl flex-col gap-6 rounded-[22px] border border-[#c69b53] bg-[#fbf3e4] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex gap-4">
-              <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#7a4f22] text-[#fbe7c3]"><Globe className="h-5 w-5" /></span>
-              <div className="max-w-3xl">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">{t("supportUI.donate.international.kicker")}</p>
-                <h2 id="international-title" className="mt-1 font-['Cormorant_Garamond'] text-[30px] font-semibold leading-tight text-[#332a22] sm:text-[34px]">{t("supportUI.donate.international.title")}</h2>
-                <p className="mt-2 text-sm leading-7 text-[#5f5246] sm:text-base">{t("supportUI.donate.international.description")}</p>
-              </div>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
-              <a href={intlMailto} data-testid="link-email-international" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#7a4f22] px-5 py-3 text-sm font-medium text-[#fffaf1] transition-colors hover:bg-[#633f19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactCta")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
-              <a href="#bank-transfer" data-testid="link-bank-transfer-anchor" className="inline-flex items-center justify-center rounded-full border border-[#c69b53] px-5 py-3 text-sm font-medium text-[#86551f] transition-colors hover:bg-[#f5eee3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.bankCta")}</a>
-              <Link href="/contact" data-testid="link-contact-page-international" className="inline-flex items-center justify-center px-2 py-3 text-sm font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactPageCta")}</Link>
-            </div>
-          </aside>
-        </div>
-
         <section id="causes" aria-labelledby="causes-title" className="scroll-mt-20 px-6 pb-16 pt-12 md:px-10 md:pb-24 md:pt-16 lg:px-16">
           <div className="mx-auto max-w-7xl">
             <div className="mb-10 max-w-3xl md:mb-12">
@@ -204,14 +186,6 @@ export default function Donate() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#a2712c]">{t("supportUI.donate.bank.kicker")}</p>
               <h2 id="bank-transfer-title" className="mt-2 font-['Cormorant_Garamond'] text-4xl font-light leading-tight text-[#30271e] md:text-5xl">{t("supportUI.donate.bank.title")}</h2>
               <p className="mt-5 max-w-md text-base leading-relaxed text-[#6c6157]">{t("supportUI.donate.bank.instructions")}</p>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-[#6c6157]">{t("supportUI.donate.bank.contactPrefix")}{" "}<Link href="/contact" data-testid="link-contact-transfer" className="font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.bank.contactLink")}</Link>{" "}{t("supportUI.donate.bank.contactSuffix")}</p>
-              <div data-testid="panel-international-steps" className="mt-8 max-w-md rounded-[18px] border border-[#d9bd90] bg-[#fffaf0] p-5 sm:p-6">
-                <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8e6330]"><Globe aria-hidden="true" className="h-4 w-4" />{t("supportUI.donate.international.stepsTitle")}</p>
-                <ol className="mt-4 space-y-4">
-                  {([1, 2, 3] as const).map((n) => <li key={n} className="flex gap-3"><span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#7a4f22] text-xs font-semibold text-[#fffaf1]">{n}</span><div><p className="text-sm font-medium text-[#403328]">{t(`supportUI.donate.international.step${n}Title`)}</p><p className="mt-0.5 text-xs leading-relaxed text-[#6c6157]">{t(`supportUI.donate.international.step${n}Description`)}</p></div></li>)}
-                </ol>
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2"><a href={intlMailto} data-testid="link-email-international-steps" className="inline-flex items-center gap-2 rounded-full bg-[#7a4f22] px-4 py-2 text-sm font-medium text-[#fffaf1] transition-colors hover:bg-[#633f19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactCta")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a><Link href="/contact" data-testid="link-contact-page-international-steps" className="text-sm font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactPageCta")}</Link></div>
-              </div>
             </div>
             <div className="rounded-[24px] border border-[#e5d9c7] bg-[#fffdf8] p-6 shadow-[0_12px_32px_rgba(61,46,25,0.05)] sm:p-8">
               <dl className="grid gap-6 sm:grid-cols-2">
@@ -234,6 +208,21 @@ export default function Donate() {
               </dl>
             </div>
           </div>
+          <aside aria-labelledby="international-title" data-testid="panel-international-giving" className="mx-auto mt-10 flex max-w-7xl flex-col gap-6 rounded-[22px] border border-[#c69b53] bg-[#fbf3e4] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex gap-4">
+              <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#7a4f22] text-[#fbe7c3]"><Globe className="h-5 w-5" /></span>
+              <div className="max-w-3xl">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#986c32]">{t("supportUI.donate.international.kicker")}</p>
+                <h2 id="international-title" className="mt-1 font-['Cormorant_Garamond'] text-[30px] font-semibold leading-tight text-[#332a22] sm:text-[34px]">{t("supportUI.donate.international.title")}</h2>
+                <p className="mt-2 text-sm leading-7 text-[#5f5246] sm:text-base">{t("supportUI.donate.international.description")}</p>
+              </div>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+              <a href={intlMailto} data-testid="link-email-international" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#7a4f22] px-5 py-3 text-sm font-medium text-[#fffaf1] transition-colors hover:bg-[#633f19] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactCta")}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a>
+              <a href="#bank-transfer" data-testid="link-bank-transfer-anchor" className="inline-flex items-center justify-center rounded-full border border-[#c69b53] px-5 py-3 text-sm font-medium text-[#86551f] transition-colors hover:bg-[#f5eee3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.bankCta")}</a>
+              <Link href="/contact" data-testid="link-contact-page-international" className="inline-flex items-center justify-center px-2 py-3 text-sm font-medium text-[#986524] underline underline-offset-4 hover:text-[#754a17] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8722d]">{t("supportUI.donate.international.contactPageCta")}</Link>
+            </div>
+          </aside>
         </section>
       </main>
       <Footer />

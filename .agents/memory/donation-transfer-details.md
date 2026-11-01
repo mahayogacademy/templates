@@ -11,6 +11,6 @@ The academy Donate page is meant to replace the older Daan page, not redirect do
 
 International donor guidance must be prominent and advise contacting the Academy before sending money.
 
-**Why:** The user says many donors give from outside Nepal and need clearer transfer guidance.
+**Why:** The user says many donors give from outside Nepal and need clearer transfer guidance. They approved the international-giving callout but prefer one concise card alongside the bank information, not duplicated instructions.
 
-**How to apply:** Keep the overseas-donor instructions visible without expanding donation categories. Do not invent SWIFT/BIC codes or other unconfirmed transfer details.
+**How to apply:** Keep the approved overseas-donor card inside the bank-transfer section, below the bank details, without requiring expansion. Avoid adding a duplicate contact sentence or numbered transfer-steps card. Do not invent SWIFT/BIC codes or other unconfirmed transfer details.
