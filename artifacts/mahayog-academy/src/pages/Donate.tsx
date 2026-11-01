@@ -180,7 +180,7 @@ export default function Donate() {
                 </summary>
                 <div className="border-t border-[#e8ddcc] px-5 pb-7 pt-6 sm:px-8 sm:pb-8">
                   <div className="flex flex-col gap-5 sm:flex-row sm:gap-6">
-                    <div className={supportPhotoClass}><img src={`${b}images/gurudev-darshan-smile.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" /></div>
+                    <div className="h-24 w-28 shrink-0 overflow-hidden rounded-[14px] bg-[#e9ddca] sm:h-28 sm:w-32"><img src={`${b}images/gurudev-darshan-smile.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" /></div>
                     <div className="min-w-0 flex-1">
                       <h3 className="font-['Cormorant_Garamond'] text-3xl font-semibold leading-tight text-[#332a22]">{t("supportUI.donate.guruSeva.heading")}</h3>
                       <p className="mt-3 text-base leading-7 text-[#6c6157]">{t("supportUI.donate.guruSeva.description")}</p>
